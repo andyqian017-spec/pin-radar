@@ -1,0 +1,240 @@
+{
+ "note": "Every point shown on the page comes from this file. Edit freely; no code change needed.",
+ "half_life_hours": 30,
+ "source": {
+  "official": 10,
+  "company": 8,
+  "media": 6,
+  "research": 4,
+  "editor": 4
+ },
+ "coverage": {
+  "2": 10,
+  "3": 18,
+  "4": 25,
+  "5": 30
+ },
+ "front_page": {
+  "techmeme": [
+   16,
+   12,
+   8
+  ],
+  "gnews_top": [
+   12,
+   9,
+   6
+  ],
+  "hn_front": [
+   8,
+   5,
+   3
+  ],
+  "gnews_section": [
+   5,
+   3,
+   1
+  ]
+ },
+ "domain_default": {
+  "ai_cs": 12,
+  "economy_finance": 8,
+  "world_politics": 8,
+  "transport_racing": 4,
+  "business": 4,
+  "natural_science": 4,
+  "engineering": 4,
+  "medicine": 4,
+  "history_society": 2,
+  "general": 0,
+  "tech": 0
+ },
+ "rules": [
+  {
+   "id": "model_release",
+   "label": "新 AI 模型",
+   "points": 26,
+   "domains": [
+    "ai_cs"
+   ],
+   "match": "(^|\\b(introduc\\w*|launch\\w*|releas\\w*|unveil\\w*|announc\\w*|debut\\w*)\\b[^.]{0,40})(open[- ]?ai\\S* )?(gpt|claude|gemini|llama|grok|qwen|deepseek|mistral|kimi|muse|lyria|sora|veo|opus|sonnet)[- ]?([a-z]+ ){0,2}v?\\d"
+  },
+  {
+   "id": "rate_decision",
+   "label": "央行利率",
+   "points": 24,
+   "domains": [
+    "economy_finance",
+    "general"
+   ],
+   "match": "(fomc statement|(raises?|cuts?|holds?|keeps?|leaves?|maintains?)\\b.{0,30}\\b(interest )?rates?\\b.*\\b(fed|ecb|bank|boj|boe)|\\b(fed|ecb|boj|boe|bank of \\w+)\\b.{0,40}\\b(raises?|cuts?|holds?|keeps?|leaves?|maintains?)\\b.{0,25}\\brates?\\b|^monetary policy decisions?$)"
+  },
+  {
+   "id": "key_data",
+   "label": "重磅经济数据",
+   "points": 16,
+   "domains": [
+    "economy_finance",
+    "general"
+   ],
+   "match": "\\b(cpi|inflation|payrolls?|jobs report|unemployment rate|gdp|gross domestic product)\\b.{0,60}\\b(rose|rises?|fell|falls?|grew|increase\\w*|decrease\\w*|jump\\w*|slow\\w*|\\d)"
+  },
+  {
+   "id": "conflict",
+   "label": "战争与安全",
+   "points": 14,
+   "domains": [
+    "world_politics",
+    "general"
+   ],
+   "match": "\\b(cease-?fire|invasion|air ?strikes?|missiles?|declares war|coup|nuclear|troops|peace (deal|talks))\\b"
+  },
+  {
+   "id": "policy",
+   "label": "重大政策",
+   "points": 12,
+   "domains": [
+    "ai_cs",
+    "economy_finance",
+    "world_politics",
+    "business",
+    "general"
+   ],
+   "match": "\\b(executive order|supreme court|(house|senate|congress) (votes?|pass\\w*|approv\\w*)|export[- ]controls?|tariffs?|sanctions?|antitrust|signs? .{0,30}(bill|law))\\b"
+  },
+  {
+   "id": "cyber",
+   "label": "安全漏洞/攻击",
+   "points": 12,
+   "domains": [
+    "ai_cs"
+   ],
+   "match": "\\b(zero-?day|zero-?click|cyber-?attack|data breach|ransomware|actively exploited|emergency directive)\\b"
+  },
+  {
+   "id": "outbreak",
+   "label": "疫情/召回",
+   "points": 12,
+   "domains": [
+    "medicine",
+    "world_politics",
+    "general"
+   ],
+   "match": "\\b(outbreaks?|recalls?|public health emergency|fda approves?|pandemic|epidemic|mers|sars|ebola|marburg|mpox|nipah|h5n1|h7n9)\\b"
+  }
+ ],
+ "quake": {
+  "6": 18,
+  "7": 34,
+  "8": 50
+ },
+ "noise": [
+  {
+   "label": "例行公告",
+   "points": -14,
+   "match": "（附圖|（附相|with photos?\\)|presidential message on|proclamation on|customer stor|podcast|gift guide|newsletter|crossword|horoscope|\\b(deals?|sale) (of|on) |% off|best .{0,30}(to buy|deals)|how to watch|live updates archive|^APOD:"
+  },
+  {
+   "label": "个案社会新闻",
+   "points": -26,
+   "match": "\\b(jailed|murder\\w*|rap(e|ed|ing|ist)|stabb\\w*|gunman|shooter|manslaughter|kidnap\\w*|dies (aged|at)|dead at|obituary|polar bears?|lottery|royal family)\\b"
+  },
+  {
+   "label": "消费促销",
+   "points": -10,
+   "match": "\\b(holiday sale|must-play|discount|black friday|cyber monday|faceplates?|leaks? reveal|hands-on)\\b"
+  },
+  {
+   "label": "体育娱乐",
+   "points": -26,
+   "match": "\\b(nfl|nba|mlb|nhl|ncaa|quarterback|touchdown|week \\d+|premier league|playoffs?|fantasy football|celebrit\\w+|box office|weekend records|movie|singer|hollywood|snl|cause of death revealed|taylor swift|kardashian\\w*)\\b",
+   "except_domains": [
+    "transport_racing"
+   ]
+  },
+  {
+   "label": "例行论文",
+   "points": -8,
+   "sources": [
+    "arxiv_cs_ai",
+    "nature_news"
+   ]
+  },
+  {
+   "label": "本地例行通告",
+   "points": -10,
+   "sources": [
+    "hkg_zh"
+   ]
+  },
+  {
+   "label": "中小并购",
+   "points": -12,
+   "match": "\\b(to buy|acquires?|to acquire|takeover of|merge[sr]?)\\b.{0,60}\\$\\d+(\\.\\d+)? ?(m|million)\\b"
+  }
+ ],
+ "domain_words": [
+  {
+   "domain": "transport_racing",
+   "match": "\\b(indycar|supercars|bathurst|indy ?500|nascar|formula (1|one))\\b"
+  },
+  {
+   "domain": "engineering",
+   "match": "\\b(starship|rocket|spacecraft|satellites?|starlink launch|astronauts?|reactor|space station)\\b"
+  },
+  {
+   "domain": "ai_cs",
+   "match": "\\b(ai|a\\.i\\.|openai|anthropic|claude|chatgpt|gpt|gemini|deepmind|llms?|grok|qwen|deepseek|mistral|hugging ?face|nvidia|gpus?|chips?|semiconductors?|tsmc|hack\\w*|cyber\\w*|vulnerab\\w*|zero-?(day|click)|malware|ransomware|open[- ]source|linux|kernel|compiler|database|programming|vibe coding|robot\\w*|quantum|algorithm\\w*|agents?|models?)\\b"
+  }
+ ],
+ "strict_outlets": [
+  "Reuters",
+  "AP News",
+  "Associated Press",
+  "AFP",
+  "BBC",
+  "Bloomberg",
+  "Financial Times",
+  "WSJ",
+  "The Wall Street Journal",
+  "Wall Street Journal",
+  "The New York Times",
+  "New York Times",
+  "The Washington Post",
+  "Washington Post",
+  "The Guardian",
+  "NPR",
+  "The Economist",
+  "CNBC",
+  "Axios",
+  "STAT",
+  "Nature",
+  "Science",
+  "Al Jazeera",
+  "DW",
+  "NBC News",
+  "CBS News",
+  "ABC News",
+  "CNN",
+  "POLITICO",
+  "Ars Technica",
+  "The Verge",
+  "TechCrunch",
+  "SpaceNews",
+  "Spaceflight Now"
+ ],
+ "strict_points": {
+  "3": 6,
+  "5": 12
+ },
+ "casualties": {
+  "10": 8,
+  "50": 16,
+  "200": 28
+ },
+ "levels": {
+  "must": 58,
+  "worth": 36
+ },
+ "hedge": "\\b(accus\\w+|alleg\\w+|reportedly|rumou?r\\w*|leak(s|ed)?|claims?|unconfirmed|sources say|said to be|appears? to|linked to|linking|suspected|could|may|might|fears?)\\b"
+}

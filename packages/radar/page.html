@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>情报雷达</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#161412;--deep:#0f0e0c;--ink:#f3eee6;--dim:#aca399;--line:#38332e;--hot:#ff7a66;--ok:#8fc9b5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+main,.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+button,select{font:inherit;color:inherit;background:var(--deep);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.3;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);padding-block:22px 18px;border-bottom:1px solid var(--line)}
+header h1{font-size:34px}#state{margin:4px 0 14px;color:var(--dim);font-size:14px}#state.old{color:var(--hot)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+#prefs{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}#prefs[hidden]{display:none}
+#prefs p{margin:0 0 10px;color:var(--dim);font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#grid label{font-size:14px}#grid select{width:100%;font-size:16px;margin-top:3px}
+</style>
+<header><div class="in"><h1>情报雷达</h1><p id="state"></p>
+<div class="bar" id="win"><button id="w-since" data-w="since">上次看完之后</button><button id="w-24" data-w="24">24 小时</button><button id="w-72" data-w="72">3 天</button><button id="tune" aria-expanded="false">调整关注领域</button></div>
+<div id="prefs" hidden><p>改了立刻重排，记在这个浏览器里。</p><div id="grid"></div></div></div></header>
+<style>
+ol{list-style:none;margin:0;padding:0}
+#top li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:0 14px;padding-block:20px;border-bottom:1px solid var(--line)}
+#top b.n{font:700 30px/1.1 "Noto Serif SC",serif;color:var(--dim);text-align:right}
+#top li:nth-child(-n+3) b.n{color:var(--hot)}
+#top h2{font-size:20px}#top li:first-child h2{font-size:clamp(23px,3vw,29px);line-height:1.25}
+#top h2 a{text-decoration:none}#top h2 a:hover{text-decoration:underline}
+.meta,.why,.src{font-size:14px;color:var(--dim);margin:4px 0 0}.meta em{font-style:normal;color:var(--ok)}.meta em.must{color:var(--hot);font-weight:700}
+.sum{margin:8px 0 0;max-width:44em}
+#end{padding-block:28px;text-align:center}#end p{margin:0 0 12px;color:var(--dim)}#end button{background:var(--hot);border-color:var(--hot);color:#1c0d09;font-weight:700}
+#none{padding-block:56px;font-size:20px}
+</style>
+<main><ol id="top"></ol><p id="none" hidden></p><div id="end"><p id="endtxt"></p><button id="done">看完了</button></div>
+<style>
+#rest{padding-bottom:40px}#rest h2{font-size:22px;margin-bottom:8px}
+details{border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer}summary span{color:var(--dim);font-size:14px}
+#rest li{padding:8px 0;font-size:15px}#rest small{color:var(--dim);font-size:13px;display:block}
+footer{color:var(--dim);font-size:14px;padding-bottom:40px}
+</style>
+<section id="rest"><h2>其余，按领域收起</h2><div id="folds"></div></section>
+<footer>排序全部来自公开规则，没有推荐算法，也不用 AI。标题和摘要都是来源原文。“可信度”只看有哪些来源在报、标题是不是指控或传闻，不能判断真假。<p id="health"></p></footer></main>
+<script>
+{
+const D=/*DATA*/null;
+const NAMES={ai_cs:'AI 与计算机',economy_finance:'经济金融',world_politics:'国际政治',natural_science:'自然科学',engineering:'工程航天',business:'商业公司',history_society:'历史社会',transport_racing:'交通赛车',medicine:'医学',tech:'消费科技',general:'综合'};
+const $=id=>document.getElementById(id),H=36e5;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),safe=u=>/^https:\/\//.test(u)?esc(u):'#';
+const clock=t=>{const d=new Date(t),h=d.getHours(),p=h<6?'凌晨':h<12?'早上':h<13?'中午':h<18?'下午':'晚上';return `${d.getMonth()+1}月${d.getDate()}日 ${p}${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}`};
+const ago=t=>{const h=(Date.now()-new Date(t))/H;return h<1?'不到 1 小时前':h<48?Math.round(h)+' 小时前':Math.round(h/24)+' 天前'};
+let pref=load('pin.pref',{}),read=load('pin.read',null),win=read?'since':'24';
+const bonus=d=>pref[d]==='up'?18:pref[d]==='down'?0:D.domain_default[d]||0;
+const why=e=>[...e.reasons,...(bonus(e.domain)?[[NAMES[e.domain],bonus(e.domain)]]:[]),...(pref[e.domain]==='down'?[['你选了少看，总分乘 0.4','']]:[])];
+const lv=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>=D.levels.must?'必看':s>=D.levels.worth?'值得看':'可略过'};
+const made=new Date(D.generated_at).getTime();
+const score=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>0?s*.5**(Math.max(0,made-new Date(e.time))/H/D.half_life_hours):s};
+function draw(){
+  const from=win==='since'?new Date(read||0).getTime():made-win*H;
+  // "Since" uses the moment the collector first saw the story, so late arrivals are never skipped.
+  const pool=D.events.filter(e=>win==='since'?Math.max(new Date(e.first_seen),new Date(e.time))>from:new Date(e.time)>=from).sort((a,b)=>score(b)-score(a));
+  const top=[],used={};for(const e of pool){if(top.length>=15)break;if(score(e)<=0||(used[e.domain]||0)>=5||(top.length>=5&&lv(e)==='可略过'))continue;used[e.domain]=(used[e.domain]||0)+1;top.push(e)}
+  $('top').innerHTML=top.map((e,i)=>`<li><b class="n">${i+1}</b><div><h2><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a></h2><p class="meta"><em class="${lv(e)==='必看'?'must':''}">${lv(e)}</em> · 可信度${esc(e.trust)}（${esc(e.trust_why.join('；'))}） · ${esc(NAMES[e.domain])} · ${ago(e.time)}</p>${e.summary?`<p class="sum">${esc(e.summary)}</p>`:''}<p class="why">为什么排这里：${why(e).map(r=>esc(r[0])+' '+(r[1]>0?'+':'')+r[1]).join('，')}</p><p class="src">原文：${e.links.map(l=>`<a href="${safe(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])}</a>`).join('、')}</p></div></li>`).join('');
+  $('none').hidden=!!top.length;$('none').textContent='上次看完之后没有新内容。';
+  $('end').hidden=!top.length;$('endtxt').textContent=`到底了，共 ${top.length} 件。不够分量的都收在下面。`;
+  const left=pool.filter(e=>!top.includes(e)),by={};left.forEach(e=>(by[e.domain]??=[]).push(e));
+  $('folds').innerHTML=Object.keys(NAMES).filter(d=>by[d]).map(d=>`<details><summary>${NAMES[d]}<span>${by[d].length} 件</span></summary><ol>${by[d].slice(0,25).map(e=>`<li><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a><small>${esc(e.links[0][0])} · ${ago(e.time)}</small></li>`).join('')}</ol></details>`).join('');
+  $('rest').hidden=!left.length;
+  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===win));
+  $('w-since').hidden=!read;
+  const age=(Date.now()-made)/H;$('state').className=age>3?'old':'';
+  $('state').textContent=`采集于 ${clock(D.generated_at)}（${ago(D.generated_at)}），${D.feeds_total} 个来源中 ${D.feeds_ok} 个正常${age>3?'。这是旧快照，之后的新闻不在里面。':'。'}`;
+}
+$('grid').innerHTML=Object.entries(NAMES).map(([d,n])=>`<label for="p-${d}">${n}<select id="p-${d}" data-d="${d}"><option value="">正常</option><option value="up">重点关注</option><option value="down">少看</option></select></label>`).join('');
+document.querySelectorAll('[data-d]').forEach(s=>{s.value=pref[s.dataset.d]||'';s.addEventListener('change',()=>{pref[s.dataset.d]=s.value;save('pin.pref',pref);draw()})});
+document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{win=b.dataset.w;draw()}));
+$('tune').addEventListener('click',()=>{const p=$('prefs');p.hidden=!p.hidden;$('tune').setAttribute('aria-expanded',!p.hidden)});
+$('done').addEventListener('click',()=>{read=D.generated_at;save('pin.read',read);win='since';draw();scrollTo(0,0)});
+{
+  const t=D.runs.map(r=>+new Date(r)),gap=Math.max(0,...t.slice(1).map((x,i)=>x-t[i]))/H,span=(made-t[0])/H;
+  $('health').textContent=t.length<2?'运行记录：刚开始。':`运行记录：过去 ${span<48?Math.round(span)+' 小时':Math.round(span/24)+' 天'}更新 ${t.length} 次，最长间隔 ${gap<1?Math.round(gap*60)+' 分钟':gap.toFixed(1)+' 小时'}。`+(D.down.length?`本次没连上：${D.down.join('、')}。`:'');
+}
+const opened=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-opened>18e5)location.reload()});
+draw();
+}
+</script></body></html>

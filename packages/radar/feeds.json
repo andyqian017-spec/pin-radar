@@ -1,0 +1,500 @@
+{
+ "schema_version": 1,
+ "note": "Candidate public feeds. Only metadata (title, link, time, short summary) is stored. A feed stays enabled only after a real collection run shows status ok. Nine domains plus \"general\" for mixed front pages. kind=editor feeds are ranking signals (a human or community put the story on a front page).",
+ "feeds": [
+  {
+   "id": "openai_news",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://openai.com/news/rss.xml",
+   "publisher": "OpenAI"
+  },
+  {
+   "id": "google_ai_blog",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://blog.google/technology/ai/rss/",
+   "publisher": "Google"
+  },
+  {
+   "id": "deepmind_blog",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://deepmind.google/blog/rss.xml",
+   "publisher": "Google"
+  },
+  {
+   "id": "huggingface_blog",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://huggingface.co/blog/feed.xml",
+   "publisher": "Hugging Face"
+  },
+  {
+   "id": "arxiv_cs_ai",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "research",
+   "url": "https://rss.arxiv.org/rss/cs.AI",
+   "max_items": 25,
+   "publisher": "arXiv"
+  },
+  {
+   "id": "cisa_news",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.cisa.gov/news.xml",
+   "publisher": "CISA"
+  },
+  {
+   "id": "fed_all",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+   "publisher": "Federal Reserve"
+  },
+  {
+   "id": "ecb_press",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.ecb.europa.eu/rss/press.html",
+   "publisher": "ECB"
+  },
+  {
+   "id": "boe_news",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.bankofengland.co.uk/rss/news",
+   "publisher": "Bank of England"
+  },
+  {
+   "id": "bls_latest",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.bls.gov/feed/bls_latest.rss",
+   "publisher": "BLS"
+  },
+  {
+   "id": "bea_news",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://apps.bea.gov/rss/rss.xml",
+   "publisher": "BEA"
+  },
+  {
+   "id": "imf_news",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.imf.org/en/News/rss?language=eng",
+   "enabled": false,
+   "disabled_reason": "HTTP 403 on 2026-12-15 run"
+  },
+  {
+   "id": "un_news_en",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+   "enabled": false,
+   "publisher": "UN",
+   "disabled_reason": "PARSE_FAILED on every run; zh feed works"
+  },
+  {
+   "id": "un_news_zh",
+   "domain": "world_politics",
+   "lang": "zh",
+   "kind": "official",
+   "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml",
+   "publisher": "UN"
+  },
+  {
+   "id": "state_dept",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.state.gov/rss-feed/press-releases/feed/",
+   "enabled": false,
+   "disabled_reason": "HTTP 403 on 2026-12-15 run"
+  },
+  {
+   "id": "whitehouse_news",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.whitehouse.gov/news/feed/",
+   "publisher": "White House"
+  },
+  {
+   "id": "hkg_en",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.info.gov.hk/gia/rss/general_en.xml",
+   "publisher": "HK Gov",
+   "enabled": false,
+   "disabled_reason": "duplicate of hkg_zh; routine local notices crowded out world news"
+  },
+  {
+   "id": "hkg_zh",
+   "domain": "world_politics",
+   "lang": "zh",
+   "kind": "official",
+   "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
+   "publisher": "HK Gov"
+  },
+  {
+   "id": "usgs_quakes",
+   "domain": "natural_science",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+   "format": "geojson",
+   "publisher": "USGS"
+  },
+  {
+   "id": "nasa_news",
+   "domain": "natural_science",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.nasa.gov/news-release/feed/",
+   "publisher": "NASA"
+  },
+  {
+   "id": "nature_news",
+   "domain": "natural_science",
+   "lang": "en",
+   "kind": "research",
+   "url": "https://www.nature.com/nature.rss",
+   "publisher": "Nature"
+  },
+  {
+   "id": "science_news",
+   "domain": "natural_science",
+   "lang": "en",
+   "kind": "research",
+   "url": "https://www.science.org/rss/news_current.xml",
+   "publisher": "Science"
+  },
+  {
+   "id": "nhc_atlantic",
+   "domain": "natural_science",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.nhc.noaa.gov/index-at.xml",
+   "publisher": "NHC"
+  },
+  {
+   "id": "ieee_spectrum",
+   "domain": "engineering",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://spectrum.ieee.org/feeds/feed.rss",
+   "publisher": "IEEE Spectrum"
+  },
+  {
+   "id": "esa_news",
+   "domain": "engineering",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.esa.int/rssfeed/Our_Activities/Space_News",
+   "enabled": false,
+   "disabled_reason": "HTTP 404 on 2026-12-15 run"
+  },
+  {
+   "id": "nist_news",
+   "domain": "engineering",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.nist.gov/news-events/news/rss.xml",
+   "publisher": "NIST"
+  },
+  {
+   "id": "sec_press",
+   "domain": "business",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.sec.gov/news/pressreleases.rss",
+   "publisher": "SEC"
+  },
+  {
+   "id": "ftc_press",
+   "domain": "business",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.ftc.gov/feeds/press-release.xml",
+   "publisher": "FTC"
+  },
+  {
+   "id": "nvidia_news",
+   "domain": "business",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://nvidianews.nvidia.com/releases.xml",
+   "publisher": "Nvidia"
+  },
+  {
+   "id": "apple_newsroom",
+   "domain": "business",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://www.apple.com/newsroom/rss-feed.rss",
+   "publisher": "Apple"
+  },
+  {
+   "id": "microsoft_news",
+   "domain": "business",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://news.microsoft.com/feed/",
+   "enabled": false,
+   "disabled_reason": "stale: newest item 2025-05"
+  },
+  {
+   "id": "pew_research",
+   "domain": "history_society",
+   "lang": "en",
+   "kind": "research",
+   "url": "https://www.pewresearch.org/feed/",
+   "publisher": "Pew Research"
+  },
+  {
+   "id": "owid",
+   "domain": "history_society",
+   "lang": "en",
+   "kind": "research",
+   "url": "https://ourworldindata.org/atom.xml",
+   "publisher": "Our World in Data"
+  },
+  {
+   "id": "motorsport_indycar",
+   "domain": "transport_racing",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.motorsport.com/rss/indycar/news/",
+   "publisher": "Motorsport"
+  },
+  {
+   "id": "motorsport_supercars",
+   "domain": "transport_racing",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.motorsport.com/rss/supercars/news/",
+   "enabled": false,
+   "disabled_reason": "HTTP 404 on 2026-12-15 run"
+  },
+  {
+   "id": "faa_press",
+   "domain": "transport_racing",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.faa.gov/newsroom/press_releases/rss",
+   "publisher": "FAA"
+  },
+  {
+   "id": "fda_press",
+   "domain": "medicine",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+   "publisher": "FDA"
+  },
+  {
+   "id": "who_news",
+   "domain": "medicine",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.who.int/rss-feeds/news-english.xml",
+   "enabled": false,
+   "disabled_reason": "stale: newest item 2026-10"
+  },
+  {
+   "id": "nih_news",
+   "domain": "medicine",
+   "lang": "en",
+   "kind": "official",
+   "url": "https://www.nih.gov/news-releases/feed.xml",
+   "publisher": "NIH"
+  },
+  {
+   "id": "gnews_top",
+   "domain": "general",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+   "max_items": 30
+  },
+  {
+   "id": "gnews_world",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+   "max_items": 25
+  },
+  {
+   "id": "gnews_business",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+   "max_items": 25
+  },
+  {
+   "id": "gnews_technology",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+   "max_items": 25
+  },
+  {
+   "id": "gnews_science",
+   "domain": "natural_science",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
+   "max_items": 25
+  },
+  {
+   "id": "gnews_health",
+   "domain": "medicine",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en",
+   "max_items": 25
+  },
+  {
+   "id": "gnews_anthropic",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "company",
+   "url": "https://news.google.com/rss/search?q=site:anthropic.com/news+when:7d&hl=en-US&gl=US&ceid=US:en",
+   "max_items": 10,
+   "publisher": "Anthropic"
+  },
+  {
+   "id": "techmeme",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://www.techmeme.com/feed.xml",
+   "max_items": 20
+  },
+  {
+   "id": "hn_front",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.ycombinator.com/rss",
+   "max_items": 30,
+   "publisher": "Hacker News"
+  },
+  {
+   "id": "bbc_world",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "publisher": "BBC"
+  },
+  {
+   "id": "bbc_zh",
+   "domain": "world_politics",
+   "lang": "zh",
+   "kind": "media",
+   "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+   "publisher": "BBC"
+  },
+  {
+   "id": "npr_news",
+   "domain": "general",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://feeds.npr.org/1001/rss.xml",
+   "publisher": "NPR"
+  },
+  {
+   "id": "guardian_world",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.theguardian.com/world/rss",
+   "publisher": "The Guardian"
+  },
+  {
+   "id": "aljazeera",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.aljazeera.com/xml/rss/all.xml",
+   "publisher": "Al Jazeera"
+  },
+  {
+   "id": "cnbc_top",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+   "publisher": "CNBC"
+  },
+  {
+   "id": "verge",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.theverge.com/rss/index.xml",
+   "publisher": "The Verge"
+  },
+  {
+   "id": "techcrunch",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://techcrunch.com/feed/",
+   "publisher": "TechCrunch"
+  },
+  {
+   "id": "arstechnica",
+   "domain": "ai_cs",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://feeds.arstechnica.com/arstechnica/index",
+   "publisher": "Ars Technica"
+  },
+  {
+   "id": "spacenews",
+   "domain": "engineering",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://spacenews.com/feed/",
+   "publisher": "SpaceNews"
+  },
+  {
+   "id": "stat_news",
+   "domain": "medicine",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.statnews.com/feed/",
+   "publisher": "STAT"
+  },
+  {
+   "id": "speedcafe",
+   "domain": "transport_racing",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://speedcafe.com/feed/",
+   "publisher": "Speedcafe"
+  }
+ ]
+}
