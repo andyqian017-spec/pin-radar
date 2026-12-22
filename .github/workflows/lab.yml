@@ -13,11 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
-      - run: |
-          mkdir -p site; B=https://andyqian017-spec.github.io/pin-radar
-          for f in latest.json health.json runs.json judge.json; do curl -fsSL -o site/$f "$B/$f?t=$GITHUB_RUN_ID"; done
-      - run: bash packages/radar/model.sh
-      - run: python3 packages/radar/judge.py --data site --budget 240
-      - if: always()
-        run: free -m; tail -40 ~/radar-model/embed.log | cut -c1-200
+          mkdir -p lab/live; B=https://andyqian017-spec.github.io/pin-radar
+          for f in latest.json health.json runs.json judge.json vectors.json; do curl -fsSL -o lab/live/$f "$B/$f?t=$GITHUB_RUN_ID"; done
+          git config user.name radar-lab; git config user.email radar@users.noreply.github.com
+          git add lab/live && git commit -qm "lab live copy" && git push -q
