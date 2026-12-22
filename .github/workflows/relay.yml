@@ -32,5 +32,6 @@ jobs:
           fi
       - name: Start the radar and the next relay
         run: |
-          gh workflow run radar.yml --ref main
+          # The next relay first, so a problem with the radar cannot break the chain.
           gh workflow run relay.yml --ref main
+          gh workflow run radar.yml --ref main
