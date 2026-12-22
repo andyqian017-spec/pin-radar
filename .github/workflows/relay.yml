@@ -1,4 +1,4 @@
-# Keeps the half-hour rhythm of the one approved task, because GitHub's own
+# Keeps the 15-minute rhythm (set by the owner) of the one approved task, because GitHub's own
 # schedule proved unreliable (0 of 7 slots ran on 2026-12-21).
 # The job waits in the "half-hour" environment (its wait timer uses no machine),
 # then starts one radar run and the next relay.
@@ -26,8 +26,8 @@ jobs:
           created=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
           waited=$(( ( $(date +%s) - $(date -d "$created" +%s) ) / 60 ))
           echo "waited $waited minutes"
-          if [ "$waited" -lt 20 ]; then
-            echo "::error::Waited only $waited minutes. Set the wait timer of the half-hour environment to 28. Relay stopped."
+          if [ "$waited" -lt 10 ]; then
+            echo "::error::Waited only $waited minutes. Set the wait timer of the half-hour environment to 13. Relay stopped."
             exit 1
           fi
       - name: Start the radar and the next relay

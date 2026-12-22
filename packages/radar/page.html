@@ -88,7 +88,7 @@ $('done').addEventListener('click',()=>{read=D.generated_at;save('pin.read',read
   $('health').textContent=t.length<2?'运行记录：刚开始。':`运行记录：过去 ${span<48?Math.round(span)+' 小时':Math.round(span/24)+' 天'}更新 ${t.length} 次，最长间隔 ${gap<1?Math.round(gap*60)+' 分钟':gap.toFixed(1)+' 小时'}。`+(D.down.length?`本次没连上：${D.down.join('、')}。`:'');
 }
 const opened=Date.now();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-opened>18e5)location.reload()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-opened>9e5)location.reload()});
 draw();
 }
 </script></body></html>
