@@ -93,6 +93,44 @@ class RankTests(unittest.TestCase):
         self.assertEqual(top[-1]['domain'], 'world_politics')
 
 
+class ModelRatingTests(unittest.TestCase):
+    def book(self, **marks):
+        return {'marks': {rk.title_key(t): {'imp': i, 'kind': k} for t, (i, k) in marks.items()}, 'en': {}, 'same': []}
+
+    def test_quiet_serious_news_beats_popular_trivia(self):
+        serious, trivia = 'Drone attack on market kills dozens', 'Studio film breaks weekend record'
+        rows = [item(1, 'aljazeera', serious, domain='world_politics')]
+        rows += [item(2 + i, s, trivia, domain='economy_finance') for i, s in enumerate(['cnbc_top', 'bbc_world', 'npr_news', 'verge', 'sky'])]
+        book = self.book(**{serious: (4.6, {'A': 1}), trivia: (2.2, {'A': 1})})
+        self.assertEqual(rk.build(rows, W, NOW, book)[0]['title'], serious)
+
+    def test_opinion_is_pushed_down_and_claim_lowers_trust(self):
+        rows = [item(1, 'bbc_world', 'Why the central bank is wrong', publisher='BBC'), item(2, 'npr_news', 'Minister took bribes, aides allege', publisher='NPR')]
+        book = self.book(**{'Why the central bank is wrong': (3.6, {'C': .9}), 'Minister took bribes, aides allege': (3.6, {'B': .9, 'A': .1})})
+        first, second = rk.build(rows, W, NOW, book)
+        self.assertEqual((first['id'], first['trust']), ('2', '待证实'))
+        self.assertLess(second['points'], first['points'])
+
+    def test_unrated_event_cannot_reach_top_levels(self):
+        e = rk.build([item(i, s, 'Introducing GPT-7') for i, s in enumerate(['a', 'b', 'c', 'd', 'e'])], W, NOW, self.book())[0]
+        self.assertEqual(rk.level(e, W), '可略过')
+
+    def test_confirmed_pair_joins_across_languages(self):
+        rows = [item(1, 'bbc_world', 'China confirms virus cases'), {**item(2, 'bbc_zh', '中国确诊病毒病例'), 'lang': 'zh'}]
+        book = {**self.book(), 'same': [[rk.title_key(rows[0]['title']), rk.title_key(rows[1]['title'])]]}
+        self.assertEqual(len(rk.build(rows, W, NOW, book)), 1)
+        self.assertEqual(len(rk.build(rows, W, NOW)), 2)
+
+    def test_factcheck_never_ranks_but_warns(self):
+        rows = [item(1, 'snopes', 'Did the mayor ban bicycles in Springfield town?', kind='factcheck'),
+                item(2, 'bbc_world', 'Mayor ban on bicycles in Springfield town begins', publisher='BBC')]
+        e = rk.build(rows, W, NOW)
+        self.assertEqual(len(e), 1)
+        self.assertIn('有事实核查文章，先看它', e[0]['trust_why'])
+        alone = rk.build(rows[:1], W, NOW)[0]
+        self.assertEqual((alone['domain'], alone['points']), ('factcheck', 0))
+
+
 class SameWordTests(unittest.TestCase):
     def test_same_story_in_different_words(self):
         titles = ['EU sends experts to Serbia to help investigate explosives factory blasts', 'Russia accused of involvement in deadly Serbia factory blasts',
@@ -108,7 +146,7 @@ class SameWordTests(unittest.TestCase):
 
 class TrustTests(unittest.TestCase):
     def one(self, title, source='gnews_world', outlets=(), **k):
-        rel = [{'title': title, 'publisher': p} for p in outlets]
+        rel = [{'title': f'{title} {p} {n} own wording here{n}', 'publisher': p} for n, p in enumerate(outlets)]
         k.setdefault('kind', 'editor')
         return rk.build([item(1, source, title, domain=k.pop('domain', 'world_politics'), related=rel, position=2, **k)], W, NOW)[0]
 
@@ -122,6 +160,11 @@ class TrustTests(unittest.TestCase):
         e = self.one('Russia accused of involvement in factory blasts', outlets=['Reuters', 'BBC', 'The New York Times'])
         self.assertEqual(e['trust'], '一般')
         self.assertIn('标题是指控、传闻或推测', e['trust_why'])
+
+    def test_copies_of_one_agency_story_count_once(self):
+        rel = [{'title': 'Dam fails in Ecuador', 'publisher': p} for p in ('Reuters', 'CNN', 'NBC News', 'BBC')]
+        e = rk.build([item(1, 'gnews_world', 'Dam fails in Ecuador', domain='world_politics', kind='editor', related=rel, publisher='Reuters')], W, NOW)[0]
+        self.assertEqual(e['trust'], '一般')
 
     def test_company_statement_alone_is_not_high(self):
         self.assertEqual(self.one('Introducing GPT-7', 'openai_news', kind='company', domain='ai_cs')['trust'], '一般')

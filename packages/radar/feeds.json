@@ -106,9 +106,8 @@
    "lang": "en",
    "kind": "official",
    "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
-   "enabled": false,
-   "publisher": "UN",
-   "disabled_reason": "PARSE_FAILED on every run; zh feed works"
+   "enabled": true,
+   "publisher": "UN"
   },
   {
    "id": "un_news_zh",
@@ -495,6 +494,142 @@
    "kind": "media",
    "url": "https://speedcafe.com/feed/",
    "publisher": "Speedcafe"
+  },
+  {
+   "id": "sky_world",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://feeds.skynews.com/feeds/rss/world.xml",
+   "publisher": "Sky News"
+  },
+  {
+   "id": "france24",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.france24.com/en/rss",
+   "publisher": "France 24"
+  },
+  {
+   "id": "dw_top",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://rss.dw.com/rdf/rss-en-top",
+   "publisher": "DW"
+  },
+  {
+   "id": "nyt_home",
+   "domain": "general",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+   "publisher": "The New York Times"
+  },
+  {
+   "id": "abc_top",
+   "domain": "general",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://abcnews.go.com/abcnews/topstories",
+   "publisher": "ABC News"
+  },
+  {
+   "id": "cbs_top",
+   "domain": "general",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.cbsnews.com/latest/rss/main",
+   "publisher": "CBS News"
+  },
+  {
+   "id": "wsj_world",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+   "publisher": "WSJ",
+   "max_items": 30
+  },
+  {
+   "id": "ft_home",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://www.ft.com/rss/home",
+   "publisher": "Financial Times"
+  },
+  {
+   "id": "bloomberg_mkt",
+   "domain": "economy_finance",
+   "lang": "en",
+   "kind": "media",
+   "url": "https://feeds.bloomberg.com/markets/news.rss",
+   "publisher": "Bloomberg"
+  },
+  {
+   "id": "gnews_nation",
+   "domain": "general",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+   "max_items": 25
+  },
+  {
+   "id": "snopes",
+   "domain": "general",
+   "lang": "en",
+   "kind": "factcheck",
+   "url": "https://www.snopes.com/feed/",
+   "publisher": "Snopes",
+   "max_items": 20
+  },
+  {
+   "id": "politifact",
+   "domain": "general",
+   "lang": "en",
+   "kind": "factcheck",
+   "url": "https://www.politifact.com/rss/factchecks/",
+   "publisher": "PolitiFact",
+   "max_items": 20
+  },
+  {
+   "id": "fullfact",
+   "domain": "general",
+   "lang": "en",
+   "kind": "factcheck",
+   "url": "https://fullfact.org/feed/all/",
+   "publisher": "Full Fact",
+   "max_items": 20
+  },
+  {
+   "id": "leadstories",
+   "domain": "general",
+   "lang": "en",
+   "kind": "factcheck",
+   "url": "https://leadstories.com/atom.xml",
+   "publisher": "Lead Stories",
+   "max_items": 20
+  },
+  {
+   "id": "factcheck_org",
+   "domain": "general",
+   "lang": "en",
+   "kind": "factcheck",
+   "url": "https://www.factcheck.org/feed/",
+   "publisher": "FactCheck.org",
+   "max_items": 20
+  },
+  {
+   "id": "wiki_current",
+   "domain": "world_politics",
+   "lang": "en",
+   "kind": "editor",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&page=Portal:Current_events/{day}",
+   "publisher": "Wikipedia",
+   "format": "wiki",
+   "max_items": 60
   }
  ]
 }

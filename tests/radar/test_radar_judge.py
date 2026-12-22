@@ -1,0 +1,75 @@
+"""Offline tests for packages/radar/judge.py with a fake model."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'packages/radar'))
+import judge as jd  # noqa: E402
+
+NOW = '2026-12-21T22:00:00Z'
+
+
+def item(n, title, lang='en', source='bbc_world', domain='world_politics'):
+    return {'id': str(n), 'source_id': source, 'publisher': source, 'title': title, 'url': f'https://x.test/{n}', 'summary': '',
+            'domain': domain, 'lang': lang, 'source_kind': 'media', 'source_published_at': '2026-12-21T20:00:00Z',
+            'first_seen_at': NOW, 'last_seen_at': NOW}
+
+
+class Fake:
+    def __init__(self):
+        self.calls = []
+
+    def choose(self, system, user, allowed):
+        self.calls.append((allowed, user))
+        if allowed == 'YN':
+            return {'Y': 0.95, 'N': 0.05}
+        if allowed == 'ABCDE':
+            return {'A': 1.0}
+        if 'broken' in user:
+            raise ValueError('no usable answer')
+        return {'4': 0.5, '5': 0.5} if 'attack' in user else {'1': 1.0}
+
+    def text(self, system, user):
+        return 'Drone attack hits market in Sudan city'
+
+
+class JudgeTests(unittest.TestCase):
+    def run_once(self, items, model, d, budget=1000):
+        (Path(d) / 'latest.json').write_text(json.dumps({'generated_at': NOW, 'items': items}))
+        return jd.run(Path(d), model, budget)
+
+    def test_rates_once_and_remembers(self):
+        with tempfile.TemporaryDirectory() as d:
+            model = Fake()
+            rows = [item(1, 'Drone attack on market'), item(2, 'Cake recipe')]
+            self.assertEqual(self.run_once(rows, model, d)['rated'], 2)
+            n = len(model.calls)
+            second = self.run_once(rows, model, d)
+            self.assertEqual((second['rated'], len(model.calls)), (0, n))
+
+    def test_bad_answer_is_skipped_not_guessed(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = self.run_once([item(1, 'broken headline'), item(2, 'Drone attack on market')], Fake(), d)
+            self.assertEqual((out['rated'], out['failed']), (1, 1))
+
+    def test_chinese_report_joins_english_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.run_once([item(1, 'Drone attack on crowded market in Sudan'), item(2, '苏丹市场遭 attack 袭击', 'zh', 'bbc_zh')], Fake(), d)
+            book = json.loads((Path(d) / 'judge.json').read_text())
+            state = json.loads((Path(d) / 'latest.json').read_text())
+            weights = json.loads((ROOT / 'packages/radar/weights.json').read_text())
+            self.assertEqual(len(jd.rank.build(state['items'], weights, NOW, book)), 1)
+
+    def test_budget_stops_the_work(self):
+        with tempfile.TemporaryDirectory() as d:
+            ticks = iter(range(0, 100000, 10))
+            (Path(d) / 'latest.json').write_text(json.dumps({'generated_at': NOW, 'items': [item(i, f'Topic{i} word{i} attack{i}') for i in range(50)]}))
+            out = jd.run(Path(d), Fake(), 100, clock=lambda: next(ticks))
+            self.assertLess(out['rated'], 50)
+
+
+if __name__ == '__main__':
+    unittest.main()

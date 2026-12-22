@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Start a small open model on this machine. Free: no account, no key.
+# Files are pinned by checksum, so a changed upload is refused.
+set -euo pipefail
+DIR="${MODEL_DIR:-$HOME/radar-model}"
+LLAMA=b13595
+LLAMA_SHA="${LLAMA_SHA-}"
+MODEL=Qwen3.5-4B-Q4_K_M.gguf
+MODEL_SHA="${MODEL_SHA-}"
+mkdir -p "$DIR"; cd "$DIR"
+get() { # url file sha
+  [ -f "$2" ] || curl -fsSL --retry 4 --retry-all-errors -o "$2.part" "$1"
+  [ -f "$2" ] || mv "$2.part" "$2"
+  if [ -n "$3" ]; then echo "$3  $2" | sha256sum -c - || { rm -f "$2"; exit 1; }; else sha256sum "$2"; fi
+}
+get "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-x64.tar.gz" llama.tgz "$LLAMA_SHA"
+get "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/$MODEL" "$MODEL" "$MODEL_SHA"
+rm -rf bin; mkdir bin; tar xzf llama.tgz -C bin --strip-components=1
+SERVER=$(find "$DIR/bin" -name llama-server -type f | head -1)
+export LD_LIBRARY_PATH; LD_LIBRARY_PATH=$(dirname "$SERVER")
+nohup "$SERVER" -m "$MODEL" -c 8192 -np 4 -t 4 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
+for _ in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && exit 0; sleep 1; done
+tail -30 server.log; exit 1

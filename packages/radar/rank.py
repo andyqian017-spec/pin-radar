@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""PIN Radar ranking: items -> events -> explainable score. No AI, no network.
+"""PIN Radar ranking: items -> events -> explainable score. No network.
+
+Importance comes mainly from judge.json, the ratings of a small open model that
+runs on the same free machine (judge.py). Without a rating the older rules apply,
+but such an event cannot reach the top levels.
 
 Every point carries a reason that the page shows. Weights live in weights.json.
 Domain points and age decay are applied last, on the page, so the owner can
@@ -10,6 +14,7 @@ Usage: python3 packages/radar/rank.py --data data/radar --page packages/radar/pa
 from __future__ import annotations
 
 import argparse
+import hashlib
 import datetime as dt
 import json
 import math
@@ -38,6 +43,10 @@ MODEL = re.compile(r'\b(gpt|opus|sonnet|haiku|fable|gemini|llama|grok|qwen|deeps
 OUTBREAK = re.compile(r'\b(mers|sars|ebola|marburg|mpox|nipah|h5n1|h7n9)\b', re.I)  # rare enough to name one event
 MIXED = {'gnews_technology', 'gnews_business', 'gnews_top', 'techmeme', 'hn_front', 'verge', 'techcrunch', 'arstechnica', 'npr_news', 'cnbc_top'}
 CJK = re.compile(r'[\u4e00-\u9fff]')
+
+
+def title_key(title: str) -> str:
+    return hashlib.sha256(title.encode()).hexdigest()[:12]
 
 
 def hours(ts: str) -> float:
@@ -72,7 +81,7 @@ def similarity(a: set, b: set, idf: dict) -> float:
     return max(cosine, 0.75 * weight(shared) / min(weight(a), weight(b)))
 
 
-def prepare(item: dict, words: list | None = None) -> dict:
+def prepare(item: dict, words: list | None = None, judge: dict | None = None) -> dict:
     item = dict(item)
     if item['source_id'] == 'techmeme':
         credit = TECHMEME_CREDIT.search(item['title'])
@@ -87,11 +96,14 @@ def prepare(item: dict, words: list | None = None) -> dict:
         item['domain'] = hit or ('tech' if item['domain'] == 'ai_cs' else item['domain'])
     item['time'] = item['source_published_at'] or item['first_seen_at']
     item['models'] = {f'{a.lower()} {b}' for a, b in MODEL.findall(item['title'])} | {m.lower() for m in OUTBREAK.findall(item['title'])}
-    item['titles'] = [tokens(item['title'])] + [tokens(r['title']) for r in item.get('related', [])]
+    item['key'] = title_key(item['title'])
+    english = (judge or {}).get('en', {}).get(item['key'])  # used for matching only, never shown
+    item['match_lang'] = 'en' if english else item['lang']
+    item['titles'] = [tokens(english or item['title'])] + [tokens(r['title']) for r in item.get('related', [])]
     return item
 
 
-def cluster(items: list[dict]) -> list[list[dict]]:
+def cluster(items: list[dict], same: list | None = None) -> list[list[dict]]:
     """Greedy grouping. Compares with every headline in a group, and needs the
     match to hold for the group's lead headline or for two headlines, so one
     loose match cannot chain unrelated stories together."""
@@ -102,13 +114,13 @@ def cluster(items: list[dict]) -> list[list[dict]]:
     order = sorted(items, key=lambda i: (-len(i.get('related', [])), i['time']))
     for item in order:
         if item['source_id'] == 'usgs_quakes':  # each quake is its own event
-            groups.append({'items': [item], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['lang']})
+            groups.append({'items': [item], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['match_lang']})
             continue
         candidates = set().union(*(index.get(t, set()) for t in item['titles'][0] | item['models']))
         best, best_score = None, 0.0
         for g in candidates:
             group = groups[g]
-            if group['lang'] != item['lang'] or abs(hours(group['time']) - hours(item['time'])) > WINDOW_H:
+            if group['lang'] != item['match_lang'] or abs(hours(group['time']) - hours(item['time'])) > WINDOW_H:
                 continue
             scores = sorted((similarity(item['titles'][0], t, idf) for t in group['titles']), reverse=True)
             lead = similarity(item['titles'][0], group['titles'][0], idf)
@@ -118,7 +130,7 @@ def cluster(items: list[dict]) -> list[list[dict]]:
             if score > best_score:
                 best, best_score = g, score
         if best is None or best_score < SIMILAR:
-            groups.append({'items': [], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['lang']})
+            groups.append({'items': [], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['match_lang']})
             best = len(groups) - 1
         groups[best]['items'].append(item)
         groups[best]['titles'] += item['titles']
@@ -126,10 +138,10 @@ def cluster(items: list[dict]) -> list[list[dict]]:
         for title in item['titles'] + [item['models']]:
             for t in title:
                 index.setdefault(t, set()).add(best)
-    return [g['items'] for g in join_groups(groups, idf)]
+    return [g['items'] for g in join_groups(groups, idf, same or [])]
 
 
-def join_groups(groups: list[dict], idf: dict) -> list[dict]:
+def join_groups(groups: list[dict], idf: dict, same: list) -> list[dict]:
     """Second pass: the first depends on reading order, so one story can end up
     in two groups. Join two groups when their own headlines match at least twice,
     or once very closely."""
@@ -155,6 +167,11 @@ def join_groups(groups: list[dict], idf: dict) -> list[dict]:
             scores = sorted((similarity(x, y, idf) for x in titles for y in own[m]), reverse=True)
             if scores[0] >= SIMILAR + 0.14 or (len(scores) > 1 and scores[1] >= SIMILAR):
                 parent[root(m)] = root(n)
+    # Pairs the small model confirmed as the same event.
+    where = {i['key']: n for n, g in enumerate(groups) for i in g['items']}
+    for a, b in same:
+        if a in where and b in where and root(where[a]) != root(where[b]):
+            parent[root(where[b])] = root(where[a])
     joined: dict[int, dict] = {}
     for n, g in enumerate(groups):
         target = joined.setdefault(root(n), {'items': []})
@@ -180,19 +197,43 @@ def strict_outlets(publishers: set, w: dict) -> set:
     return out
 
 
-def credibility(items: list[dict], publishers: set, strict: set, w: dict) -> tuple[str, list[str]]:
+def independent(items: list[dict], w: dict) -> set:
+    """Established outlets, counting copies of one text once. Outlets that run an
+    agency story usually keep its headline, so equal headlines mean one source."""
+    texts: list[set] = []
+    out = set()
+    pairs = [(i['publisher'], i['title']) for i in items if i['source_kind'] != 'factcheck']
+    pairs += [(r['publisher'], r['title']) for i in items for r in i.get('related', [])]
+    for publisher, title in pairs:
+        name = strict_outlets({publisher}, w)
+        if not name or name <= out:
+            continue
+        words = tokens(title)
+        if any(len(words & t) >= 0.85 * max(len(words | t), 1) for t in texts):
+            continue
+        texts.append(words)
+        out |= name
+    return out
+
+
+ONE_SIDE = re.compile(r'\b(officials?|military|ministry|army|police|governor|state media|spokes\w+|kremlin|pentagon|company)\s+(says?|claims?)\b', re.I)
+
+
+def credibility(items: list[dict], publishers: set, strict: set, w: dict, claim: float | None = None) -> tuple[str, list[str]]:
     """How well supported the report is, not whether it is true.
 
     Counts independent outlets with editorial standards, first-hand sources and
-    wording that marks a claim. Copies of one agency story still count apart.
+    wording that marks a claim. Copies of one agency story count once.
     """
     why = []
     first_hand = any(i['source_kind'] in ('official', 'company') for i in items)
+    checked = [i for i in items if i['source_kind'] == 'factcheck']
+    items = [i for i in items if i['source_kind'] != 'factcheck'] or items
     titles = [i['title'] for i in items]
-    hedged = sum(bool(re.search(w['hedge'], t, re.I)) for t in titles) * 2 > len(titles)
+    hedged = claim >= 0.5 if claim is not None else sum(bool(re.search(w['hedge'], t, re.I)) for t in titles) * 2 > len(titles)
     if len(strict) >= 3:
         level = 2
-        why.append(f'{len(strict)} 家主流媒体在报')
+        why.append(f'{len(strict)} 家主流媒体各自在报')
     elif first_hand:
         level = 2 if strict else 1
         why.append('当事方自己发布' + ('，有媒体跟进' if strict else '，没有独立报道'))
@@ -205,6 +246,12 @@ def credibility(items: list[dict], publishers: set, strict: set, w: dict) -> tup
     if hedged:
         level = max(0, level - 1)
         why.append('标题是指控、传闻或推测')
+    elif sum(bool(ONE_SIDE.search(t)) for t in titles) * 2 > len(titles):
+        level = min(level, 1)
+        why.append('单方说法')
+    if checked:
+        level = max(0, level - 1)
+        why.append('有事实核查文章，先看它')
     amounts: dict[str, set] = {}
     for t in titles:
         for number, unit in MONEY.findall(t):
@@ -215,34 +262,47 @@ def credibility(items: list[dict], publishers: set, strict: set, w: dict) -> tup
     return ('待证实', '一般', '较高')[level], why
 
 
-def score_event(items: list[dict], w: dict) -> dict:
-    kind_points = w['source']
+def rating(items: list[dict], lead: dict, judge: dict | None) -> dict | None:
+    marks = (judge or {}).get('marks', {})
+    found = [marks[i['key']] for i in items if i['key'] in marks]
+    if not found:
+        return None
+    own = marks.get(lead['key'])
+    average = sum(m['imp'] for m in found) / len(found)
+    kinds = (own or found[0])['kind'] or {}  # low ratings are not classified
+    return {'imp': (own['imp'] + average) / 2 if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None}
+
+
+def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
+    kind_points = {**w['source'], 'factcheck': 0}
     # First-hand source, then Techmeme's edited headline, then the newest report,
     # so a developing story never shows an outdated headline.
     lead = max(items, key=lambda i: (i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
-                                     i['source_id'] != 'hn_front',
+                                     i['source_kind'] != 'factcheck', i['source_id'] not in ('hn_front', 'wiki_current'), i['lang'] == 'en',
                                      i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)),
                                      hours(i['time'])))
     domains = Counter(i['domain'] for i in items if i['domain'] not in ('general', 'tech')) or Counter(i['domain'] for i in items)
     domain = domains.most_common(1)[0][0] if domains else 'general'
     reasons = []
+    if all(i['source_kind'] == 'factcheck' for i in items):
+        domain = 'factcheck'
 
     def add(label, points):
         if points:
             reasons.append([label, points])
 
     best_kind = max((i['source_kind'] for i in items), key=lambda k: kind_points[k])
-    add({'official': '官方来源', 'company': '公司一手', 'media': '媒体', 'research': '研究', 'editor': '头版收录'}[best_kind], kind_points[best_kind])
+    add({'official': '官方来源', 'company': '公司一手', 'media': '媒体', 'research': '研究', 'editor': '头版收录', 'factcheck': '事实核查'}[best_kind], kind_points[best_kind])
 
     # Google lists five outlets for nearly every story, so that list is worth one
     # flat bonus. Only outlets this collector reads itself count as coverage.
-    publishers = {i['publisher'] for i in items if i['publisher'] != 'Hacker News'}
+    publishers = {i['publisher'] for i in items if i['publisher'] != 'Hacker News' and i['source_kind'] != 'factcheck'}
     grouped = {r['publisher'] for i in items for r in i.get('related', []) if r['publisher']}
     steps = [int(k) for k in w['coverage'] if int(k) <= len(publishers)]
     if steps:
         add(f'{len(publishers)} 个来源都在报', w['coverage'][str(max(steps))])
     publishers |= grouped
-    strict = strict_outlets(publishers, w)
+    strict = independent(items, w)
     steps = [int(k) for k in w['strict_points'] if int(k) <= len(strict)]
     if steps:
         add(f'{len(strict)} 家主流媒体', w['strict_points'][str(max(steps))])
@@ -280,7 +340,21 @@ def score_event(items: list[dict], w: dict) -> dict:
         if hit:
             add(noise['label'], noise['points'])
 
-    trust, trust_why = credibility(items, publishers, strict, w)
+    ai = rating(items, lead, judge)
+    if ai:
+        a = w['ai']
+        support = [r for r in reasons if '来源都在报' in r[0] or '主流媒体' in r[0] or r[0] in names.values()]
+        fixed = [r for r in reasons if r[0] in ('例行论文', '本地例行通告')]
+        reasons = [[f"AI 判断重要度 {ai['imp']:.1f}/5", round(a['per_step'] * (ai['imp'] - 1))]]
+        if a['kind'].get(ai['kind']):
+            reasons.append([{'C': '评论或盘点', 'D': '自我宣传', 'E': '例行信息'}[ai['kind']], a['kind'][ai['kind']]])
+        reasons += [[label, round(points * a['support_factor'])] for label, points in support]
+        reasons += [[label, points * 2] for label, points in fixed]
+    if any(i['source_id'] == 'wiki_current' for i in items):
+        reasons.append(['维基百科时事收录', w['ai']['wikipedia']])
+    if domain == 'factcheck':
+        reasons = []
+    trust, trust_why = credibility(items, publishers, strict, w, ai['claim'] if ai else None)
     links, seen = [], set()
     for i in sorted(items, key=lambda i: (i is not lead, i['source_kind'] == 'editor', i['time'])):
         if i['publisher'] not in seen:
@@ -289,13 +363,14 @@ def score_event(items: list[dict], w: dict) -> dict:
     return {'id': lead['id'], 'members': [i['id'] for i in items], 'title': lead['title'], 'summary': lead['summary'], 'domain': domain,
             'time': max([i['time'] for i in items if i['source_id'] != 'hn_front'] or [i['time'] for i in items]), 'first_seen': min(i['first_seen_at'] for i in items),
             'publishers': sorted(publishers), 'links': links[:6], 'trust': trust, 'trust_why': trust_why, 'lang': lead['lang'],
-            'points': sum(p for _, p in reasons), 'reasons': reasons}
+            'ai': bool(ai), 'points': sum(p for _, p in reasons) if ai else min(sum(p for _, p in reasons), w['levels']['worth'] - 15), 'reasons': reasons}
 
 
 def level(event: dict, w: dict) -> str:
     """Importance ignores age: a big event stays big, it only moves down the list."""
     total = event['points'] + w['domain_default'].get(event['domain'], 0)
-    return '必看' if total >= w['levels']['must'] else '值得看' if total >= w['levels']['worth'] else '可略过'
+    must = total >= w['levels']['must'] and event['trust'] != '待证实'  # an unconfirmed claim is never 必看
+    return '必看' if must else '值得看' if total >= w['levels']['worth'] else '可略过'
 
 
 def final_score(event: dict, w: dict, now_h: float, domain_points: dict | None = None) -> float:
@@ -304,13 +379,13 @@ def final_score(event: dict, w: dict, now_h: float, domain_points: dict | None =
     return total * 0.5 ** (age / w['half_life_hours']) if total > 0 else total
 
 
-def build(items: list[dict], w: dict, generated_at: str) -> list[dict]:
+def build(items: list[dict], w: dict, generated_at: str, judge: dict | None = None) -> list[dict]:
     now_h = hours(generated_at)
     live = []
     for raw in items:
         if raw.get('age_unknown'):
             continue
-        item = prepare(raw, w['domain_words'])
+        item = prepare(raw, w['domain_words'], judge)
         item['current'] = raw.get('last_seen_at') == generated_at
         if now_h - hours(item['time']) <= WINDOW_H:
             live.append(item)
@@ -322,17 +397,17 @@ def build(items: list[dict], w: dict, generated_at: str) -> list[dict]:
         earliest[key] = min(earliest.get(key, item['time']), item['time'])
     for item in live:
         item['time'] = earliest[item['title'].lower()]
-    events = [score_event(g, w) for g in cluster(live)]
+    events = [score_event(g, w, judge) for g in cluster(live, (judge or {}).get('same', []))]
     events.sort(key=lambda e: -final_score(e, w, now_h))
     return events
 
 
 def shortlist(events: list[dict], w: dict, now_h: float, size: int = 15, per_domain: int = 5) -> list[dict]:
-    """Best first, at most five from one domain. The page also stops at the
+    """Best first, at most five from one domain, eight if they are 必看. The page also stops at the
     first five once only skippable events are left."""
     out, used = [], Counter()
     for e in sorted(events, key=lambda e: -final_score(e, w, now_h)):
-        if used[e['domain']] < per_domain:
+        if used[e['domain']] < per_domain or (level(e, w) == '必看' and used[e['domain']] < 8):
             used[e['domain']] += 1
             out.append(e)
         if len(out) == size:
@@ -351,7 +426,9 @@ def main(argv=None) -> int:
     state = json.loads((args.data / 'latest.json').read_text())
     health = json.loads((args.data / 'health.json').read_text())
     w = json.loads(args.weights.read_text())
-    events = build(state['items'], w, state['generated_at'])
+    judge_path = args.data / 'judge.json'
+    judge = json.loads(judge_path.read_text()) if judge_path.exists() else None
+    events = build(state['items'], w, state['generated_at'], judge)
     now_h = hours(state['generated_at'])
     for n, e in enumerate(shortlist(events, w, now_h, args.top) if args.top else [], 1):
         print(f"{n:2} {final_score(e, w, now_h):5.1f} {e['domain'][:9]:9} {e['trust']} {level(e, w)} {e['id']} {e['title']} || {e['summary'][:200]}\n      {e['reasons']} {now_h - hours(e['time']):.0f}h")
@@ -368,7 +445,7 @@ def main(argv=None) -> int:
         payload = {'generated_at': state['generated_at'], 'half_life_hours': w['half_life_hours'], 'domain_default': w['domain_default'], 'levels': w['levels'],
                    'feeds_ok': health['feeds_ok'], 'feeds_total': health['feeds_total'],
                    'runs': [r[0] for r in runs if now_h - hours(r[0]) <= 24 * 7],
-                   'down': [f['id'] for f in health['feeds'] if f['status'] == 'error'], 'events': events[:400]}
+                   'down': [f['id'] for f in health['feeds'] if f['status'] == 'error'], 'unrated': sum(not e['ai'] for e in events), 'events': events[:400]}
         text = json.dumps(payload, ensure_ascii=False).replace('<', '\\u003c').replace('\u2028', ' ').replace('\u2029', ' ')
         args.out.write_text(args.page.read_text().replace('/*DATA*/null', text))
     print(f'{len(state["items"])} items -> {len(events)} events')
