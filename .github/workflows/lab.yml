@@ -1,0 +1,22 @@
+# Experiments only. Runs when the lab branch is pushed. Never touches the live page.
+name: lab
+on:
+  push:
+    branches: [lab]
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/models
+          key: lab-models-${{ hashFiles('lab/models.txt') }}
+      - run: bash lab/run.sh
+      - if: always()
+        run: |
+          git config user.name radar-lab; git config user.email radar@users.noreply.github.com
+          git add lab; git commit -qm "lab results" || exit 0; git push
