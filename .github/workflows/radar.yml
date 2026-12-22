@@ -28,7 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install numpy (without it, grouping falls back to shared words)
-        run: python3 -m pip install -q --only-binary :all: numpy==2.2.6 || echo "::warning::numpy missing"
+        run: |
+          python3 -m pip install -q --only-binary=:all: numpy==2.2.6 || echo "::warning::numpy missing"
       - name: Offline tests
         run: python3 -m unittest discover -s tests/radar -p 'test_*.py'
       - uses: actions/configure-pages@v5
