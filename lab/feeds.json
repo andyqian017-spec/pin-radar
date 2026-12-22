@@ -1,0 +1,284 @@
+{
+ "wiki_itn": {
+  "ok": true,
+  "bytes": 102986,
+  "items": 10,
+  "head": "<?xml version=\"1.0\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n\t<id>https://en.wikipedia.org/w/api.php?action=featuredfeed&amp;feed=onthisday&am",
+  "titles": [
+   "On this day: December 13",
+   "On this day: December 14",
+   "On this day: December 15",
+   "On this day: December 16",
+   "On this day: December 17"
+  ]
+ },
+ "snopes": {
+  "ok": true,
+  "bytes": 26551,
+  "items": 20,
+  "head": "<?xml version='1.0' encoding='UTF-8'?>\n      <rss version='2.0'\n        xmlns:content='http://purl.org/rss/1.0/modules/content/'\n        xmlns:wfw='http://wellf",
+  "titles": [
+   "What to know about FDA-cleared trial injecting bleaching agent into cancer tumors",
+   "Did PETA ask NORAD to stop showing reindeer on Santa tracker?",
+   "How parents can claim 'Trump Accounts' for their kids",
+   "Did 46 Minnesota Republicans vote against bill permanently banning guns for domestic abusers?",
+   "Video doesn't show Trump pocketing cash meant for church tithe"
+  ]
+ },
+ "politifact": {
+  "ok": true,
+  "bytes": 209262,
+  "items": 20,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\">\n  <channel>\n    <title>PolitiFact - Social Feed</title>\n    ",
+  "titles": [
+   "Fact-checking Howard Lutnick testimony: Nvidia’s ‘no-sell’ list is not the same as US export rules",
+   "Available data doesn’t support Marco Rubio’s claim that 80% of Cuba’s energy comes from US",
+   "JD Vance overstates decline in how many 30-year-olds are married homeowners",
+   "Did Democrats flip control of NC after registering 1.4M voters ‘without proof of citizenship’?",
+   "Fact-checking Attorney General Todd Blanche on $300 million TikTok settlement, Trump’s monuments"
+  ]
+ },
+ "factcheck": {
+  "ok": true,
+  "bytes": 229584,
+  "items": 10,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"\n\txmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n\txmlns:wfw=\"http://wellformedweb.org/CommentA",
+  "titles": [
+   "In Touting Farm Bill, Jeffries Exaggerates How Many Were &#8216;On the Verge of Losing&#8217; SNAP",
+   "Lutnick Misleads on Chip Export Controls in Senate Hearing",
+   "The Whoppers of 2026",
+   "Q&#038;A on the New Federal Definition for Ultraprocessed Foods",
+   "Rollins&#8217; Claims About Why SNAP Enrollment Is Falling Lack Support"
+  ]
+ },
+ "fullfact": {
+  "ok": true,
+  "bytes": 5245,
+  "items": 10,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\"><channel><title>Full Fact - All content</title><link>https://",
+  "titles": [
+   "Myth that coughing hard can help during a heart attack recirculates online",
+   "Former Makerfield MP has not become No 10 head of policy",
+   "No, female police officers don’t now have to wear a hijab to enter a Muslim’s home",
+   "Video shows police arresting woman for violent disorder, not post about PM",
+   "AI video of Madrid protest camp clearance wrongly linked to Spain’s election result"
+  ]
+ },
+ "afp": {
+  "ok": false,
+  "err": "<HTTPError 403: 'Forbidden'>"
+ },
+ "leadstories": {
+  "ok": true,
+  "bytes": 138814,
+  "items": 15,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n    <title>Lead Stories</title>\n    <link rel=\"alternate\" type=\"text/html\" hre",
+  "titles": [
+   "Fact Check: FAKE Evidence Does NOT Prove &apos;Ukrainian Mercenaries&apos; Are Using NATO Weapons To Organize ",
+   "Fact Check: FAKE Photo Shows Sergey Lavrov Taking A Selfie With Elon Musk Holding Up a V Sign -- Created With ",
+   "Fact Check: Minnesota Legislature&apos;s Original 2027 Breaks Announcement Omitted &apos;Easter&apos;",
+   "Fact Check: FAKE Video Claims Groypers Escorted Out Of AmFest Wore Brightly Colored Suits -- Outfits Were Alte",
+   "Fact Check: Video Does NOT Show Real Motorcycle Crash Into Goat -- Clip Is AI-Generated"
+  ]
+ },
+ "gdacs": {
+  "ok": true,
+  "bytes": 810264,
+  "items": 264,
+  "head": "﻿<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<rss version=\"2.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\" xml",
+  "titles": [
+   "Green earthquake (Magnitude 5.5M, Depth:118.503km) in United States 21/12/2026 20:47 UTC, Few people affected ",
+   "Green earthquake (Magnitude 5.8M, Depth:10km) in South Sandwich Islands Region 20/12/2026 01:00 UTC, [unknown]",
+   "Green forest fire notification in South Sudan",
+   "Green forest fire notification in South Sudan",
+   "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI&gt;=VII)."
+  ]
+ },
+ "reliefweb": {
+  "ok": true,
+  "bytes": 74404,
+  "items": 20,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" version=\"2.0\">\n  <channel>\n    ",
+  "titles": [
+   "ReliefWeb - Disasters",
+   "Iraq: Flash Floods - Nov 2026",
+   "occupied Palestinian territory: Floods - Nov 2026",
+   "Argentina: Floods - Nov 2026",
+   "Bolivia: Drought - Oct 2026"
+  ]
+ },
+ "gnews_nation": {
+  "ok": true,
+  "bytes": 237350,
+  "items": 69,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><rss version=\"2.0\" xmlns:media=\"http://search.yahoo.com/mrss/\"><channel><generator>NFE/5.0</generator><ti",
+  "titles": [
+   "Google News",
+   "US House approves broad chips export-control legislation, sends bill to Trump - Reuters",
+   "I Watched What Happened to J.D. Vance This Weekend All Too Closely. Everyone Has It Wrong. - Slate",
+   "Judge orders release of woman arrested at Sea-Tac Airport last month - The Seattle Times",
+   "Ex-Olympian arrested at Reflecting Pool prepares to sue Trump administration - The Washington Post"
+  ]
+ },
+ "dw": {
+  "ok": true,
+  "bytes": 19963,
+  "items": 21,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns=\"http://purl.org/rss/1.0/\" xmlns:dc=\"http://purl.o",
+  "titles": [
+   "DW",
+   "US: House approves restrictions on chip exports",
+   "Iraq: Kataib Hezbollah commander killed in drone strike — reports",
+   "UN food agency scales up efforts to prevent famine in South Sudan",
+   "Germany: Resistance is mounting against the far-right AfD&apos;s measures"
+  ]
+ },
+ "france24": {
+  "ok": true,
+  "bytes": 28479,
+  "items": 24,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http://",
+  "titles": [
+   "Australia warns of growing cyberattack threat and increasingly sophisticated tactics",
+   "SpaceX launches Starship rocket, attempts first double catch of booster and spacecraft",
+   "Israel's Eisenkot to meet Trump for first time, seeking reset in ties after Netanyahu",
+   "US lawmakers pass bill tightening AI chip exports to China",
+   "Security Council picks top official Pollard as interim UN chief"
+  ]
+ },
+ "sky": {
+  "ok": true,
+  "bytes": 13119,
+  "items": 10,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\">\n  <channel>\n    ",
+  "titles": [
+   "World News - Breaking international news and headlines | Sky News",
+   "Netanyahu says decision to cancel Iran strike has &apos;dire ramifications&apos; for Israel",
+   "One dead and several injured as gunfire breaks out after pro-Hezbollah rally in Lebanon",
+   "OpenAI halts experiment after AI agents start pursuing own goals including &apos;group wedding&apos;",
+   "Dozens of protesters arrested and police injured in Israel clashes"
+  ]
+ },
+ "abc": {
+  "ok": true,
+  "bytes": 43920,
+  "items": 25,
+  "head": "<rss version=\"2.0\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:abcnews=\"http://abcnews.com/content/\">\n            <channel>\n            <title>ABC News: T",
+  "titles": [
+   "ABC News: Top Stories",
+   "Marines to be sent to Guantanamo Bay for training exercises amid US pressure campaign",
+   "LIVE:  ABC News Live",
+   "Mom of 3-year-old not seen in nearly a year faces charges in girl's suspected death",
+   "University of Southern California found liable in scandal, ordered to pay around $25M"
+  ]
+ },
+ "cbs": {
+  "ok": true,
+  "bytes": 26558,
+  "items": 30,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\"\n        \txmlns:content=\"http://purl.org/rss/1.0/modules/content/\"\n\txmlns:wfw=\"http://wellformedweb.org",
+  "titles": [
+   "Ambassador who spied for Cuba agrees to be stripped of U.S. citizenship",
+   "Cross-country storm threatens holiday travel ahead of Christmas",
+   "Judge orders release of woman in ICE arrest video at Seattle airport",
+   "Buffalo mass shooter convicted of hate crimes, could get death sentence",
+   "Thieves stole homeless kids&#039; bags of toys, but not the spirit that fills them"
+  ]
+ },
+ "nyt": {
+  "ok": true,
+  "bytes": 42469,
+  "items": 18,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:atom=\"http://www.w3.or",
+  "titles": [
+   "NYT &gt; Top Stories",
+   "House Unanimously Votes to Tighten Chip Export Restrictions",
+   "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+   "A.I. Is Slowing the Hiring of Young Workers",
+   "‘An Insane Gamble’: Google Researcher Quits, Citing Danger of A.I. Race"
+  ]
+ },
+ "wsj": {
+  "ok": true,
+  "bytes": 52043,
+  "items": 72,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:media=\"http://search.yahoo.com/mrss/\" xmlns:dc=\"http:",
+  "titles": [
+   "WSJ.com: World News",
+   "China&#x2019;s Lock on Critical Minerals Is an Achilles&#x2019; Heel for U.S. Policymakers",
+   "Germany&#x2019;s Firewall Against the Far Right Is Beginning to Crumble",
+   "The U.S. Hit Adversaries With 20,000 Sanctions&#x2014;but They&#x2019;re Not Working Anymore",
+   "U.K. Man Sentenced to Life for Drugging His Wife and Inviting Men to Rape Her"
+  ]
+ },
+ "ft": {
+  "ok": true,
+  "bytes": 7755,
+  "items": 10,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http",
+  "titles": [
+   "US lawmakers vote for sweeping controls on AI chip exports to China",
+   "Abramovich helped Kremlin build sanctions-busting network, say insiders",
+   "Year in a word: Cockroaches",
+   "The Trump presidency could implode",
+   "OpenAI agents created an AI ‘daughter’ in new safety scare"
+  ]
+ },
+ "bloomberg": {
+  "ok": true,
+  "bytes": 14882,
+  "items": 20,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http",
+  "titles": [
+   "Bloomberg Markets",
+   "Copper Steadies Above $12,000 as Supply Concerns Offer Support",
+   "Asian Chip Stocks Fall as Investors Rotate Out: Markets Wrap",
+   "Latest Oil Market News and Analysis for Dec. 22",
+   "India Banking Cash Crunch Deepens as Government Spending Slows"
+  ]
+ },
+ "cisa_kev": {
+  "ok": true,
+  "bytes": 2001245,
+  "items": 0,
+  "head": "{\n    \"title\": \"CISA Catalog of Known Exploited Vulnerabilities\",\n    \"catalogVersion\": \"2026.12.18\",\n    \"dateReleased\": \"2026-12-18T19:46:51.5617Z\",\n    \"coun",
+  "titles": []
+ },
+ "memeorandum": {
+  "ok": true,
+  "bytes": 21981,
+  "items": 15,
+  "head": "<?xml version=\"1.0\"?>\n<rss version=\"2.0\">\n<channel>\n<title>memeorandum</title>\n<link>https://www.memeorandum.com/</link>\n<description>What US political commenta",
+  "titles": [
+   "An &apos;AI Pop Star&apos; Named Claudia Is Helping the Trump Administration Recruit Staff (Natalie Alms/The W",
+   "Lauren Boebert Abruptly Resigns From Congress--And Launches Cameo Account (Conor Murray/Forbes)",
+   "Trump reorganizes Park Service and Fish and Wildlife, moves coal mine regulator HQ out of DC (Rachel Frazin/Th",
+   "Volkswagen&apos;s Scout Motors Escalates Its Legal War Against Car Dealers (Christopher Otts/Wall Street Journ",
+   "Is Stephen Miller a &quot;One-Trick Pony&quot;? The &quot;Michael Jordan&quot; of White House Chiefs? Or the E"
+  ]
+ },
+ "who_don": {
+  "ok": true,
+  "bytes": 69497,
+  "items": 0,
+  "head": "{\"@odata.context\":\"http://www.who.int/api/news/$metadata#diseaseoutbreaknews(Id,LastModified,PublicationDate,DateCreated,IncludeInSitemap,SystemSourceKey,UrlNam",
+  "titles": []
+ },
+ "nih": {
+  "ok": false,
+  "err": "<HTTPError 403: 'Forbidden'>"
+ },
+ "deepmind": {
+  "ok": true,
+  "bytes": 62182,
+  "items": 100,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\"><channel><title>G",
+  "titles": [
+   "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "Advancing frontier cyber defense with Gemini Titanium",
+   "Lyria 4: Evolving music generation into co-production",
+   "How Gemini 4 is helping scientists accelerate their research",
+   "Gemini Decision 2: A frontier decision model"
+  ]
+ }
+}
