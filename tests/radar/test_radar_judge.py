@@ -63,6 +63,14 @@ class JudgeTests(unittest.TestCase):
             weights = json.loads((ROOT / 'packages/radar/weights.json').read_text())
             self.assertEqual(len(jd.rank.build(state['items'], weights, NOW, book)), 1)
 
+    def test_most_promising_event_is_rated_first(self):
+        with tempfile.TemporaryDirectory() as d:
+            rows = [item(i, f'Small{i} item{i} note{i}') for i in range(20)]
+            rows += [item(90 + n, 'Introducing GPT-7', source=s, domain='ai_cs') for n, s in enumerate(['openai_news', 'npr_news', 'verge'])]
+            model = Fake()
+            self.run_once(rows, model, d)
+            self.assertIn('GPT-7', model.calls[0][1])
+
     def test_budget_stops_the_work(self):
         with tempfile.TemporaryDirectory() as d:
             ticks = iter(range(0, 100000, 10))

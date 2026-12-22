@@ -121,7 +121,9 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
     waiting = [e for e in current if e['rate'] and rank.title_key(e['title']) not in marks]
     # Unknown events first, then new headlines of known events. Alternate between
     # the best by rules and the newest, so quiet but serious news is not left last.
-    fresh = [e for e in waiting if not e['ai']]
+    # 'raw' is the rule score before the cap for unrated events; age counts too.
+    age = lambda e: 0.5 ** (max(0.0, now_h - rank.hours(e['time'])) / weights['half_life_hours'])
+    fresh = sorted((e for e in waiting if not e['ai']), key=lambda e: -e['raw'] * age(e))
     newest = sorted(fresh, key=lambda e: e['time'], reverse=True)
     order, seen = [], set()
     for pair in zip(fresh, newest):
