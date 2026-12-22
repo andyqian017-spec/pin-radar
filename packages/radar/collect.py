@@ -113,10 +113,16 @@ def parse_xml(raw: bytes) -> list[dict]:
     head = raw[:4096].upper()
     if b'<!ENTITY' in head:
         raise FeedError('XML_ENTITY_REJECTED')
+    clean = re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]', b'', raw).lstrip()
     try:
-        root = ET.fromstring(re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]', b'', raw).lstrip())
-    except ET.ParseError as exc:
-        raise FeedError('PARSE_FAILED') from exc
+        root = ET.fromstring(clean)
+    except ET.ParseError:
+        # Second try: stray ampersands and HTML-only entities such as &nbsp;
+        fixed = re.sub(rb'&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', b'&amp;', clean)
+        try:
+            root = ET.fromstring(fixed)
+        except ET.ParseError as exc:
+            raise FeedError(f'PARSE_FAILED {str(exc)[:60]}') from exc
     entries = [n for n in root.iter() if local(n.tag) in ('item', 'entry')]
     out = []
     for node in entries:
@@ -164,6 +170,32 @@ def parse_geojson(raw: bytes) -> list[dict]:
     return out
 
 
+WIKI_LINK = re.compile(r'\[(https?://[^\s\]]+)\s*\(?([^\])]*)\)?\]')
+
+
+def parse_wiki(raw: bytes, day: dt.date) -> list[dict]:
+    """Wikipedia's hand-picked current events. One row per bullet that cites a source."""
+    try:
+        text = json.loads(raw)['parse']['wikitext']['*']
+    except (ValueError, KeyError, TypeError) as exc:
+        raise FeedError('PARSE_FAILED') from exc
+    out = []
+    for line in text.splitlines():
+        links = WIKI_LINK.findall(line)
+        if not line.startswith('*') or not links:
+            continue
+        body = WIKI_LINK.sub('', line.lstrip('* '))
+        body = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', body)
+        body = re.sub(r'\{\{(?:cvt|convert)\|([\d.,]+)\|(\w+)[^}]*\}\}', r'\1 \2', body)
+        body = re.sub(r"\{\{[^}]*\}\}|'{2,}|<ref.*?</ref>", '', body)
+        title = clean_text(body, 260)
+        if len(title) < 30:
+            continue
+        out.append({'title': title, 'url': links[0][0], 'publisher': clean_text(links[0][1].replace("''", ''), 60),
+                    'published': f'{day.isoformat()}T12:00:00Z', 'summary': ''})
+    return out
+
+
 def fetch(url: str) -> tuple[int, bytes]:
     if not url.startswith('https://'):
         raise FeedError('HTTPS_REQUIRED')
@@ -190,7 +222,7 @@ def normalize(feed: dict, rows: list[dict], seen_at: str) -> list[dict]:
         title = row.get('title')
         if not url or not title:
             continue
-        publisher = feed.get('publisher') or row.get('publisher') or feed['id']
+        publisher = (row.get('publisher') if feed.get('format') == 'wiki' else feed.get('publisher')) or row.get('publisher') or feed.get('publisher') or feed['id']
         if title.endswith(' - ' + publisher):
             title = title[:-len(publisher) - 3]
         published = row.get('published')
@@ -204,7 +236,7 @@ def normalize(feed: dict, rows: list[dict], seen_at: str) -> list[dict]:
             'source_published_at': published,
             'first_seen_at': seen_at, 'last_seen_at': seen_at,
         }
-        if feed['kind'] == 'editor':
+        if feed['kind'] == 'editor' and feed.get('format') != 'wiki':
             item['position'] = position
         if row.get('related'):
             item['related'] = row['related']
@@ -218,8 +250,15 @@ def collect_one(feed: dict, seen_at: str, fetcher=fetch) -> tuple[dict, list[dic
     started = time.monotonic()
     health = {'id': feed['id'], 'domain': feed['domain'], 'url': feed['url'], 'checked_at': seen_at}
     try:
-        status, raw = fetcher(feed['url'])
-        rows = parse_geojson(raw) if feed.get('format') == 'geojson' else parse_xml(raw)
+        if feed.get('format') == 'wiki':
+            rows, status = [], 200
+            today = dt.date.fromisoformat(seen_at[:10])
+            for day in (today, today - dt.timedelta(days=1)):
+                status, raw = fetcher(feed['url'].format(day=f"{day.year}_{day.strftime('%B')}_{day.day}"))
+                rows += parse_wiki(raw, day)
+        else:
+            status, raw = fetcher(feed['url'])
+            rows = parse_geojson(raw) if feed.get('format') == 'geojson' else parse_xml(raw)
         items = normalize(feed, rows, seen_at)
         if not items:
             raise FeedError('NO_ITEMS')

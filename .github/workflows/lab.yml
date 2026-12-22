@@ -8,25 +8,22 @@ permissions:
 jobs:
   lab:
     if: ${{ github.actor != 'github-actions[bot]' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {name: qwen35_4b, repo: unsloth/Qwen3.5-4B-GGUF}
-          - {name: qwen3_4b_2507, repo: unsloth/Qwen3-4B-Instruct-2507-GGUF}
-          - {name: gemma4_e4b, repo: unsloth/gemma-4-E4B-it-GGUF}
-          - {name: gemma4_e2b, repo: unsloth/gemma-4-E2B-it-GGUF}
-          - {name: gemma4_12b, repo: unsloth/gemma-4-12b-it-GGUF}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env: {REPO: '${{ matrix.repo }}', NAME: '${{ matrix.name }}'}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: bash lab/serve.sh
-      - run: python3 lab/judge.py
+      - run: python3 -m unittest discover -s tests/radar -p 'test_*.py'
+      - run: |
+          mkdir -p site; B=https://andyqian017-spec.github.io/pin-radar
+          for f in latest.json health.json runs.json; do curl -fsSL -o site/$f $B/$f; done
+          [ -f lab/run/judge.json ] && cp lab/run/judge.json site/ || true
+          python3 packages/radar/collect.py --out site
+      - run: time bash packages/radar/model.sh
+      - run: python3 packages/radar/judge.py --data site --budget "$(cat lab/budget)"
       - if: always()
         run: |
-          tail -5 ~/server.log || true
+          grep -iE "checkpoint|forcing full|cache" ~/radar-model/server.log | sort | uniq -c | sort -rn | cut -c1-160 | head -12 || true
+          python3 packages/radar/rank.py --data site --out site/index.html --top 40
+          mkdir -p lab/run; cp site/* lab/run/
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/out_* && git commit -qm "lab $NAME" || exit 0
-          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%6+2)); done
+          git add lab/run && git commit -qm "lab run" && git pull -q --rebase && git push -q

@@ -1,6 +1,6 @@
 {
- "note": "Every point shown on the page comes from this file. Edit freely; no code change needed.",
- "half_life_hours": 30,
+ "note": "Points shown on the page come from this file. 'ai' turns the small model's 1-5 rating into points; the other signals only adjust it.",
+ "half_life_hours": 36,
  "source": {
   "official": 10,
   "company": 8,
@@ -37,17 +37,18 @@
   ]
  },
  "domain_default": {
-  "ai_cs": 12,
-  "economy_finance": 8,
-  "world_politics": 8,
-  "transport_racing": 4,
-  "business": 4,
-  "natural_science": 4,
-  "engineering": 4,
-  "medicine": 4,
-  "history_society": 2,
+  "ai_cs": 4,
+  "economy_finance": 3,
+  "world_politics": 2,
+  "transport_racing": 2,
+  "business": 0,
+  "natural_science": 0,
+  "engineering": 0,
+  "medicine": 0,
+  "history_society": 0,
+  "tech": 0,
   "general": 0,
-  "tech": 0
+  "factcheck": 0
  },
  "rules": [
   {
@@ -233,8 +234,18 @@
   "200": 28
  },
  "levels": {
-  "must": 58,
-  "worth": 36
+  "must": 75,
+  "worth": 56
  },
- "hedge": "\\b(accus\\w+|alleg\\w+|reportedly|rumou?r\\w*|leak(s|ed)?|claims?|unconfirmed|sources say|said to be|appears? to|linked to|linking|suspected|could|may|might|fears?)\\b"
+ "hedge": "\\b(accus\\w+|alleg\\w+|reportedly|rumou?r\\w*|leak(s|ed)?|claims?|unconfirmed|sources say|said to be|appears? to|linked to|linking|suspected|could|may|might|fears?)\\b",
+ "ai": {
+  "per_step": 22,
+  "kind": {
+   "C": -24,
+   "D": -12,
+   "E": -26
+  },
+  "support_factor": 0.15,
+  "wikipedia": 6
+ }
 }
