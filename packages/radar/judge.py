@@ -103,7 +103,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
         return rank.build(state['items'], weights, state['generated_at'], book)
 
     def save():
-        book['same'] = [k.split('|') for k, v in pairs.items() if v['p'] >= 0.8]
+        book['same'] = [k.split('|') for k, v in pairs.items() if v['p'] >= 0.5]
         path.write_text(json.dumps(book, ensure_ascii=False) + '\n')
 
     def rate(event) -> None:

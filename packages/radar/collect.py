@@ -17,7 +17,9 @@ import json
 import re
 import sys
 import time
+import time
 import urllib.error
+import zlib
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -114,15 +116,18 @@ def parse_xml(raw: bytes) -> list[dict]:
     if b'<!ENTITY' in head:
         raise FeedError('XML_ENTITY_REJECTED')
     clean = re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]', b'', raw).lstrip()
-    try:
-        root = ET.fromstring(clean)
-    except ET.ParseError:
-        # Second try: stray ampersands and HTML-only entities such as &nbsp;
-        fixed = re.sub(rb'&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', b'&amp;', clean)
+    # Strict first. Then forgive stray ampersands and HTML-only entities such as
+    # &nbsp;, and last also tags with an undeclared prefix.
+    amps = re.sub(rb'&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', b'&amp;', clean)
+    prefix = re.sub(rb'<(/?)([A-Za-z]\w*):(\w+)', rb'<\1\2_\3', amps)
+    for text in (clean, amps, prefix):
         try:
-            root = ET.fromstring(fixed)
+            root = ET.fromstring(text)
+            break
         except ET.ParseError as exc:
-            raise FeedError(f'PARSE_FAILED {str(exc)[:60]}') from exc
+            error = exc
+    else:
+        raise FeedError(f'PARSE_FAILED {str(error)[:60]}')
     entries = [n for n in root.iter() if local(n.tag) in ('item', 'entry')]
     out = []
     for node in entries:
@@ -196,7 +201,7 @@ def parse_wiki(raw: bytes, day: dt.date) -> list[dict]:
     return out
 
 
-def fetch(url: str) -> tuple[int, bytes]:
+def fetch(url: str, retried: bool = False) -> tuple[int, bytes]:
     if not url.startswith('https://'):
         raise FeedError('HTTPS_REQUIRED')
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*', 'Accept-Encoding': 'identity'})
@@ -207,8 +212,18 @@ def fetch(url: str) -> tuple[int, bytes]:
             body = resp.read(MAX_BYTES + 1)
             if len(body) > MAX_BYTES:
                 raise FeedError('PAYLOAD_TOO_LARGE')
+            if body[:2] == b'\x1f\x8b':  # some servers compress even when asked not to
+                try:
+                    body = zlib.decompressobj(31).decompress(body, MAX_BYTES + 1)
+                except zlib.error as exc:
+                    raise FeedError('PARSE_FAILED gzip') from exc
+                if len(body) > MAX_BYTES:
+                    raise FeedError('PAYLOAD_TOO_LARGE')
             return resp.status, body
     except urllib.error.HTTPError as exc:
+        if exc.code in (429, 503) and not retried:  # busy: one polite second try
+            time.sleep(6)
+            return fetch(url, retried=True)
         raise FeedError(f'HTTP_{exc.code}') from None
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         raise FeedError('NETWORK_' + type(exc).__name__.upper()) from None
@@ -256,6 +271,8 @@ def collect_one(feed: dict, seen_at: str, fetcher=fetch) -> tuple[dict, list[dic
             for day in (today, today - dt.timedelta(days=1)):
                 status, raw = fetcher(feed['url'].format(day=f"{day.year}_{day.strftime('%B')}_{day.day}"))
                 rows += parse_wiki(raw, day)
+            for row in rows:  # noon today may still lie ahead
+                row['published'] = min(row['published'], seen_at)
         else:
             status, raw = fetcher(feed['url'])
             rows = parse_geojson(raw) if feed.get('format') == 'geojson' else parse_xml(raw)

@@ -61,6 +61,20 @@ class ParseTests(unittest.TestCase):
         self.assertLessEqual(len(rc.clean_text('x ' * 500, rc.SUMMARY_CHARS)), rc.SUMMARY_CHARS)
 
 
+class NewFormatTests(unittest.TestCase):
+    def test_undeclared_prefix_is_tolerated(self):
+        raw = b'<rss><channel><item><title>A claim &nbsp; here</title><link>https://a.test/1</link><foo:bar>x</foo:bar></item></channel></rss>'
+        self.assertEqual(rc.parse_xml(raw)[0]['url'], 'https://a.test/1')
+
+    def test_wikipedia_current_events(self):
+        text = ("*[[Sudan war]]\n**At least 40 people are killed in an [[Airstrike|attack]] on a market in Sudan. "
+                "[https://a.test/x (Al Jazeera)]\n**No source here, so it is skipped by the parser")
+        raw = json.dumps({'parse': {'wikitext': {'*': text}}}).encode()
+        rows = rc.parse_wiki(raw, dt.date(2026, 12, 21))
+        self.assertEqual([(r['title'], r['url'], r['publisher']) for r in rows],
+                         [('At least 40 people are killed in an attack on a market in Sudan.', 'https://a.test/x', 'Al Jazeera')])
+
+
 class RunTests(unittest.TestCase):
     def test_run_merge_keeps_first_seen_and_reports_errors(self):
         with tempfile.TemporaryDirectory() as d:
