@@ -21,7 +21,6 @@ import rank
 
 HERE = Path(__file__).resolve().parent
 KEEP_DAYS = 9
-SKIP_SOURCES = {'arxiv_cs_ai', 'hkg_zh', 'usgs_quakes', 'nhc_atlantic'}
 
 
 class Model:
@@ -96,14 +95,12 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
     marks, en, pairs = book.setdefault('marks', {}), book.setdefault('en', {}), book.setdefault('pairs', {})
     today = state['generated_at'][:10]
     now_h = rank.hours(state['generated_at'])
-    source = {i['id']: i for i in state['items']}
     done = {'rated': 0, 'translated': 0, 'compared': 0, 'failed': 0}
 
     def events() -> list[dict]:
         return rank.build(state['items'], weights, state['generated_at'], book)
 
     def save():
-        book['same'] = [k.split('|') for k, v in pairs.items() if v['p'] >= 0.5]
         path.write_text(json.dumps(book, ensure_ascii=False) + '\n')
 
     def rate(event) -> None:
@@ -121,8 +118,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
         done['rated'] += 1
 
     current = events()
-    waiting = [e for e in current if rank.title_key(e['title']) not in marks and e['domain'] != 'factcheck'
-               and not all(source[m]['source_id'] in SKIP_SOURCES for m in e['members'] if m in source)]
+    waiting = [e for e in current if e['rate'] and rank.title_key(e['title']) not in marks]
     # Unknown events first, then new headlines of known events. Alternate between
     # the best by rules and the newest, so quiet but serious news is not left last.
     fresh = [e for e in waiting if not e['ai']]
@@ -172,7 +168,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
     for key in [k for k in en if k not in marks]:
         del en[key]
     save()
-    done['unrated'] = sum(1 for e in events() if not e['ai'])
+    done['unrated'] = sum(e['rate'] and not e['ai'] for e in events())
     done['seconds'] = round(clock() - start)
     return done
 

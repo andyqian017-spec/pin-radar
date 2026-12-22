@@ -1,5 +1,6 @@
 # The one approved scheduled task: collect feeds, rank, publish the page.
-# No AI calls, no secrets. State lives in the published site, so runs add no commits.
+# Importance is rated by a small open model that runs on this free machine: no
+# account, no key, no cost. State lives in the published site, so runs add no commits.
 name: radar
 on:
   schedule:                 # backup only; relay.yml keeps the rhythm
@@ -20,7 +21,7 @@ jobs:
     # Skipped while the repository is private, so it uses no paid minutes.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -35,13 +36,24 @@ jobs:
           BASE: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir -p site
-          for f in latest.json health.json runs.json; do
+          for f in latest.json health.json runs.json judge.json; do
             code=$(curl -sSL --retry 4 --retry-all-errors --max-time 30 -o "site/$f" -w '%{http_code}' "$BASE/$f?t=$GITHUB_RUN_ID" || true)
             if [ "$code" = 404 ]; then rm -f "site/$f"; echo "$f: none yet"
             elif [ "$code" != 200 ]; then echo "::error::$f returned $code; keeping the old page"; exit 1; fi
           done
       - name: Collect
         run: python3 packages/radar/collect.py --out site
+      # A model failure must never stop the news: ranking then uses rules alone.
+      - name: Start the small model
+        id: model
+        continue-on-error: true
+        timeout-minutes: 4
+        run: bash packages/radar/model.sh
+      - name: Rate new events
+        if: ${{ steps.model.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 packages/radar/judge.py --data site --budget 300
       - name: Rank and build the page
         run: |
           python3 packages/radar/rank.py --data site --out site/index.html --top 15

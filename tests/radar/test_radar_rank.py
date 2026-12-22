@@ -95,7 +95,7 @@ class RankTests(unittest.TestCase):
 
 class ModelRatingTests(unittest.TestCase):
     def book(self, **marks):
-        return {'marks': {rk.title_key(t): {'imp': i, 'kind': k} for t, (i, k) in marks.items()}, 'en': {}, 'same': []}
+        return {'marks': {rk.title_key(t): {'imp': i, 'kind': k} for t, (i, k) in marks.items()}, 'en': {}, 'pairs': {}}
 
     def test_quiet_serious_news_beats_popular_trivia(self):
         serious, trivia = 'Drone attack on market kills dozens', 'Studio film breaks weekend record'
@@ -117,8 +117,19 @@ class ModelRatingTests(unittest.TestCase):
 
     def test_confirmed_pair_joins_across_languages(self):
         rows = [item(1, 'bbc_world', 'China confirms virus cases'), {**item(2, 'bbc_zh', '中国确诊病毒病例'), 'lang': 'zh'}]
-        book = {**self.book(), 'same': [[rk.title_key(rows[0]['title']), rk.title_key(rows[1]['title'])]]}
+        a, b = (rk.title_key(r['title']) for r in rows)
+        book = {**self.book(), 'pairs': {f'{a}|{b}': {'p': 0.95}}}
         self.assertEqual(len(rk.build(rows, W, NOW, book)), 1)
+        self.assertEqual(len(rk.build(rows, W, NOW)), 2)
+
+    def test_a_clear_difference_blocks_a_chain(self):
+        rows = [item(1, 'bbc_world', 'Alpha opens models'), item(2, 'npr_news', 'Partners wanted for Ada'), item(3, 'verge', 'Restrictions loosened')]
+        a, b, c = (rk.title_key(r['title']) for r in rows)
+        book = {**self.book(), 'pairs': {f'{a}|{b}': {'p': 0.95}, f'{a}|{c}': {'p': 0.93}, f'{b}|{c}': {'p': 0.27}}}
+        self.assertEqual(sorted(len(e['members']) for e in rk.build(rows, W, NOW, book)), [1, 2])
+
+    def test_roundup_does_not_swallow_a_real_story(self):
+        rows = [item(1, 'un_news_en', 'World News in Brief: attacks, floods, concern over MERS'), item(2, 'stat_news', 'China confirms first MERS cases')]
         self.assertEqual(len(rk.build(rows, W, NOW)), 2)
 
     def test_factcheck_never_ranks_but_warns(self):
