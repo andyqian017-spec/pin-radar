@@ -1,0 +1,36 @@
+# Keeps the half-hour rhythm of the one approved task, because GitHub's own
+# schedule proved unreliable (0 of 7 slots ran on 2026-12-21).
+# The job waits in the "half-hour" environment (its wait timer uses no machine),
+# then starts one radar run and the next relay.
+# To stop everything: Actions -> relay -> Disable workflow, and the same for radar.
+name: relay
+on:
+  workflow_dispatch: {}
+permissions:
+  actions: write
+concurrency:
+  group: relay
+  cancel-in-progress: false
+jobs:
+  next:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: half-hour
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Brake (stop if the wait timer is missing)
+        run: |
+          created=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          waited=$(( ( $(date +%s) - $(date -d "$created" +%s) ) / 60 ))
+          echo "waited $waited minutes"
+          if [ "$waited" -lt 20 ]; then
+            echo "::error::Waited only $waited minutes. Set the wait timer of the half-hour environment to 28. Relay stopped."
+            exit 1
+          fi
+      - name: Start the radar and the next relay
+        run: |
+          gh workflow run radar.yml --ref main
+          gh workflow run relay.yml --ref main

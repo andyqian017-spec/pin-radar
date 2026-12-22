@@ -9,4 +9,5 @@ Each event gets an importance level and a support level (which outlets report it
 - Change sources: `packages/radar/feeds.json`
 - Change ranking: `packages/radar/weights.json`
 - Tests: `python3 -m unittest discover -s tests/radar -p 'test_*.py'`
-- Stop it: Actions → radar → Disable workflow
+- Rhythm: `relay.yml` waits in the `half-hour` environment (wait timer 28 minutes), then starts the next run
+- Stop it: Actions → relay → Disable workflow, then the same for radar
