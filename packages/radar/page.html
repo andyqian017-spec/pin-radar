@@ -59,7 +59,7 @@ const ago=t=>{const h=(Date.now()-new Date(t))/H;return h<1?'不到 1 小时前'
 let pref=load('pin.pref',{}),read=load('pin.read',null),win=read?'since':'24';
 const bonus=d=>pref[d]==='up'?18:pref[d]==='down'?0:D.domain_default[d]||0;
 const why=e=>[...e.reasons,...(bonus(e.domain)?[[NAMES[e.domain],bonus(e.domain)]]:[]),...(pref[e.domain]==='down'?[['你选了少看，总分乘 0.4','']]:[])];
-const lv=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>=D.levels.must&&e.trust!=='待证实'?'必看':s>=D.levels.worth?'值得看':'可略过'};
+const lv=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>=D.levels.must&&!e.hold?'必看':s>=D.levels.worth?'值得看':'可略过'};
 const made=new Date(D.generated_at).getTime();
 const score=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>0?s*.5**(Math.max(0,made-new Date(e.time))/H/D.half_life_hours):s};
 function draw(){

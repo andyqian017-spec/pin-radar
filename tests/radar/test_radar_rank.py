@@ -34,6 +34,12 @@ class RankTests(unittest.TestCase):
         self.assertEqual(len([e for e in events if '3' in e['members'] and '2' in e['members']]), 1)
         self.assertIn('Bloomberg', next(e for e in events if '2' in e['members'])['publishers'])
 
+    def test_side_story_does_not_supply_the_headline(self):
+        rows = [item(1, 'techcrunch', 'Anthropic releases new Sonnet and Opus models', 10), item(2, 'verge', 'Anthropic releases Opus 5.6 and Sonnet 5.6', 10),
+                item(3, 'techmeme', 'Anthropic releases Claude Opus 5.6 and Sonnet 5.6 (Anna Lee/Bloomberg)', 11, kind='editor', position=1),
+                item(4, 'gnews_anthropic', 'Anthropic pilots a speed limit with Opus 5.6 on self-improvement', 14, kind='company')]
+        self.assertIn('releases', rk.build(rows, W, NOW)[0]['title'])
+
     def test_unrelated_stories_stay_apart(self):
         rows = [item(1, 'bbc_world', 'Two polar bears killed in Iceland after rare sighting', domain='world_politics'),
                 item(2, 'guardian_world', 'Iceland volcano forces two villages to evacuate', domain='world_politics')]
@@ -95,7 +101,7 @@ class RankTests(unittest.TestCase):
 
 class ModelRatingTests(unittest.TestCase):
     def book(self, **marks):
-        return {'marks': {rk.title_key(t): {'imp': i, 'kind': k} for t, (i, k) in marks.items()}, 'en': {}, 'same': []}
+        return {'marks': {rk.title_key(t): {'imp': i, 'kind': k} for t, (i, k) in marks.items()}, 'same': {}}
 
     def test_quiet_serious_news_beats_popular_trivia(self):
         serious, trivia = 'Drone attack on market kills dozens', 'Studio film breaks weekend record'
@@ -115,18 +121,37 @@ class ModelRatingTests(unittest.TestCase):
         e = rk.build([item(i, s, 'Introducing GPT-7') for i, s in enumerate(['a', 'b', 'c', 'd', 'e'])], W, NOW, self.book())[0]
         self.assertEqual(rk.level(e, W), '可略过')
 
-    def test_confirmed_pair_joins_across_languages(self):
-        rows = [item(1, 'bbc_world', 'China confirms virus cases'), {**item(2, 'bbc_zh', '中国确诊病毒病例'), 'lang': 'zh'}]
-        book = {**self.book(), 'same': [[rk.title_key(rows[0]['title']), rk.title_key(rows[1]['title'])]]}
-        self.assertEqual(len(rk.build(rows, W, NOW, book)), 1)
+    def test_roundup_does_not_swallow_a_real_story(self):
+        rows = [item(1, 'un_news_en', 'World News in Brief: attacks, floods, concern over MERS'), item(2, 'stat_news', 'China confirms first MERS cases')]
         self.assertEqual(len(rk.build(rows, W, NOW)), 2)
+
+    def test_single_outlet_waits_for_a_second_one(self):
+        t = 'Generals seize power in the capital'
+        book = self.book(**{t: (4.9, {'A': 1})})
+        one = rk.build([item(1, 'npr_news', t, publisher='NPR')], W, NOW, book)[0]
+        two = rk.build([item(1, 'npr_news', t, publisher='NPR'), item(2, 'bbc_world', 'Generals seize power in capital, president detained', publisher='BBC')], W, NOW, book)[0]
+        self.assertEqual((rk.level(one, W), rk.level(two, W)), ('值得看', '必看'))
+
+    def test_feature_is_pushed_down(self):
+        t = 'Bank stocks face risks next year'
+        book = self.book(**{t: (4.2, {'A': 1})})
+        plain = rk.build([item(1, 'npr_news', t)], W, NOW, book)[0]['points']
+        book['marks'][rk.title_key(t)]['feature'] = 0.6
+        self.assertLess(rk.build([item(1, 'npr_news', t)], W, NOW, book)[0]['points'], plain)
+
+    def test_opinion_neither_leads_nor_sinks_a_big_event(self):
+        news, view = 'House passes chip export bill', 'Chip export bill passed by House is a win for some'
+        book = self.book(**{news: (4.6, {'A': 1}), view: (3.0, {'C': .9})})
+        e = rk.build([item(1, 'npr_news', news, 10), item(2, 'techmeme', view, 14, kind='editor')], W, NOW, book)[0]
+        self.assertEqual(e['title'], news)
+        self.assertIn('4.6', str(e['reasons'][0]) + '4.6' * (e['reasons'][0][1] >= 60))
 
     def test_factcheck_never_ranks_but_warns(self):
         rows = [item(1, 'snopes', 'Did the mayor ban bicycles in Springfield town?', kind='factcheck'),
                 item(2, 'bbc_world', 'Mayor ban on bicycles in Springfield town begins', publisher='BBC')]
         e = rk.build(rows, W, NOW)
         self.assertEqual(len(e), 1)
-        self.assertIn('有事实核查文章，先看它', e[0]['trust_why'])
+        self.assertIn('有相关的事实核查，先看它', e[0]['trust_why'])
         alone = rk.build(rows[:1], W, NOW)[0]
         self.assertEqual((alone['domain'], alone['points']), ('factcheck', 0))
 

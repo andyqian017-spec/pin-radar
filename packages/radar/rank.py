@@ -48,7 +48,7 @@ CJK = re.compile(r'[\u4e00-\u9fff]')
 SAME_P, DIFFERENT_P = 0.6, 0.4  # model certainty that two headlines are one event
 
 
-EXPLAINER = re.compile(r'^(what|why|how|who|opinion|analysis|explainer|watch|column)\b|\bwhat (to know|it means)\b|\?$', re.I)
+EXPLAINER = re.compile(r'^(what|why|how|who|opinion|analysis|explainer|watch|column|op-?ed|editorial|live)\b|live updates|\bwhat (to know|it means)\b|\?$', re.I)
 UNRATED = {'arxiv_cs_ai', 'hkg_zh', 'usgs_quakes', 'nhc_atlantic'}  # rules are enough for these
 ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|images that|(\d+) (things to know|stories))\b', re.I)
 
@@ -62,6 +62,7 @@ def hours(ts: str) -> float:
 
 
 def tokens(title: str) -> set:
+    title = re.sub(r'\b(South|North) (Sudan|Korea)', r'\1\2', title)  # different countries
     text = title.lower().replace('’', "'")
     out = set()
     for word in re.findall(r"[a-z0-9][a-z0-9.]*[a-z0-9]|[a-z0-9]", re.sub(r"'s\b", '', text)):
@@ -89,7 +90,7 @@ def similarity(a: set, b: set, idf: dict) -> float:
     return max(cosine, 0.75 * weight(shared) / min(weight(a), weight(b)))
 
 
-def prepare(item: dict, words: list | None = None, judge: dict | None = None) -> dict:
+def prepare(item: dict, words: list | None = None) -> dict:
     item = dict(item)
     if item['source_id'] == 'techmeme':
         credit = TECHMEME_CREDIT.search(item['title'])
@@ -107,13 +108,11 @@ def prepare(item: dict, words: list | None = None, judge: dict | None = None) ->
     # Each quake is its own event, and a page of many stories belongs to none of them.
     item['alone'] = item['source_id'] == 'usgs_quakes' or bool(ROUNDUP.search(item['title']))
     item['key'] = title_key(item['title'])
-    english = (judge or {}).get('en', {}).get(item['key'])  # used for matching only, never shown
-    item['match_lang'] = 'en' if english else item['lang']
-    item['titles'] = [tokens(english or item['title'])] + [tokens(r['title']) for r in item.get('related', [])]
+    item['titles'] = [tokens(item['title'])] + [tokens(r['title']) for r in item.get('related', [])]
     return item
 
 
-def cluster(items: list[dict], pairs: dict | None = None) -> list[list[dict]]:
+def cluster(items: list[dict]) -> list[list[dict]]:
     """Greedy grouping. Compares with every headline in a group, and needs the
     match to hold for the group's lead headline or for two headlines, so one
     loose match cannot chain unrelated stories together."""
@@ -124,13 +123,13 @@ def cluster(items: list[dict], pairs: dict | None = None) -> list[list[dict]]:
     order = sorted(items, key=lambda i: (-len(i.get('related', [])), i['time']))
     for item in order:
         if item['alone']:
-            groups.append({'items': [item], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['match_lang']})
+            groups.append({'items': [item], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['lang']})
             continue
         candidates = set().union(*(index.get(t, set()) for t in item['titles'][0] | item['models']))
         best, best_score = None, 0.0
         for g in candidates:
             group = groups[g]
-            if group['lang'] != item['match_lang'] or abs(hours(group['time']) - hours(item['time'])) > WINDOW_H:
+            if group['lang'] != item['lang'] or abs(hours(group['time']) - hours(item['time'])) > WINDOW_H:
                 continue
             scores = sorted((similarity(item['titles'][0], t, idf) for t in group['titles']), reverse=True)
             lead = similarity(item['titles'][0], group['titles'][0], idf)
@@ -140,7 +139,7 @@ def cluster(items: list[dict], pairs: dict | None = None) -> list[list[dict]]:
             if score > best_score:
                 best, best_score = g, score
         if best is None or best_score < SIMILAR:
-            groups.append({'items': [], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['match_lang']})
+            groups.append({'items': [], 'titles': [], 'models': set(), 'time': item['time'], 'lang': item['lang']})
             best = len(groups) - 1
         groups[best]['items'].append(item)
         groups[best]['titles'] += item['titles']
@@ -148,10 +147,10 @@ def cluster(items: list[dict], pairs: dict | None = None) -> list[list[dict]]:
         for title in item['titles'] + [item['models']]:
             for t in title:
                 index.setdefault(t, set()).add(best)
-    return [g['items'] for g in join_groups(groups, idf, pairs or {})]
+    return [g['items'] for g in join_groups(groups, idf)]
 
 
-def join_groups(groups: list[dict], idf: dict, pairs: dict) -> list[dict]:
+def join_groups(groups: list[dict], idf: dict) -> list[dict]:
     """Second pass: the first depends on reading order, so one story can end up
     in two groups. Join two groups when their own headlines match at least twice,
     or once very closely."""
@@ -177,17 +176,6 @@ def join_groups(groups: list[dict], idf: dict, pairs: dict) -> list[dict]:
             scores = sorted((similarity(x, y, idf) for x in titles for y in own[m]), reverse=True)
             if scores[0] >= SIMILAR + 0.14 or (len(scores) > 1 and scores[1] >= SIMILAR):
                 parent[root(m)] = root(n)
-    # Pairs the small model compared, surest first. A clear "different" between any
-    # two members blocks the join, so A=B and A=C cannot glue B to an unrelated C.
-    where = {i['key']: n for n, g in enumerate(groups) for i in g['items']}
-    where = {k: n for k, n in where.items() if not groups[n]['items'][0]['alone']}
-    known = [(where[a], where[b], v['p']) for (a, b), v in ((k.split('|'), v) for k, v in pairs.items()) if a in where and b in where]
-    for a, b, p in sorted(known, key=lambda x: -x[2]):
-        ra, rb = root(a), root(b)
-        if p < SAME_P or ra == rb:
-            continue
-        if not any(q < DIFFERENT_P and {root(x), root(y)} == {ra, rb} for x, y, q in known):
-            parent[rb] = ra
     joined: dict[int, dict] = {}
     for n, g in enumerate(groups):
         target = joined.setdefault(root(n), {'items': []})
@@ -266,8 +254,8 @@ def credibility(items: list[dict], publishers: set, strict: set, w: dict, claim:
         level = min(level, 1)
         why.append('单方说法')
     if checked:
-        level = max(0, level - 1)
-        why.append('有事实核查文章，先看它')
+        level = min(level, 1)
+        why.append('有相关的事实核查，先看它')
     amounts: dict[str, set] = {}
     for t in titles:
         for number, unit in MONEY.findall(t):
@@ -295,16 +283,25 @@ def rating(items: list[dict], lead: dict, judge: dict | None) -> dict | None:
     if not found:
         return None
     own = marks.get(lead['key'])
-    average = sum(m['imp'] for m in found) / len(found)
+    # One side story must not drag a big event down: the weightiest reports count.
+    best = sorted((m['imp'] for m in found), reverse=True)[:2]
+    average = sum(best) / len(best)
     kinds = (own or found[0])['kind'] or {}  # low ratings are not classified
-    return {'imp': (own['imp'] + average) / 2 if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None, 'kinds': kinds}
+    return {'imp': max(average, (own['imp'] + average) / 2) if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None, 'feature': (own or found[0]).get('feature', 0), 'kinds': kinds}
 
 
 def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     kind_points = {**w['source'], 'factcheck': 0}
     # First-hand source, then Techmeme's edited headline, then the newest report,
     # so a developing story never shows an outdated headline.
-    lead = max(central(items), key=lambda i: (not EXPLAINER.search(i['title']), i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
+    marks = (judge or {}).get('marks', {})
+    top = max((marks[i['key']]['imp'] for i in items if i['key'] in marks), default=0)
+
+    def weak(i):  # known to be a side story or an opinion
+        m = marks.get(i['key'])
+        return bool(m) and (m['imp'] < top - 0.5 or (m['kind'] or {}).get('C', 0) >= 0.4 or m.get('feature', 0) >= 0.35)
+
+    lead = max(central(items), key=lambda i: (not weak(i), not EXPLAINER.search(i['title']), i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
                                      i['source_kind'] != 'factcheck', i['source_id'] not in ('hn_front', 'wiki_current'), i['lang'] == 'en',
                                      i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)) + bool(re.search(r'\b(releas|launch|introduc|unveil)', i['title'], re.I)),
                                      hours(i['time'])))
@@ -378,12 +375,21 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
         off = {k: a['kind'][k] * p for k, p in ai['kinds'].items() if k in a['kind']}  # weighted by how sure the model is
         if off and round(sum(off.values())) <= -3:
             reasons.append([{'C': '评论或盘点', 'D': '自我宣传', 'E': '例行信息'}[min(off, key=off.get)], round(sum(off.values()))])
+        if ai['feature'] >= 0.2:
+            reasons.append(['像深度报道，不是新事件', -round(min(a['feature'] * (ai['feature'] - 0.15), 15))])
         reasons += [[label, round(points * a['support_factor'])] for label, points in support]
         reasons += [[label, points * 2] for label, points in fixed]
     if any(i['source_id'] == 'wiki_current' for i in items):
         reasons.append(['维基百科时事收录', w['ai']['wikipedia']])
     reasons = [] if domain == 'factcheck' else [x for x in reasons if x[1]]
     trust, trust_why = credibility(items, publishers, strict, w, ai['claim'] if ai else None)
+    # Not 必看 yet: an unconfirmed claim, a feature, or a story only one outlet has.
+    backed = len(strict) >= 2 or any(i['source_kind'] == 'official' or i['source_id'] == 'wiki_current' for i in items)
+    if not backed and trust != '待证实':
+        trust_why.append('等第二家证实')
+    if ai and domain != 'factcheck' and (trust == '待证实' or not backed):
+        reasons.append(['还没证实', -8] if trust == '待证实' else ['只有一家在报', -3])
+    hold = trust == '待证实' or not backed or bool(ai and ai['feature'] >= 0.35)
     links, seen = [], set()
     for i in sorted(items, key=lambda i: (i is not lead, i['source_kind'] == 'editor', i['time'])):
         if i['publisher'] not in seen:
@@ -392,13 +398,13 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     return {'id': lead['id'], 'members': [i['id'] for i in items], 'title': lead['title'], 'summary': lead['summary'], 'domain': domain,
             'time': max([i['time'] for i in items if i['source_id'] != 'hn_front'] or [i['time'] for i in items]), 'first_seen': min(i['first_seen_at'] for i in items),
             'publishers': sorted(publishers), 'links': links[:6], 'trust': trust, 'trust_why': trust_why, 'lang': lead['lang'],
-            'ai': bool(ai), 'raw': sum(p for _, p in reasons), 'rate': domain != 'factcheck' and not all(i['source_id'] in UNRATED for i in items), 'points': sum(p for _, p in reasons) if ai else min(sum(p for _, p in reasons), w['levels']['worth'] - 15), 'reasons': reasons}
+            'hold': hold, 'ai': bool(ai), 'raw': sum(p for _, p in reasons), 'rate': domain != 'factcheck' and not all(i['source_id'] in UNRATED for i in items), 'points': sum(p for _, p in reasons) if ai else min(sum(p for _, p in reasons), w['levels']['worth'] - 15), 'reasons': reasons}
 
 
 def level(event: dict, w: dict) -> str:
     """Importance ignores age: a big event stays big, it only moves down the list."""
     total = event['points'] + w['domain_default'].get(event['domain'], 0)
-    must = total >= w['levels']['must'] and event['trust'] != '待证实'  # an unconfirmed claim is never 必看
+    must = total >= w['levels']['must'] and not event['hold']
     return '必看' if must else '值得看' if total >= w['levels']['worth'] else '可略过'
 
 
@@ -408,13 +414,25 @@ def final_score(event: dict, w: dict, now_h: float, domain_points: dict | None =
     return total * 0.5 ** (age / w['half_life_hours']) if total > 0 else total
 
 
-def build(items: list[dict], w: dict, generated_at: str, judge: dict | None = None) -> list[dict]:
+def grouped(live: list[dict], judge: dict | None) -> list[list[dict]]:
+    """By meaning when nearly every headline has a vector, else by shared words."""
+    vectors = (judge or {}).get('vectors') or {}
+    if live and sum(i['key'] in vectors for i in live) >= 0.95 * len(live):
+        try:
+            import meaning
+        except ImportError:
+            return cluster(live)
+        return meaning.group(live, vectors, judge.get('same', {}), SAME_P, DIFFERENT_P)
+    return cluster(live)
+
+
+def fresh_items(items: list[dict], w: dict, generated_at: str) -> list[dict]:
     now_h = hours(generated_at)
     live = []
     for raw in items:
         if raw.get('age_unknown'):
             continue
-        item = prepare(raw, w['domain_words'], judge)
+        item = prepare(raw, w['domain_words'])
         item['current'] = raw.get('last_seen_at') == generated_at
         if now_h - hours(item['time']) <= WINDOW_H:
             live.append(item)
@@ -426,7 +444,15 @@ def build(items: list[dict], w: dict, generated_at: str, judge: dict | None = No
         earliest[key] = min(earliest.get(key, item['time']), item['time'])
     for item in live:
         item['time'] = earliest[item['title'].lower()]
-    events = [score_event(g, w, judge) for g in cluster(live, (judge or {}).get('pairs', {}))]
+    for item in live:
+        item['hour'] = hours(item['time'])
+    return live
+
+
+def build(items: list[dict], w: dict, generated_at: str, judge: dict | None = None) -> list[dict]:
+    now_h = hours(generated_at)
+    live = fresh_items(items, w, generated_at)
+    events = [score_event(g, w, judge) for g in grouped(live, judge)]
     events.sort(key=lambda e: -final_score(e, w, now_h))
     return events
 
@@ -456,7 +482,9 @@ def main(argv=None) -> int:
     health = json.loads((args.data / 'health.json').read_text())
     w = json.loads(args.weights.read_text())
     judge_path = args.data / 'judge.json'
-    judge = json.loads(judge_path.read_text()) if judge_path.exists() else None
+    judge = json.loads(judge_path.read_text()) if judge_path.exists() else {}
+    vector_path = args.data / 'vectors.json'
+    judge['vectors'] = json.loads(vector_path.read_text()) if vector_path.exists() else {}
     events = build(state['items'], w, state['generated_at'], judge)
     now_h = hours(state['generated_at'])
     for n, e in enumerate(shortlist(events, w, now_h, args.top) if args.top else [], 1):

@@ -12,8 +12,11 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: bash packages/radar/model.sh
-      - run: python3 lab/ask.py
+      - run: python3 -m pip install -q --only-binary=:all: numpy==2.2.6
       - run: |
-          git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/ask.json && git commit -qm "lab answers" && git push -q
+          mkdir -p site; B=https://andyqian017-spec.github.io/pin-radar
+          for f in latest.json health.json runs.json judge.json; do curl -fsSL -o site/$f "$B/$f?t=$GITHUB_RUN_ID"; done
+      - run: bash packages/radar/model.sh
+      - run: python3 packages/radar/judge.py --data site --budget 240
+      - if: always()
+        run: free -m; tail -40 ~/radar-model/embed.log | cut -c1-200
