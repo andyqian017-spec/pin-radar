@@ -4,14 +4,14 @@
 set -euo pipefail
 DIR="${MODEL_DIR:-$HOME/radar-model}"
 LLAMA=b13595
-LLAMA_SHA="${LLAMA_SHA-}"
+LLAMA_SHA=a7a16bb3e3af3a8a4e88c279bc6b7edcb3de1b3d1246dc021cc6a6b147eb03fc
 MODEL=Qwen3.5-4B-Q4_K_M.gguf
-MODEL_SHA="${MODEL_SHA-}"
+MODEL_SHA=00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
 mkdir -p "$DIR"; cd "$DIR"
 get() { # url file sha
   [ -f "$2" ] || curl -fsSL --retry 4 --retry-all-errors -o "$2.part" "$1"
   [ -f "$2" ] || mv "$2.part" "$2"
-  if [ -n "$3" ]; then echo "$3  $2" | sha256sum -c - || { rm -f "$2"; exit 1; }; else sha256sum "$2"; fi
+  echo "$3  $2" | sha256sum -c - || { rm -f "$2"; exit 1; }
 }
 get "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-x64.tar.gz" llama.tgz "$LLAMA_SHA"
 get "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/$MODEL" "$MODEL" "$MODEL_SHA"

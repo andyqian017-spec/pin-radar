@@ -270,7 +270,7 @@ def rating(items: list[dict], lead: dict, judge: dict | None) -> dict | None:
     own = marks.get(lead['key'])
     average = sum(m['imp'] for m in found) / len(found)
     kinds = (own or found[0])['kind'] or {}  # low ratings are not classified
-    return {'imp': (own['imp'] + average) / 2 if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None}
+    return {'imp': (own['imp'] + average) / 2 if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None, 'kinds': kinds}
 
 
 def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
@@ -346,8 +346,9 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
         support = [r for r in reasons if '来源都在报' in r[0] or '主流媒体' in r[0] or r[0] in names.values()]
         fixed = [r for r in reasons if r[0] in ('例行论文', '本地例行通告')]
         reasons = [[f"AI 判断重要度 {ai['imp']:.1f}/5", round(a['per_step'] * (ai['imp'] - 1))]]
-        if a['kind'].get(ai['kind']):
-            reasons.append([{'C': '评论或盘点', 'D': '自我宣传', 'E': '例行信息'}[ai['kind']], a['kind'][ai['kind']]])
+        off = {k: a['kind'][k] * p for k, p in ai['kinds'].items() if k in a['kind']}  # weighted by how sure the model is
+        if off and round(sum(off.values())) <= -3:
+            reasons.append([{'C': '评论或盘点', 'D': '自我宣传', 'E': '例行信息'}[min(off, key=off.get)], round(sum(off.values()))])
         reasons += [[label, round(points * a['support_factor'])] for label, points in support]
         reasons += [[label, points * 2] for label, points in fixed]
     if any(i['source_id'] == 'wiki_current' for i in items):
