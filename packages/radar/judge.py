@@ -138,7 +138,11 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
         done['rated'] += 1
 
     current = events()
-    waiting = [e for e in current if e['rate'] and e['rated'] < ENOUGH and 'feature' not in marks.get(rank.title_key(e['title']), {})]
+
+    def finished(mark) -> bool:  # marks from an older version lack 'feature'; it only matters for serious news
+        return bool(mark) and ('feature' in mark or mark['imp'] < FOLLOW_UP)
+
+    waiting = [e for e in current if e['rate'] and e['rated'] < ENOUGH and not finished(marks.get(rank.title_key(e['title'])))]
     # Unknown events first, then new headlines of known events. Alternate between
     # the best by rules and the newest, so quiet but serious news is not left last.
     # 'raw' is the rule score before the cap for unrated events; age counts too.
