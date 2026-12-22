@@ -13,10 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
           bash packages/radar/model.sh
-          lscpu | grep -E "Model name|^CPU\\(s"
-          python3 lab/speed.py 0 both
-          pkill -f 'port 8081'; sleep 1
-          python3 lab/speed.py 24 alone
-          grep -iE "checkpoint|swa|invalidat" ~/radar-model/server.log | cut -c1-140 | sort | uniq -c | sort -rn | head -8 || true
+          python3 lab/combo.py
+          git config user.name radar-lab; git config user.email radar@users.noreply.github.com
+          git add lab && git commit -qm "lab combo answers" && git push -q
