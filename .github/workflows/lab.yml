@@ -12,22 +12,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p ~/m lab/emb; cd ~/m
-          curl -fsSL -o l.tgz https://github.com/ggml-org/llama.cpp/releases/download/b13595/llama-b13595-bin-ubuntu-x64.tar.gz
-          mkdir bin; tar xzf l.tgz -C bin --strip-components=1
-          curl -fsSL -o qwen.gguf https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf
-          curl -fsSL -o bge.gguf https://huggingface.co/gpustack/bge-m3-GGUF/resolve/main/bge-m3-Q8_0.gguf
-          sha256sum *.gguf; ls -la *.gguf
-      - run: |
-          B=$(dirname $(find ~/m/bin -name llama-server -type f | head -1)); export LD_LIBRARY_PATH=$B
-          for m in qwen bge; do
-            P=last; [ $m = bge ] && P=cls
-            $B/llama-server -m ~/m/$m.gguf --embeddings --pooling $P -c 8192 -b 2048 -ub 2048 -np 8 -t 4 --port 8090 > ~/m/$m.log 2>&1 &
-            for i in $(seq 60); do curl -sf http://127.0.0.1:8090/health >/dev/null && break; sleep 1; done
-            python3 lab/embed.py $m || tail -20 ~/m/$m.log
-            kill %1 || kill $!; wait || true; sleep 1
-          done
+      - run: bash packages/radar/model.sh
+      - run: python3 lab/ask.py
       - run: |
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/emb && git commit -qm "lab embeddings" && git push -q
+          git add lab/ask.json && git commit -qm "lab answers" && git push -q
