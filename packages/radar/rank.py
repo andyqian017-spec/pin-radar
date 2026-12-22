@@ -48,6 +48,7 @@ CJK = re.compile(r'[\u4e00-\u9fff]')
 SAME_P, DIFFERENT_P = 0.6, 0.4  # model certainty that two headlines are one event
 
 
+EXPLAINER = re.compile(r'^(what|why|how|who|opinion|analysis|explainer|watch|column)\b|\bwhat (to know|it means)\b|\?$', re.I)
 UNRATED = {'arxiv_cs_ai', 'hkg_zh', 'usgs_quakes', 'nhc_atlantic'}  # rules are enough for these
 ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|images that|(\d+) (things to know|stories))\b', re.I)
 
@@ -277,6 +278,17 @@ def credibility(items: list[dict], publishers: set, strict: set, w: dict, claim:
     return ('待证实', '一般', '较高')[level], why
 
 
+def central(items: list[dict]) -> list[dict]:
+    """In a big event, side stories must not supply the headline: keep the
+    reports whose wording is close enough to the others."""
+    if len(items) < 4:
+        return items
+    words = [i['titles'][0] for i in items]
+    near = [sum(len(a & b) / math.sqrt(len(a) * len(b)) for m, b in enumerate(words) if m != n and a and b) for n, a in enumerate(words)]
+    middle = sorted(near)[len(near) // 2]
+    return [i for i, x in zip(items, near) if x >= 0.7 * middle]
+
+
 def rating(items: list[dict], lead: dict, judge: dict | None) -> dict | None:
     marks = (judge or {}).get('marks', {})
     found = [marks[i['key']] for i in items if i['key'] in marks]
@@ -292,9 +304,9 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     kind_points = {**w['source'], 'factcheck': 0}
     # First-hand source, then Techmeme's edited headline, then the newest report,
     # so a developing story never shows an outdated headline.
-    lead = max(items, key=lambda i: (i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
+    lead = max(central(items), key=lambda i: (not EXPLAINER.search(i['title']), i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
                                      i['source_kind'] != 'factcheck', i['source_id'] not in ('hn_front', 'wiki_current'), i['lang'] == 'en',
-                                     i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)),
+                                     i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)) + bool(re.search(r'\b(releas|launch|introduc|unveil)', i['title'], re.I)),
                                      hours(i['time'])))
     domains = Counter(i['domain'] for i in items if i['domain'] not in ('general', 'tech')) or Counter(i['domain'] for i in items)
     domain = domains.most_common(1)[0][0] if domains else 'general'

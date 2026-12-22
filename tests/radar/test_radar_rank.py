@@ -34,6 +34,12 @@ class RankTests(unittest.TestCase):
         self.assertEqual(len([e for e in events if '3' in e['members'] and '2' in e['members']]), 1)
         self.assertIn('Bloomberg', next(e for e in events if '2' in e['members'])['publishers'])
 
+    def test_side_story_does_not_supply_the_headline(self):
+        rows = [item(1, 'techcrunch', 'Anthropic releases new Sonnet and Opus models', 10), item(2, 'verge', 'Anthropic releases Opus 5.6 and Sonnet 5.6', 10),
+                item(3, 'techmeme', 'Anthropic releases Claude Opus 5.6 and Sonnet 5.6 (Anna Lee/Bloomberg)', 11, kind='editor', position=1),
+                item(4, 'gnews_anthropic', 'Anthropic pilots a speed limit with Opus 5.6 on self-improvement', 14, kind='company')]
+        self.assertIn('releases', rk.build(rows, W, NOW)[0]['title'])
+
     def test_unrelated_stories_stay_apart(self):
         rows = [item(1, 'bbc_world', 'Two polar bears killed in Iceland after rare sighting', domain='world_politics'),
                 item(2, 'guardian_world', 'Iceland volcano forces two villages to evacuate', domain='world_politics')]
