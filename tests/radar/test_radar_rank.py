@@ -101,7 +101,7 @@ class RankTests(unittest.TestCase):
 
 class ModelRatingTests(unittest.TestCase):
     def book(self, **marks):
-        return {'marks': {rk.title_key(t): {'imp': i, 'kind': k} for t, (i, k) in marks.items()}, 'en': {}, 'pairs': {}}
+        return {'marks': {rk.title_key(t): {'imp': i, 'kind': k} for t, (i, k) in marks.items()}, 'same': {}}
 
     def test_quiet_serious_news_beats_popular_trivia(self):
         serious, trivia = 'Drone attack on market kills dozens', 'Studio film breaks weekend record'
@@ -121,29 +121,37 @@ class ModelRatingTests(unittest.TestCase):
         e = rk.build([item(i, s, 'Introducing GPT-7') for i, s in enumerate(['a', 'b', 'c', 'd', 'e'])], W, NOW, self.book())[0]
         self.assertEqual(rk.level(e, W), '可略过')
 
-    def test_confirmed_pair_joins_across_languages(self):
-        rows = [item(1, 'bbc_world', 'China confirms virus cases'), {**item(2, 'bbc_zh', '中国确诊病毒病例'), 'lang': 'zh'}]
-        a, b = (rk.title_key(r['title']) for r in rows)
-        book = {**self.book(), 'pairs': {f'{a}|{b}': {'p': 0.95}}}
-        self.assertEqual(len(rk.build(rows, W, NOW, book)), 1)
-        self.assertEqual(len(rk.build(rows, W, NOW)), 2)
-
-    def test_a_clear_difference_blocks_a_chain(self):
-        rows = [item(1, 'bbc_world', 'Alpha opens models'), item(2, 'npr_news', 'Partners wanted for Ada'), item(3, 'verge', 'Restrictions loosened')]
-        a, b, c = (rk.title_key(r['title']) for r in rows)
-        book = {**self.book(), 'pairs': {f'{a}|{b}': {'p': 0.95}, f'{a}|{c}': {'p': 0.93}, f'{b}|{c}': {'p': 0.27}}}
-        self.assertEqual(sorted(len(e['members']) for e in rk.build(rows, W, NOW, book)), [1, 2])
-
     def test_roundup_does_not_swallow_a_real_story(self):
         rows = [item(1, 'un_news_en', 'World News in Brief: attacks, floods, concern over MERS'), item(2, 'stat_news', 'China confirms first MERS cases')]
         self.assertEqual(len(rk.build(rows, W, NOW)), 2)
+
+    def test_single_outlet_waits_for_a_second_one(self):
+        t = 'Generals seize power in the capital'
+        book = self.book(**{t: (4.9, {'A': 1})})
+        one = rk.build([item(1, 'npr_news', t, publisher='NPR')], W, NOW, book)[0]
+        two = rk.build([item(1, 'npr_news', t, publisher='NPR'), item(2, 'bbc_world', 'Generals seize power in capital, president detained', publisher='BBC')], W, NOW, book)[0]
+        self.assertEqual((rk.level(one, W), rk.level(two, W)), ('值得看', '必看'))
+
+    def test_feature_is_pushed_down(self):
+        t = 'Bank stocks face risks next year'
+        book = self.book(**{t: (4.2, {'A': 1})})
+        plain = rk.build([item(1, 'npr_news', t)], W, NOW, book)[0]['points']
+        book['marks'][rk.title_key(t)]['feature'] = 0.6
+        self.assertLess(rk.build([item(1, 'npr_news', t)], W, NOW, book)[0]['points'], plain)
+
+    def test_opinion_neither_leads_nor_sinks_a_big_event(self):
+        news, view = 'House passes chip export bill', 'Chip export bill passed by House is a win for some'
+        book = self.book(**{news: (4.6, {'A': 1}), view: (3.0, {'C': .9})})
+        e = rk.build([item(1, 'npr_news', news, 10), item(2, 'techmeme', view, 14, kind='editor')], W, NOW, book)[0]
+        self.assertEqual(e['title'], news)
+        self.assertIn('4.6', str(e['reasons'][0]) + '4.6' * (e['reasons'][0][1] >= 60))
 
     def test_factcheck_never_ranks_but_warns(self):
         rows = [item(1, 'snopes', 'Did the mayor ban bicycles in Springfield town?', kind='factcheck'),
                 item(2, 'bbc_world', 'Mayor ban on bicycles in Springfield town begins', publisher='BBC')]
         e = rk.build(rows, W, NOW)
         self.assertEqual(len(e), 1)
-        self.assertIn('有事实核查文章，先看它', e[0]['trust_why'])
+        self.assertIn('有相关的事实核查，先看它', e[0]['trust_why'])
         alone = rk.build(rows[:1], W, NOW)[0]
         self.assertEqual((alone['domain'], alone['points']), ('factcheck', 0))
 

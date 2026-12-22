@@ -4,9 +4,10 @@
 No account, no key, no cost. Each headline is rated once and remembered in
 judge.json. If the model fails, ranking falls back to rules and still publishes.
 
-Three questions, all answered by reading token probabilities, not free text:
-  importance 1-5, kind of statement A-E, and "same event?" for likely pairs.
-Chinese headlines are also translated, for matching only; the page never shows it.
+Four questions, all answered by reading token probabilities, not free text:
+  importance 1-5, kind of statement A-E, news or feature, and "same event?" for likely pairs.
+A second, smaller model turns each headline into a vector, so meaning.py can group
+reports of one event in any language.
 """
 from __future__ import annotations
 
@@ -56,35 +57,22 @@ class Model:
             raise ValueError('no usable answer')
         return {k: v / total for k, v in found.items()}
 
-    def text(self, system: str, user: str) -> str:
-        return self.chat(system, user, 60, False)['message']['content'].strip()
+
+
+def embedder(url: str):
+    def embed(texts: list[str]) -> list[str]:
+        from meaning import pack
+        request = urllib.request.Request(url + '/v1/embeddings', json.dumps({'input': texts}).encode(), {'Content-Type': 'application/json'})
+        rows = json.loads(urllib.request.urlopen(request, timeout=120).read())['data']
+        return [pack(r['embedding']) for r in sorted(rows, key=lambda r: r['index'])]
+    return embed
 
 
 def pair_key(a: str, b: str) -> str:
     return '|'.join(sorted((a, b)))
 
 
-def likely_pairs(events: list[dict], lead: dict) -> list[tuple[float, dict, dict]]:
-    """Events that share words but not enough for the word-based grouping."""
-    sets = [(e, rank.tokens(lead[e['id']])) for e in events]
-    count: dict[str, int] = {}
-    for _, s in sets:
-        for t in s:
-            count[t] = count.get(t, 0) + 1
-    idf = {t: math.log(1 + len(sets) / n) for t, n in count.items()}
-    out = []
-    for i, (a, sa) in enumerate(sets):
-        for b, sb in sets[i + 1:]:
-            if abs(rank.hours(a['time']) - rank.hours(b['time'])) > 48 or not sa & sb:
-                continue
-            weight = sum(idf[t] for t in sa & sb)
-            score = weight / math.sqrt(sum(idf[t] for t in sa) * sum(idf[t] for t in sb))
-            if len(sa & sb) >= 2 and score >= 0.14:
-                out.append((score, a, b))
-    return sorted(out, key=lambda x: -x[0])
-
-
-def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
+def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> dict:
     start = clock()
     left = lambda: budget - (clock() - start)
     state = json.loads((data / 'latest.json').read_text())
@@ -92,16 +80,43 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
     ask = json.loads((HERE / 'prompts.json').read_text())
     path = data / 'judge.json'
     book = json.loads(path.read_text()) if path.exists() else {}
-    marks, en, pairs = book.setdefault('marks', {}), book.setdefault('en', {}), book.setdefault('pairs', {})
+    book.pop('pairs', None), book.pop('en', None)  # from an older version
+    marks, same = book.setdefault('marks', {}), book.setdefault('same', {})
+    items = rank.fresh_items(state['items'], weights, state['generated_at'])
+    vector_path = data / 'vectors.json'
+    vectors = json.loads(vector_path.read_text()) if vector_path.exists() else {}
     today = state['generated_at'][:10]
     now_h = rank.hours(state['generated_at'])
-    done = {'rated': 0, 'translated': 0, 'compared': 0, 'failed': 0}
+    done = {'rated': 0, 'embedded': 0, 'compared': 0, 'failed': 0}
 
     def events() -> list[dict]:
         return rank.build(state['items'], weights, state['generated_at'], book)
 
+    def covered() -> bool:
+        return all(i['key'] in vectors for i in items)
+
     def save():
-        path.write_text(json.dumps(book, ensure_ascii=False) + '\n')
+        path.write_text(json.dumps({k: v for k, v in book.items() if k != 'vectors'}, ensure_ascii=False) + '\n')
+        vector_path.write_text(json.dumps(vectors) + '\n')
+
+    if embed:  # newest first; grouping by meaning starts once nearly all are done
+        todo = {}
+        for i in sorted(items, key=lambda i: i['time'], reverse=True):
+            key = i['key']
+            if key not in vectors:
+                todo.setdefault(key, f"{i['title']}. {(i['summary'] or '')[:200]}")
+        keys = list(todo)
+        for n in range(0, len(keys), 16):
+            if left() < budget * 0.35:
+                break
+            try:
+                for key, vector in zip(keys[n:n + 16], embed([todo[k] for k in keys[n:n + 16]])):
+                    vectors[key] = vector
+                    done['embedded'] += 1
+            except (ImportError, KeyError, OSError, ValueError):
+                done['failed'] += 1
+                break
+    book['vectors'] = vectors
 
     def rate(event) -> None:
         key = rank.title_key(event['title'])
@@ -110,15 +125,16 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
             imp = model.choose(ask['importance'], user, '12345')
             value = sum(int(k) * p for k, p in imp.items())
             kind = model.choose(ask['kind'], user, 'ABCDE') if value >= 2.3 else {}
+            feature = model.choose(ask['feature'], user, 'NF').get('F', 0) if value >= 2.8 else 0
         except (ValueError, KeyError, OSError):
             done['failed'] += 1
             return
         marks[key] = {'imp': round(value, 2),
-                      'kind': {k: round(p, 2) for k, p in kind.items() if p >= 0.05}, 'day': today}
+                      'kind': {k: round(p, 2) for k, p in kind.items() if p >= 0.05}, 'feature': round(feature, 2), 'day': today}
         done['rated'] += 1
 
     current = events()
-    waiting = [e for e in current if e['rate'] and rank.title_key(e['title']) not in marks]
+    waiting = [e for e in current if e['rate'] and 'feature' not in marks.get(rank.title_key(e['title']), {})]
     # Unknown events first, then new headlines of known events. Alternate between
     # the best by rules and the newest, so quiet but serious news is not left last.
     # 'raw' is the rule score before the cap for unrated events; age counts too.
@@ -131,44 +147,43 @@ def run(data: Path, model, budget: float, clock=time.monotonic) -> dict:
             if e['id'] not in seen:
                 seen.add(e['id'])
                 order.append(e)
-    order += [e for e in waiting if e['ai']]
+    order += sorted((e for e in waiting if e['ai']), key=lambda e: -rank.final_score(e, weights, now_h))
     for e in order:
         if left() < budget * 0.25:
             break
         rate(e)
-    current = events()
-    score = lambda e: rank.final_score(e, weights, now_h)
-    serious = [e for e in current if e['ai'] and e['points'] >= weights['ai']['per_step'] * 1.9]
-    for e in serious:
-        key = rank.title_key(e['title'])
-        if e['lang'] == 'zh' and key not in en and left() > budget * 0.15:
+    if embed and covered():
+        import meaning
+        live = {}
+        for e in events():
+            for m in e['members']:
+                live[m] = e
+        floor = weights['ai']['per_step'] * 1.9
+        for _, a, b in meaning.unsure(items, book['vectors']):
+            if left() < 5 or done['compared'] >= 80:
+                break
+            a, b = live.get(a), live.get(b)
+            if not a or not b or a is b or min(a['points'], b['points']) < floor or not (a['ai'] and b['ai']):
+                continue
+            key = pair_key(rank.title_key(a['title']), rank.title_key(b['title']))
+            if key in same:
+                continue
+            part = lambda n, e: f"{n}: {e['title']}\n   {(e['summary'] or '')[:220]}"
             try:
-                en[key] = model.text(ask['translate'], e['title'])[:250]
-                done['translated'] += 1
-            except (KeyError, OSError):
+                answer = model.choose(ask['same'], part(1, a) + '\n' + part(2, b), 'YN')
+            except (ValueError, KeyError, OSError):
                 done['failed'] += 1
-    serious = sorted((e for e in events() if e['ai'] and e['points'] >= weights['ai']['per_step'] * 1.9), key=score, reverse=True)[:150]
-    lead = {e['id']: en.get(rank.title_key(e['title']), e['title']) for e in serious}
-    for _, a, b in likely_pairs(serious, lead):
-        if left() < 5 or done['compared'] >= 200:
-            break
-        key = pair_key(rank.title_key(a['title']), rank.title_key(b['title']))
-        if key in pairs:
-            continue
-        try:
-            answer = model.choose(ask['same'], f"1: {lead[a['id']]}\n2: {lead[b['id']]}", 'YN')
-        except (ValueError, KeyError, OSError):
-            done['failed'] += 1
-            continue
-        pairs[key] = {'p': round(answer.get('Y', 0), 2), 'day': today, 't': [a['title'][:90], b['title'][:90]]}
-        done['compared'] += 1
+                continue
+            same[key] = {'p': round(answer.get('Y', 0), 2), 'day': today, 't': [a['title'][:90], b['title'][:90]]}
+            done['compared'] += 1
 
     day_number = lambda d: int(rank.hours(d + 'T00:00:00Z') / 24)
-    for table in (marks, pairs):
+    for table in (marks, same):
         for key in [k for k, v in table.items() if day_number(today) - day_number(v['day']) > KEEP_DAYS]:
             del table[key]
-    for key in [k for k in en if k not in marks]:
-        del en[key]
+    present = {i['key'] for i in items}
+    for key in [k for k in vectors if k not in present]:
+        del vectors[key]
     save()
     done['unrated'] = sum(e['rate'] and not e['ai'] for e in events())
     done['seconds'] = round(clock() - start)
@@ -179,10 +194,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--data', type=Path, required=True)
     ap.add_argument('--url', default='http://127.0.0.1:8080')
+    ap.add_argument('--embed-url', default='http://127.0.0.1:8081')
     ap.add_argument('--budget', type=float, default=240)
     args = ap.parse_args()
     model = Model(args.url)
-    print(json.dumps(run(args.data, model, args.budget)), 'tokens read', model.read, 'from cache', model.cached)
+    print(json.dumps(run(args.data, model, args.budget, embed=embedder(args.embed_url))), 'tokens read', model.read, 'from cache', model.cached)
     return 0
 
 

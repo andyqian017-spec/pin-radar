@@ -1,4 +1,5 @@
 """Offline tests for packages/radar/judge.py with a fake model."""
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -26,14 +27,13 @@ class Fake:
         self.calls.append((allowed, user))
         if allowed == 'YN':
             return {'Y': 0.95, 'N': 0.05}
+        if allowed == 'NF':
+            return {'N': 1.0}
         if allowed == 'ABCDE':
             return {'A': 1.0}
         if 'broken' in user:
             raise ValueError('no usable answer')
         return {'4': 0.5, '5': 0.5} if 'attack' in user else {'1': 1.0}
-
-    def text(self, system, user):
-        return 'Drone attack hits market in Sudan city'
 
 
 class JudgeTests(unittest.TestCase):
@@ -55,13 +55,19 @@ class JudgeTests(unittest.TestCase):
             out = self.run_once([item(1, 'broken headline'), item(2, 'Drone attack on market')], Fake(), d)
             self.assertEqual((out['rated'], out['failed']), (1, 1))
 
-    def test_chinese_report_joins_english_one(self):
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'needs numpy')
+    def test_borderline_pair_is_joined_by_the_model(self):
+        rows = [item(1, 'Drone attack on crowded market in Sudan'), item(2, 'Dozens die as traders come under fire attack')]
+        near = {rows[0]['title']: [1, 0, 0], rows[1]['title']: [.75, .66, 0]}  # alike, not enough alone
+        from meaning import pack
         with tempfile.TemporaryDirectory() as d:
-            self.run_once([item(1, 'Drone attack on crowded market in Sudan'), item(2, '苏丹市场遭 attack 袭击', 'zh', 'bbc_zh')], Fake(), d)
+            (Path(d) / 'latest.json').write_text(json.dumps({'generated_at': NOW, 'items': rows}))
+            out = jd.run(Path(d), Fake(), 1000, embed=lambda texts: [pack(near[t.split('. ')[0]]) for t in texts])
+            self.assertEqual((out['embedded'], out['compared'], out['failed']), (2, 1, 0))
             book = json.loads((Path(d) / 'judge.json').read_text())
-            state = json.loads((Path(d) / 'latest.json').read_text())
+            book['vectors'] = json.loads((Path(d) / 'vectors.json').read_text())
             weights = json.loads((ROOT / 'packages/radar/weights.json').read_text())
-            self.assertEqual(len(jd.rank.build(state['items'], weights, NOW, book)), 1)
+            self.assertEqual(len(jd.rank.build(rows, weights, NOW, book)), 1)
 
     def test_most_promising_event_is_rated_first(self):
         with tempfile.TemporaryDirectory() as d:

@@ -2,7 +2,7 @@
 
 A personal news page. Every 15 minutes GitHub Actions reads about seventy public feeds, groups reports of the same event, ranks them, and publishes one page with at most fifteen events on top. No account, no key, no secrets, no cost.
 
-Ranking: a small open model (Qwen3.5-4B, Apache 2.0, run with llama.cpp on the free runner) reads each headline once and rates its importance, what kind of statement it is, and whether two similar headlines are one event. Rules then add or subtract points. If the model fails, rules alone decide and nothing reaches the top two levels. The model can be wrong.
+Ranking: a small open model (Qwen3.5-4B, Apache 2.0, run with llama.cpp on the free runner) reads each headline once and rates its importance, what kind of statement it is, and whether two similar headlines are one event. Rules then add or subtract points. A second small model (bge-m3, MIT) turns headlines into vectors, so reports of one event are grouped by meaning, in any language (`packages/radar/meaning.py`). A story that only one outlet has, with no official source, never reaches the top level. If the models fail, rules alone decide and nothing reaches the top two levels. The model can be wrong.
 
 Only headlines, links, times and the short summaries that the feeds publish are kept, for seven days. All rights stay with the sources.
 
