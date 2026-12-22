@@ -7,7 +7,7 @@ def ask(system,user,allowed,port=8080):
     p={}
     for t in c['logprobs']['content'][0]['top_logprobs']:
         k=t['token'].strip()
-        if k in allowed: p[k]=p.get(k,0)+math.exp(t['logprob'])
+        if len(k)==1 and k in allowed: p[k]=p.get(k,0)+math.exp(t['logprob'])
     z=sum(p.values())
     return ({k:v/z for k,v in p.items()},z,c['message']['content'])
 if __name__=='__main__':
