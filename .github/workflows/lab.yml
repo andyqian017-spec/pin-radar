@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 -m pip install -q --only-binary=:all: numpy==2.2.6
+          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
       - run: |
           mkdir -p site; B=https://andyqian017-spec.github.io/pin-radar
           for f in latest.json health.json runs.json judge.json; do curl -fsSL -o site/$f "$B/$f?t=$GITHUB_RUN_ID"; done
