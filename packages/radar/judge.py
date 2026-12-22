@@ -106,16 +106,18 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
             if key not in vectors:
                 todo.setdefault(key, f"{i['title']}. {(i['summary'] or '')[:200]}")
         keys = list(todo)
-        for n in range(0, len(keys), 16):
-            if left() < budget * 0.35:
-                break
+        size, misses = 8, 0
+        while keys and misses < 5 and left() > budget * 0.35:
+            part, keys = keys[:size], keys[size:]
             try:
-                for key, vector in zip(keys[n:n + 16], embed([todo[k] for k in keys[n:n + 16]])):
+                for key, vector in zip(part, embed([todo[k] for k in part])):
                     vectors[key] = vector
                     done['embedded'] += 1
-            except (ImportError, KeyError, OSError, ValueError):
+            except (ImportError, KeyError, OSError, ValueError) as exc:
+                detail = exc.read()[:300] if hasattr(exc, 'read') else ''
+                print('embedding failed:', len(part), type(exc).__name__, exc, detail, flush=True)
                 done['failed'] += 1
-                break
+                misses += 1
     book['vectors'] = vectors
 
     def rate(event) -> None:
