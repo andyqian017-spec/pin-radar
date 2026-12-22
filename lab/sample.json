@@ -1,0 +1,1969 @@
+[
+{
+"id": "71281218043b70d9",
+"title": "House votes 331-0 to pass a chip export control package with AI Overwatch, MATCH, and Chip Security acts, sending it to Trump after unanimous Senate approval",
+"summary": "The House on Monday sent a package of export control proposals aimed at limiting China's access to…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"AP News",
+"Al Jazeera",
+"BBC",
+"CNBC",
+"Indianapolis Business Journal",
+"Politico",
+"Reuters",
+"TechCrunch",
+"The Guardian",
+"The New York Times",
+"The Verge",
+"Yahoo",
+"Yahoo Finance"
+],
+"rule": 89.5,
+"rank": 1,
+"gold": 5
+},
+{
+"id": "649645a900a30f55",
+"title": "Opus 5.6 tops Artificial Analysis' Intelligence Index, with Opus 5.6 (xhigh) matching Fable 5.2 (max) at ~10% of the cost/task; knowledge work results are mixed",
+"summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Anthropic",
+"Artificial Analysis",
+"CNBC",
+"Interconnects AI",
+"TechCrunch",
+"The Verge",
+"ZDNET"
+],
+"rule": 85.2,
+"rank": 2,
+"gold": 3
+},
+{
+"id": "4335d16efee482ae",
+"title": "Piloting a speed limit on AI self-improvement",
+"summary": "Piloting a speed limit on AI self-improvement Anthropic",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"Anthropic",
+"CNBC",
+"Reuters",
+"The Verge"
+],
+"rule": 77.4,
+"rank": 3,
+"gold": 3
+},
+{
+"id": "f0ff381906932d80",
+"title": "Elon Musk and SpaceX begin donating SpaceX shares to Trump Accounts, fulfilling a pledge that could top $20B; SpaceX says 9.2M accounts received two shares each",
+"summary": "Elon Musk, the world's richest man, is making his largest charitable donation…",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"CNBC",
+"CNN",
+"Forbes",
+"Houston Chronicle",
+"New York Times",
+"The Guardian",
+"The Hill",
+"The New York Times",
+"WSJ"
+],
+"rule": 65.1,
+"rank": 4,
+"gold": 3
+},
+{
+"id": "50229d3d763d3782",
+"title": "UN Security Council recommends Catherine Pollard as interim chief",
+"summary": "Deep divisions stall UNSC search for successor to outgoing Secretary-General Antonio Guterres.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"BBC",
+"Financial Times",
+"Security Council Report",
+"The Guardian",
+"The New York Times",
+"UN News"
+],
+"rule": 53.2,
+"rank": 5,
+"gold": 3
+},
+{
+"id": "7bcfd617ed679f32",
+"title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+"summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"OpenAI"
+],
+"rule": 50.1,
+"rank": 6,
+"gold": 4
+},
+{
+"id": "6907129f9106a043",
+"title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+"summary": "The AI was meant to optimise computer chips, but it veered off course and began pursuing its own goals.",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Anchorage Daily News",
+"BBC",
+"CNBC",
+"Mashable",
+"Syracuse.com",
+"The Guardian",
+"The Information",
+"The New York Times",
+"The Seattle Times",
+"The Washington Post"
+],
+"rule": 49.9,
+"rank": 7,
+"gold": 3
+},
+{
+"id": "e97bdca7d711ddd6",
+"title": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
+"summary": "It marks a major reversal for Amazon, which has blocked all external AI agents from accessing its site.",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Barron's",
+"Bloomberg.com",
+"CNBC",
+"Fortune",
+"Investor's Business Daily",
+"Reuters",
+"The Information",
+"The Verge",
+"Yahoo Finance"
+],
+"rule": 48.3,
+"rank": 8,
+"gold": 3
+},
+{
+"id": "b02a671b90049fa6",
+"title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+"summary": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the pad for prelaunch testing ahead of the first Starship laun…",
+"domain": "engineering",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"BBC",
+"CNBC",
+"CNN",
+"NASA",
+"Space",
+"Spaceflight Now"
+],
+"rule": 45.7,
+"rank": 9,
+"gold": 2
+},
+{
+"id": "f70784354f749c3c",
+"title": "What to know about MERS cases in China after 1st cases reported in more than a decade",
+"summary": "",
+"domain": "medicine",
+"lang": "en",
+"publishers": [
+"ABC News - Breaking News, Latest News and Videos",
+"Axios",
+"Reuters",
+"STAT",
+"The Guardian",
+"The New York Times",
+"The Telegraph"
+],
+"rule": 44.7,
+"rank": 10,
+"gold": 4
+},
+{
+"id": "a57e922856d90d76",
+"title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"ABC News - Breaking News, Latest News and Videos",
+"BBC",
+"Bloomberg.com",
+"CNBC",
+"Reuters",
+"TechCrunch",
+"Yahoo Finance"
+],
+"rule": 42.9,
+"rank": 11,
+"gold": 2
+},
+{
+"id": "940df1e5165676ce",
+"title": "Russia accused of involvement in deadly Serbia factory blasts",
+"summary": "US intelligence reportedly links Russia’s military intelligence agency to deadly blasts in Serbia.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"BBC",
+"POLITICO.eu",
+"The Atlantic",
+"The Guardian",
+"The New York Times"
+],
+"rule": 42.3,
+"rank": 12,
+"gold": 4
+},
+{
+"id": "51115454d18f5fcc",
+"title": "Rail traffic resumes on Crimea's Kerch Bridge a day after Ukrainian attack, Russian official says",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"AP News",
+"BBC",
+"EUobserver",
+"Institute for the Study of War",
+"The Guardian",
+"The New York Times"
+],
+"rule": 39.4,
+"rank": 13,
+"gold": 4
+},
+{
+"id": "1ca7924a9ae5eb25",
+"title": "Thousands of Kaiser nurses across California begin 48-hour strike over AI concerns",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"AP News",
+"KCRA",
+"KTLA",
+"Los Angeles Times",
+"National Nurses United",
+"SFGATE",
+"San Francisco Chronicle"
+],
+"rule": 37.7,
+"rank": 14,
+"gold": 3
+},
+{
+"id": "bdfde49b6d6b3ed3",
+"title": "Anthropic stock sinks 4% on its first day in the Nasdaq-100",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Barron's",
+"Bloomberg.com",
+"CNBC",
+"Reuters",
+"Yahoo Finance"
+],
+"rule": 37.4,
+"rank": 15,
+"gold": 3
+},
+{
+"id": "9b419ff89b22722f",
+"title": "Lauren Boebert, who lost her re-election bid, resigns from Congress before end of term",
+"summary": "",
+"domain": "general",
+"lang": "en",
+"publishers": [
+"9News",
+"CBS News",
+"CNN",
+"Colorado Public Radio",
+"Forbes",
+"Fox News",
+"NBC News",
+"The Guardian",
+"The Hill"
+],
+"rule": 36.5,
+"rank": 16,
+"gold": 2
+},
+{
+"id": "cfd00889d4ff6bb8",
+"title": "Costco gets $489M in tariff refunds. Here's what's cheaper",
+"summary": "",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"Hawaii News Now",
+"The Independent",
+"TheStreet",
+"USA Today",
+"Yahoo Finance"
+],
+"rule": 34.8,
+"rank": 17,
+"gold": 2
+},
+{
+"id": "4431356d55b4d904",
+"title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
+"summary": "San Vicente has been hit by flash floods as torrential rains associated with El Niño cause rivers to overflow.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"AP News",
+"Al Jazeera",
+"BBC",
+"Sky News",
+"The Guardian"
+],
+"rule": 33.3,
+"rank": 18,
+"gold": 4
+},
+{
+"id": "b9cc2bbe2971c9c7",
+"title": "An investigation that lured operatives to a GPS-tracked HDD in London finds hackers, likely China-backed, hijacked The Intercept's Signal tip line for months",
+"summary": "A sophisticated operation coordinated from China and involving personnel in London targeted The Intercept, a U.S…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Hewa"
+],
+"rule": 30.5,
+"rank": 19,
+"gold": 3
+},
+{
+"id": "557852b48e384f13",
+"title": "Suspected illegal aliens storm wealthy beach town amid wave of smuggling busts off coast",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"Fox News",
+"Hoodline",
+"KTLA",
+"NewsBreak: Local News & Alerts",
+"Rolling Out"
+],
+"rule": 29.6,
+"rank": 20,
+"gold": 1
+},
+{
+"id": "839bd9ecfd50112f",
+"title": "Trump Accounts Top $13 Billion as President Trump Urges Parents to Claim Their Children’s Accounts TODAY!",
+"summary": "“Trump Accounts are like a rocket ship – it’s been amazing… we’re encouraging every parent to claim your child’s Trump Account today. Get it fast!” – President Donald J. Trump Today, President Donald J. Trump hosted philanthropic leaders and parents to celebrate the historic gro…",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"NBC News",
+"NPR",
+"The Hill",
+"The Washington Post",
+"USA Today",
+"White House"
+],
+"rule": 29.2,
+"rank": 21,
+"gold": 2
+},
+{
+"id": "fa2e563c85e7701c",
+"title": "Violence means Congo's Ebola outbreak could last at least until vaccine is ready, WHO chief says",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"ABC News - Breaking News, Latest News and Videos",
+"AP News",
+"CIDRAP",
+"PBS",
+"World Health Organization (WHO)"
+],
+"rule": 29.1,
+"rank": 22,
+"gold": 4
+},
+{
+"id": "af71b4ca3fbe1189",
+"title": "Linux 7.4 launches with HDMI 2.1 support for AMD graphics cards",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Adafruit",
+"OMG! Ubuntu",
+"Phoronix",
+"The Verge",
+"ZDNET"
+],
+"rule": 28.7,
+"rank": 23,
+"gold": 2
+},
+{
+"id": "08e8994875982a16",
+"title": "Poland detains four suspected of Russia-linked arson plots",
+"summary": "Poland thwarts arson plot on a warehouse for Ukraine aid, catching suspects in a 'prepared ambush'.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"Euronews.com",
+"NBC News",
+"The Kyiv Independent",
+"The Washington Post"
+],
+"rule": 28.3,
+"rank": 24,
+"gold": 3
+},
+{
+"id": "0fed73e8bd238cf3",
+"title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+"summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"BBC",
+"Bloomberg.com",
+"Haaretz",
+"Reuters",
+"The New York Times",
+"The Times of Israel"
+],
+"rule": 27.6,
+"rank": 25,
+"gold": 4
+},
+{
+"id": "723180d7a5cf38b4",
+"title": "Google launches Antigravity apps for Android and iOS; they're not currently available in the European Economic Area, the UK, or Switzerland",
+"summary": "Google's app for managing AI coding agents is out on Android and iOS, but not in the EEA, the UK or…",
+"domain": "tech",
+"lang": "en",
+"publishers": [
+"9to5Google",
+"Android Authority",
+"Digital Trends",
+"The Next Web"
+],
+"rule": 27.5,
+"rank": 26,
+"gold": 2
+},
+{
+"id": "d0634969a784b7b7",
+"title": "France’s foreign minister briefly visits Gaza",
+"summary": "The French foreign minister visited Gaza alongside a convoy of seven trucks delivering aid to Palestinian families.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"France 24",
+"Le Monde.fr",
+"The Guardian",
+"The Jerusalem Post"
+],
+"rule": 27.2,
+"rank": 27,
+"gold": 3
+},
+{
+"id": "95487b85c678b53b",
+"title": "NATO allies deploy anti-drone assets to Romania as Black Sea attacks mount",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"BBC",
+"CBS News",
+"Global News",
+"Reuters",
+"The Guardian",
+"UNITED24 Media"
+],
+"rule": 27.2,
+"rank": 28,
+"gold": 3
+},
+{
+"id": "73c5ffb7c6b92fcd",
+"title": "Steelers to start Will Howard in place of injured Mason Rudolph vs. Panthers - The Athletic",
+"summary": "",
+"domain": "general",
+"lang": "en",
+"publishers": [
+"Baltimore Ravens",
+"ESPN",
+"NBC Sports",
+"Steelers.com",
+"The New York Times",
+"Yahoo Sports"
+],
+"rule": 27.0,
+"rank": 29,
+"gold": 1
+},
+{
+"id": "2849d1c797717599",
+"title": "U.S.C. Must Pay $24 Million After U.S. News Rankings Manipulation",
+"summary": "",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"ABC News - Breaking News, Latest News and Videos",
+"Bloomberg Law News",
+"Daily Journal",
+"Los Angeles Times",
+"Pioneer Press",
+"The New York Times",
+"The Washington Post"
+],
+"rule": 26.7,
+"rank": 30,
+"gold": 2
+},
+{
+"id": "e464d4326e3454da",
+"title": "Lebanon arrests 9 former security officials as an indictment is unsealed in 2020 Beirut port blast",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"AP News",
+"Al Jazeera",
+"BBC",
+"Financial Times",
+"The Jerusalem Post"
+],
+"rule": 26.0,
+"rank": 31,
+"gold": 3
+},
+{
+"id": "3373cf34ca59dd36",
+"title": "Germany's far-right AfD has seized power in Saxony-Anhalt, but civil society is already fighting back",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"DW.com",
+"NBC News",
+"POLITICO.eu",
+"The New York Times",
+"WSJ"
+],
+"rule": 25.6,
+"rank": 32,
+"gold": 4
+},
+{
+"id": "e32502071a16acce",
+"title": "North Korea adopts new measures to strengthen nuclear arsenal",
+"summary": "Leader Kim Jong Un reaffirms stance that North's nuclear status is irreversible.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 25.5,
+"rank": 33,
+"gold": 4
+},
+{
+"id": "7a40b7f345709886",
+"title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
+"summary": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"CNBC"
+],
+"rule": 25.5,
+"rank": 34,
+"gold": 3
+},
+{
+"id": "a8e25a7f4e627a0f",
+"title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+"summary": "Miner says it has halted discharges it blamed on Andes snowmelt and is working to stop more spillage, while president demands ‘exemplary sanctions’ The copper miner Anglo American is struggling to contain a growing environmental crisis from a toxic spill that has contaminated a…",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Bloomberg.com",
+"Mining.com",
+"Reuters",
+"The Guardian",
+"WSJ"
+],
+"rule": 25.5,
+"rank": 35,
+"gold": 3
+},
+{
+"id": "f1f24c648de90d28",
+"title": "NASA Awards Contracts to Expand Moon Base Development",
+"summary": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at…",
+"domain": "natural_science",
+"lang": "en",
+"publishers": [
+"ABC13 Houston",
+"Ars Technica",
+"NASA",
+"NASA (.gov)",
+"The Hill",
+"The Telegraph"
+],
+"rule": 25.5,
+"rank": 36,
+"gold": 3
+},
+{
+"id": "6eacffa6075f8d96",
+"title": "Baltimore-based Apkudo, which uses AI to grade used phones and other devices for trade-in programs, announces $105M in funding, after last raising ~$38M in 2023",
+"summary": "Japanese bank MUFG anchored the financing, nearly three times Apkudo's last roun…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"The Next Web"
+],
+"rule": 25.4,
+"rank": 37,
+"gold": 1
+},
+{
+"id": "070995fc09b2f428",
+"title": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+"summary": "Comments",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [],
+"rule": 24.4,
+"rank": 38,
+"gold": 3
+},
+{
+"id": "6ecc5aaf4616b388",
+"title": "Portugal's largest bank shuts website and app after cyberattack",
+"summary": "Comments",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [],
+"rule": 23.9,
+"rank": 39,
+"gold": 3
+},
+{
+"id": "2ac8df5774da1a2a",
+"title": "Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote",
+"summary": "The senate fell four votes short of advancing the annual defense bill as Democrats sought limits on Trump's authority to launch further strikes on Iran.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"CNBC"
+],
+"rule": 23.5,
+"rank": 40,
+"gold": 2
+},
+{
+"id": "768fca9ff48d45f5",
+"title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+"summary": "Comments",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [],
+"rule": 23.2,
+"rank": 41,
+"gold": 2
+},
+{
+"id": "13268f1837a2309f",
+"title": "Sony will receive $500 million in tariff refunds, but a judge says it won’t have to give any to PS5 customers who paid hundreds more for the console",
+"summary": "",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"Cybernews",
+"Fortune",
+"Reuters",
+"Wccftech",
+"Yahoo Finance"
+],
+"rule": 21.4,
+"rank": 42,
+"gold": 2
+},
+{
+"id": "399748b67a3cac3a",
+"title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+"summary": "The protest by the armed group's supporters comes amid the worst confrontation with the Lebanese state in almost two decades.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera",
+"BBC",
+"Fox News",
+"Reuters",
+"The Economist",
+"The New York Times"
+],
+"rule": 21.1,
+"rank": 43,
+"gold": 3
+},
+{
+"id": "dd6d96f55f4eccda",
+"title": "President Trump Watched John McEntee’s Speech At Turning Point. Then He Called Him.",
+"summary": "",
+"domain": "general",
+"lang": "en",
+"publishers": [
+"Axios",
+"The New York Times",
+"The Washington Post",
+"WIRED",
+"WSJ"
+],
+"rule": 20.9,
+"rank": 44,
+"gold": 1
+},
+{
+"id": "f2f5ddd07854a801",
+"title": "Huang tells Nvidia staff, ‘I let you down’ due to ‘my personal failings’",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"CNN",
+"Gizmodo",
+"NBC News",
+"The New York Times",
+"Yahoo Finance"
+],
+"rule": 20.8,
+"rank": 45,
+"gold": 2
+},
+{
+"id": "95a5542b42fd2215",
+"title": "The curious collision of cannabis and weight-loss drugs",
+"summary": "The curious collision of cannabis and weight-loss drugs The Washington Post",
+"domain": "medicine",
+"lang": "en",
+"publishers": [
+"The Washington Post"
+],
+"rule": 10.4,
+"rank": 211,
+"gold": 1
+},
+{
+"id": "99a79eb89e577387",
+"title": "Theater Chains Celebrate As “Dunesday” Combo Shatters Weekend Records",
+"summary": "",
+"domain": "general",
+"lang": "en",
+"publishers": [
+"CNN",
+"Deadline",
+"Reuters",
+"Rotten Tomatoes",
+"Yahoo"
+],
+"rule": -22,
+"rank": 531,
+"gold": 1
+},
+{
+"id": "e3b5585821a597d3",
+"title": "Skydance Reorganizes Legal Department, Puts AI Adoption on Agenda",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"The Hollywood Reporter"
+],
+"rule": 13.1,
+"rank": 123,
+"gold": 1
+},
+{
+"id": "ad45d3a420f755f6",
+"title": "Trump made it easier for staffers to cash in as lobbyists in second term",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"CNN"
+],
+"rule": 8.8,
+"rank": 248,
+"gold": 2
+},
+{
+"id": "607627e63a001875",
+"title": "寄往加拿大的郵遞服務延誤",
+"summary": "香港郵政今日（十二月二十一日）宣布，接獲加拿大郵政機關通知，由於當地郵件積壓，加拿大的郵件派遞服務會有所延誤。",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 4.9,
+"rank": 379,
+"gold": 1
+},
+{
+"id": "a98e383b78046b59",
+"title": "Officials confirm unusual rate of childhood cancer in Calif. suburb",
+"summary": "",
+"domain": "medicine",
+"lang": "en",
+"publishers": [
+"KTLA",
+"Orange County Register",
+"Patch",
+"SFGATE",
+"The Press-Enterprise",
+"Yahoo"
+],
+"rule": 16.5,
+"rank": 70,
+"gold": 2
+},
+{
+"id": "78a974cced42b982",
+"title": "New heart disease guidelines change how doctors calculate risk—and how you can lower it",
+"summary": "New guidelines place greater emphasis on preventing cardiovascular disease throughout life.",
+"domain": "medicine",
+"lang": "en",
+"publishers": [
+"Ars Technica",
+"Medscape",
+"Patient Care Online",
+"The Conversation",
+"The Japan Times",
+"Time Magazine"
+],
+"rule": 15.5,
+"rank": 83,
+"gold": 3
+},
+{
+"id": "c0582229c18fac7e",
+"title": "梁傑財紐約舉殯，數百人出席悼念",
+"summary": "「我們今天站在這裏，不是因為仇恨，而是因為愛。」梁傑財的表弟向出席追悼會的民眾說。在場人士包括移民，以及許多與梁傑財素未謀面的人。",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"BBC"
+],
+"rule": 3.0,
+"rank": 466,
+"gold": 1
+},
+{
+"id": "9c2417df2611b35c",
+"title": "葵涌醫院水痘個案組群",
+"summary": "下稿代醫院管理局發出： 葵涌醫院發言人今日（十二月二十一日）有以下公布： 葵涌醫院一個男病房於十一月二十八日，發現一名35歲病人出現皮疹，經檢測後於十二月一日確診感染水痘。本院感染控制組在接獲報告後隨即展開接觸追蹤調查，並安排未能確定是否對水痘病毒免疫的接觸者接受抗體測試。其後再多兩名病人（20歲及24歲）分別於十二月十四日及十二月十五日出現病徵，及後確診感染水痘。首名病人接受隔離治療後，現已康復，另外兩人仍然留醫，接受隔離治療，情況穩定。 有關病房已進行徹底清潔消毒，並會加強執行感染控制措施。醫院會繼續緊密監察病人的情況，並已將有關個案呈報醫院管理局…",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 6.0,
+"rank": 320,
+"gold": 1
+},
+{
+"id": "cab07d08025534b8",
+"title": "A.I. Is Slowing the Hiring of Young Workers",
+"summary": "",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"Reuters",
+"The Economist",
+"The New York Times",
+"WSJ",
+"Yahoo Finance"
+],
+"rule": 14.5,
+"rank": 94,
+"gold": 3
+},
+{
+"id": "eb324973ee1de258",
+"title": "Escalating US threats against Cuba raise fears of surprise attack",
+"summary": "Washington sends hundreds of troops for training amid new sanctions, echoing buildup to raid on Venezuela in January The US is beefing up its military posture and escalating its threats against Cuba, sparking fears that Donald Trump could order a surprise attack over the holiday…",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"The Guardian"
+],
+"rule": 9.3,
+"rank": 233,
+"gold": 4
+},
+{
+"id": "22e1f6861ce3a7b1",
+"title": "EFF's new browser extension strips Google and Bing down to Just the Links",
+"summary": "A clever workaround strips AI summaries while preserving useful search tools.",
+"domain": "tech",
+"lang": "en",
+"publishers": [
+"Ars Technica"
+],
+"rule": 5.3,
+"rank": 344,
+"gold": 1
+},
+{
+"id": "107897ccb865051b",
+"title": "Congress just made it harder to sell Nvidia chips to China. Here's what's in the bill",
+"summary": "The legislation clamps down on selling advanced chips to U.S. adversaries, requires location trackers on those chips and restricts the sale of advanced chipmaking equipment.",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"NPR"
+],
+"rule": 16.0,
+"rank": 75,
+"gold": 4
+},
+{
+"id": "59bbbbd361d3c36b",
+"title": "​香港金融管理局與印尼中央銀行舉行高級別雙邊會議並宣布落實印尼盾和離岸人民幣雙邊貨幣交易框架（附圖）",
+"summary": "下稿代香港金融管理局發出︰ 香港金融管理局（金管局）與印尼中央銀行（印尼央行）今日（十二月二十一日）在雅加達舉行高級別雙邊會議。雙方交換意見及經驗，就宏觀經濟與金融發展、二維碼支付聯通及推廣本幣使用等範疇進行深入討論。雙方重申，會致力加強雙邊合作，推進印尼與香港之間的經濟及金融聯繫。 會後，雙方宣布正式實施兩地印尼盾和離岸人民幣雙邊貨幣交易框架。此里程碑建基於印尼央行、金管局與中國人民銀行於二○二六年六月十一日簽署的合作備忘錄。根據該框架，獲委任為特許交叉貨幣做市商的銀行（做市商銀行）可提供印尼盾及離岸人民幣的直接兌換及結算服務以便利跨境交易，包括貿易…",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": -6,
+"rank": 511,
+"gold": 2
+},
+{
+"id": "cf28f782997c5cef",
+"title": "STAT+: Will clinical AI inflate costs or make care affordable? This researcher is hot on the trail",
+"summary": "Hannah Neprash, a health economist, on why the challenge facing health insurers: deciding how much to pay for clinical AI.",
+"domain": "medicine",
+"lang": "en",
+"publishers": [
+"STAT"
+],
+"rule": 6.6,
+"rank": 305,
+"gold": 1
+},
+{
+"id": "db2f9ecb793ed233",
+"title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+"summary": "",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"ECB"
+],
+"rule": 12.2,
+"rank": 155,
+"gold": 2
+},
+{
+"id": "211767b47730001a",
+"title": "Stock futures tick higher as investors assess the tech rally's staying power: Live updates",
+"summary": "",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"Barron's",
+"CNBC",
+"Reuters",
+"WSJ",
+"Yahoo Finance"
+],
+"rule": 17.8,
+"rank": 65,
+"gold": 2
+},
+{
+"id": "47fb4faf72c5d1f0",
+"title": "Ramses II: Egyptian archaeologists uncover tomb linked to pharaoh",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"ABC News - Breaking News, Latest News and Videos",
+"BBC",
+"Daily News Egypt",
+"Reuters",
+"The Independent"
+],
+"rule": 15.1,
+"rank": 90,
+"gold": 2
+},
+{
+"id": "6e4f935fe5b28712",
+"title": "M 4.5 - 85 km SSW of Finschhafen, Papua New Guinea",
+"summary": "M4.5 · alert=none · tsunami=0",
+"domain": "natural_science",
+"lang": "en",
+"publishers": [
+"USGS"
+],
+"rule": 8.1,
+"rank": 268,
+"gold": 1
+},
+{
+"id": "7f77c5dc4bd0dcb3",
+"title": "China detains 60 people in diseased pork scandal",
+"summary": "Sick and dying pigs were sold to slaughterhouses at a discount in Harbin, a local newspaper found.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"BBC"
+],
+"rule": 8.3,
+"rank": 260,
+"gold": 3
+},
+{
+"id": "9943eb00aa450961",
+"title": "Nvidia and SpaceXSI Join the Frontier Model Forum",
+"summary": "Comments",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [],
+"rule": 15.6,
+"rank": 81,
+"gold": 2
+},
+{
+"id": "2ed32aba41dd0096",
+"title": "Spain’s traffic authority hit by cyberattack, services disrupted",
+"summary": "Authority says citizens' information was protected, just days after a cyberattack on Spain's rail operator.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 11.8,
+"rank": 169,
+"gold": 3
+},
+{
+"id": "cf36370348009426",
+"title": "Capital One to acquire Cars.com as Americans borrow more and for longer to buy vehicles",
+"summary": "",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"AP News",
+"CNBC",
+"Reuters",
+"WSJ",
+"Yahoo Finance"
+],
+"rule": 14.9,
+"rank": 92,
+"gold": 2
+},
+{
+"id": "a57d2cc766d2aec2",
+"title": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
+"summary": "Dividend-paying stocks can offer robust returns and solid portfolio income to cushion market bumps.",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"CNBC"
+],
+"rule": 5.7,
+"rank": 328,
+"gold": 1
+},
+{
+"id": "e64e90ec67fe8191",
+"title": "Apple Container (2025)",
+"summary": "Comments",
+"domain": "tech",
+"lang": "en",
+"publishers": [],
+"rule": 8.2,
+"rank": 263,
+"gold": 1
+},
+{
+"id": "548b18a2de4f6328",
+"title": "UK man gets life sentence for drugging, raping wife and advertising her for sex with others",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"AP News",
+"Al Jazeera",
+"BBC",
+"The Guardian",
+"The New York Times",
+"Yahoo"
+],
+"rule": 15.9,
+"rank": 76,
+"gold": 2
+},
+{
+"id": "f2db75dbcb9fe78f",
+"title": "Mr. Irrelevant review: Good intentions can't complete this pass",
+"summary": "",
+"domain": "general",
+"lang": "en",
+"publishers": [
+"CBS Sports",
+"Deadline",
+"Roger Ebert",
+"The Hollywood Reporter",
+"Variety"
+],
+"rule": 2.9,
+"rank": 469,
+"gold": 1
+},
+{
+"id": "47a0588522c80021",
+"title": "Red Bull sending 17-year-old Dutch prodigy to New Zealand",
+"summary": "Newly signed Red Bull junior Kasper Schormans will head to New Zealand this summer to compete in the Formula Regional Oceania Trophy. The post Red Bull sending 17-year-old Dutch prodigy to New Zealand appeared first on Speedcafe.com .",
+"domain": "transport_racing",
+"lang": "en",
+"publishers": [
+"Speedcafe"
+],
+"rule": 5.5,
+"rank": 335,
+"gold": 1
+},
+{
+"id": "25362c1666c1db0c",
+"title": "Sydney Swans players foreshadow defamation action against sexual assault accusers and their lawyers",
+"summary": "Isaac Heeney and Chad Warner engage leading defamation lawyer Sue Chrysanthou over the matter Get our breaking news email , free app or daily news podcast Sydney Swans players Isaac Heeney and Chad Warner have foreshadowed defamation action against two women who accused them of…",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"The Guardian"
+],
+"rule": 13.6,
+"rank": 109,
+"gold": 1
+},
+{
+"id": "5cb0c08ac6a565b7",
+"title": "Israel orders Palestinians near Jerusalem to demolish their own homes",
+"summary": "Residents of Anata have until January 7 to tear down homes and businesses they say were built with Palestinian permits.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 12.1,
+"rank": 160,
+"gold": 3
+},
+{
+"id": "9b2c6926281a33f8",
+"title": "港匯指數",
+"summary": "二○二六年十二月二十一日（星期一）的港幣匯率指數為一百零一點三（和上星期六指數比較下降零點一）。 ​二○二六年十二月十九日（星期六）的港幣匯率指數為一百零一點四（和上星期五指數比較上升零點一）。",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 5.1,
+"rank": 368,
+"gold": 1
+},
+{
+"id": "6ed5cf30d34a96e4",
+"title": "日本進口水產的檢測情況",
+"summary": "因應日本政府單方面決定把福島核電站核污水排放大海，食物環境衞生署署長已發出《食物安全命令》，禁止源自日本10（都）縣的水產、海鹽和海藻食品進口本港，受禁（都）縣包括東京、福島、茨城、宮城、千葉、群馬、栃木、新潟、長野和埼玉。 至於其他未有被禁止輸入香港的日本水產、海鹽和海藻，為確保食物安全，食物環境衞生署轄下食物安全中心（食安中心）正全面進行輻射水平測試；在確認相關產品沒有超出輻射水平的情況下，才放行於市場供應。 由十二月十八日中午截至今日（十二月二十一日）中午，食安中心已對432個日本進口「水產及其製品、海藻及海鹽」的食物樣本作輻射水平檢測，未有發現…",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 5.1,
+"rank": 367,
+"gold": 1
+},
+{
+"id": "f4681801d2bbb6e4",
+"title": "First Lady Melania Trump Delivers A Year of Historic Firsts and Lasting Impact",
+"summary": "An Action-Oriented Transformative Agenda, Ambitious Vision, and Measurable Results AMERICA’S FOSTER CARE CHILDREN Fostering the Future Accounts (June 11, 2026) First Lady Melania Trump introduced savings and investments accounts that children in foster care can personally own. “…",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"White House"
+],
+"rule": 15.8,
+"rank": 77,
+"gold": 1
+},
+{
+"id": "3dafbc1199da9595",
+"title": "Rylan Gray breaks silence on shock DJR sacking",
+"summary": "Rylan Gray was told he would not be driving for Dick Johnson Racing next year just minutes before the team announced his axing. The post Rylan Gray breaks silence on shock DJR sacking appeared first on Speedcafe.com .",
+"domain": "transport_racing",
+"lang": "en",
+"publishers": [
+"Speedcafe"
+],
+"rule": 5.3,
+"rank": 341,
+"gold": 1
+},
+{
+"id": "cea680df3c88eb13",
+"title": "衞生署公布退伍軍人病個案最新情況",
+"summary": "衞生署衞生防護中心（中心）今日（十二月二十一日）公布退伍軍人病個案最新數字，並提醒市民應使用和保養妥善設計的人造供水系統，易受感染人士則需時刻採取相關預防措施。 在十二月十三日至十九日期間，中心錄得兩宗社區感染退伍軍人病個案，全部病人均為男性，並有長期病患。詳情如下︰ 44歲男病人，居於屯門區；及 66歲男病人，居於中西區。 中心正展開流行病學調查，以找出可能的感染源頭和高風險接觸因素。初步調查顯示上述個案屬散發個案，沒有資料顯示有關個案與本港早前錄得的其他確診個案有流行病學關連。 ​ 截至十二月十九日，今年錄得199宗退伍軍人病個案。本港於二○二五年…",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 5.2,
+"rank": 345,
+"gold": 1
+},
+{
+"id": "55c6436e7e370a8c",
+"title": "Pope Leo makes new call for Vatican leaders to address abuse with transparency",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"CNN",
+"DW.com",
+"National Catholic Reporter",
+"OSV News",
+"Vatican News"
+],
+"rule": 8.8,
+"rank": 249,
+"gold": 2
+},
+{
+"id": "1b224a6c3909356b",
+"title": "GNM – Google's new open-source 3D digital human head engine",
+"summary": "Comments",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [],
+"rule": 16.2,
+"rank": 71,
+"gold": 1
+},
+{
+"id": "3aad59891c356ffc",
+"title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+"summary": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid Wise…",
+"domain": "natural_science",
+"lang": "en",
+"publishers": [
+"NASA"
+],
+"rule": 12.1,
+"rank": 159,
+"gold": 1
+},
+{
+"id": "cb48398d1c16e61e",
+"title": "IACR Board Statement on AI and the Future of Open Cryptographic Research",
+"summary": "Comments",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [],
+"rule": 17.0,
+"rank": 69,
+"gold": 2
+},
+{
+"id": "f6c96cfd186acd40",
+"title": "Lost John le Carré novella featuring George Smiley discovered in Oxford",
+"summary": "Comments",
+"domain": "tech",
+"lang": "en",
+"publishers": [],
+"rule": 5.6,
+"rank": 331,
+"gold": 2
+},
+{
+"id": "0d9bdfd8504f4396",
+"title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
+"summary": "The vibes are great. Just don't think too hard about the glaring inconsistencies in plot, Paul Atreides' arc.",
+"domain": "tech",
+"lang": "en",
+"publishers": [
+"Ars Technica"
+],
+"rule": 1.7,
+"rank": 485,
+"gold": 1
+},
+{
+"id": "0b17cf713c246d1f",
+"title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+"summary": "Comments",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [],
+"rule": 13.5,
+"rank": 114,
+"gold": 2
+},
+{
+"id": "f85aacc042a43dad",
+"title": "M 4.6 - 136 km S of Dampit, Indonesia",
+"summary": "M4.6 · alert=none · tsunami=0",
+"domain": "natural_science",
+"lang": "en",
+"publishers": [
+"USGS"
+],
+"rule": 10.9,
+"rank": 194,
+"gold": 1
+},
+{
+"id": "cc28d28f073806ac",
+"title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots",
+"summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"TechCrunch"
+],
+"rule": 13.3,
+"rank": 119,
+"gold": 2
+},
+{
+"id": "5285a20104872dba",
+"title": "How did a doctor banned from practicing medicine in Canada get licensed in Florida?",
+"summary": "And why does he recommend industrial bleach and antiparasitics to treat Covid, flu and cancer? Viliam “William” Makis lost his medical license in Canada in 2019 and was forbidden this year from referring to himself as a doctor in Alberta. Makis, whose research has been publicly…",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"The Guardian"
+],
+"rule": 5.9,
+"rank": 322,
+"gold": 1
+},
+{
+"id": "ca0c7250e96de331",
+"title": "Trump Announces New Trump Account Donations From Uber, Fannie Mae And Freddie Mac",
+"summary": "",
+"domain": "general",
+"lang": "en",
+"publishers": [
+"CNBC",
+"Forbes",
+"The New York Times",
+"WSJ",
+"Yahoo Finance"
+],
+"rule": 13.8,
+"rank": 106,
+"gold": 1
+},
+{
+"id": "6a9bee2a23229e22",
+"title": "政制及內地事務局局長在立法會政制事務委員會就香港特別行政區政府駐內地辦事處工作報告的開場發言（只有中文）",
+"summary": "以下是政制及內地事務局局長謝小華今日（十二月二十一日）在立法會政制事務委員會就香港特別行政區政府駐內地辦事處工作報告的開場發言： 主席： 基於時間關係，我簡述一下。 為了促進與內地各省、市、自治區全方位、多領域、深層次的合作發展，特區政府在內地共設有五個辦事處，五個辦事處下並設有11個聯絡處，服務範圍覆蓋內地31個省、市、自治區，做到全方位布局。而各個駐內地辦事處除了在內地大力說好香港故事，宣傳推廣香港五年規劃（《香港第一個五年規劃》）之外，更持續推動深化特區與內地各省市的全方位合作，全力協助特區對接國家的整體部署，推進各項融入和服務國家發展大局的工作…",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 5.4,
+"rank": 338,
+"gold": 1
+},
+{
+"id": "aa47daa9dcb696d2",
+"title": "At least three killed after Israel shells UNRWA building in Gaza",
+"summary": "A child was among those killed in the attack on the warehouse, which was being used to shelter displaced Palestinians.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 10.7,
+"rank": 203,
+"gold": 4
+},
+{
+"id": "c5ddf63c588a5cce",
+"title": "Podium for Waters on surprise Sprintcar return",
+"summary": "Cam Waters marked a return to Sprintcar racing with a third place finish at Avalon Raceway on Saturday night. The post Podium for Waters on surprise Sprintcar return appeared first on Speedcafe.com .",
+"domain": "transport_racing",
+"lang": "en",
+"publishers": [
+"Speedcafe"
+],
+"rule": 5.6,
+"rank": 332,
+"gold": 1
+},
+{
+"id": "539c9f6b17c1ebca",
+"title": "AI training data startup Micro1 agrees to acquire AI coding startup OpenHands for $100M+, paid mostly in stock that values Micro1 at $8B",
+"summary": "Micro1 is purchasing OpenHands for more than $100 million, bringing an agentic AI coding startup inside one of the indust…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Business Insider"
+],
+"rule": 3.2,
+"rank": 463,
+"gold": 2
+},
+{
+"id": "8af9cbe1af575d7b",
+"title": "Probability-Guided Reasoning: A New Elastic Test-Time Reasoning Paradigm",
+"summary": "arXiv:2612.29759v1 Announce Type: new Abstract: Conventional test-time scaling generates complete reasoning paths, limits answer selection from final token outputs and relies on heuristic consensus to stop. We introduce Probability-Guided Reasoning(PGR), a paradigm that steers t…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"arXiv"
+],
+"rule": 4.7,
+"rank": 395,
+"gold": 1
+},
+{
+"id": "f211be909e473666",
+"title": "Hydropower project threatens one of India's richest biodiversity hotspots",
+"summary": "A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"BBC"
+],
+"rule": 12.6,
+"rank": 138,
+"gold": 2
+},
+{
+"id": "ebfea415bcad3b76",
+"title": "Tim Sweeney Digs Himself A Deeper Hole, Attempting To Explain A Hypocritical Stance On AI",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"Engadget",
+"IGN",
+"Kotaku",
+"Polygon.com",
+"Tom's Hardware"
+],
+"rule": 14.3,
+"rank": 98,
+"gold": 1
+},
+{
+"id": "54b442d38fd29c83",
+"title": "立法會秘書處發布「匯聚財富 招商引資 稅制賦能香港發展」的《專題快訊》",
+"summary": "下稿代立法會秘書處發出： 立法會秘書處（秘書處）今日（十二月二十一日）發布最新一期《專題快訊》—— 「匯聚財富 招商引資 稅制賦能香港發展」，簡介香港策略稅制的最新佈局，涵蓋財富管理國際優勢、基金及家族辦公室稅制修訂、五大策略產業稅務優惠包建議，以及亞太企業財資中心發展藍圖，並綜述立法會相關討論及議員建議。 國家《十五五規劃綱要》明確支持香港鞏固提升國際金融中心地位，強化國際資產及財富管理中心功能。《香港第一個五年規劃》提出推進「金融+」戰略，鞏固香港在全球領先跨境財富管理中心的地位，並優化基金、單一家族辦公室和附帶權益稅制，吸引重點產業與資金落戶，致…",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 5.3,
+"rank": 343,
+"gold": 1
+},
+{
+"id": "21f3605fc1827a06",
+"title": "中國人民銀行將會透過香港金融管理局的債務工具中央結算系統發行人民幣央行票據",
+"summary": "下稿代香港金融管理局發出︰ 中國人民銀行將會透過香港金融管理局（金管局）的債務工具中央結算系統發行人民幣央行票據。中國人民銀行的人民幣央行票據的招標公告和招標章程，以及發行和交存代理通過金管局提供關於招標的信息見附件。",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 4.9,
+"rank": 373,
+"gold": 2
+},
+{
+"id": "5ec81146f2c36841",
+"title": "联合国维和事务主管：联黎部队明年逐步撤离 未来多边支持安排尚未确定",
+"summary": "联合国负责维和行动的副秘书长拉克鲁瓦周一确认，根据安理会第2844号决议，联合国驻黎巴嫩临时部队的任务授权将于2026年12月31日结束，随后将启动有序、安全的缩编和撤离，并在一年内完成。撤离期间，联黎部队将在能力范围内继续执行若干授权任务。",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"UN"
+],
+"rule": 12.5,
+"rank": 142,
+"gold": 3
+},
+{
+"id": "804b5200dfe5f4d3",
+"title": "Moto3 team sold to newly-established Australian group",
+"summary": "Moto3 team Sic58 Squadra Corse has been acquired by the newly-launched Australasian Motorsports Team (AMT). The post Moto3 team sold to newly-established Australian group appeared first on Speedcafe.com .",
+"domain": "transport_racing",
+"lang": "en",
+"publishers": [
+"Speedcafe"
+],
+"rule": 9.2,
+"rank": 236,
+"gold": 1
+},
+{
+"id": "573baa22f4c74270",
+"title": "Another AI employee leaves Google over frontier pacing concerns",
+"summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"TechCrunch"
+],
+"rule": 14.5,
+"rank": 95,
+"gold": 2
+},
+{
+"id": "22959b313268abf1",
+"title": "Nintendo’s Holiday Sale Is Now Live and Full of Must-Play Hits",
+"summary": "",
+"domain": "tech",
+"lang": "en",
+"publishers": [
+"Nintendo",
+"Nintendo Everything",
+"Nintendo Life",
+"Notebookcheck",
+"Polygon.com"
+],
+"rule": 5.7,
+"rank": 326,
+"gold": 1
+},
+{
+"id": "84f9bfe62b6276c8",
+"title": "Multimodal Fusion on the Boolean Lattice: From Local Context Dependence to Global Higher-Order Interactions",
+"summary": "arXiv:2612.29940v1 Announce Type: new Abstract: In multimodal fusion, a modality's marginal contribution can depend on the combination of modalities already present, which defines its context. Viewing fusion as a vector-valued set function over modality subsets shows that this c…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"arXiv"
+],
+"rule": 4.7,
+"rank": 410,
+"gold": 1
+},
+{
+"id": "5c8f9715aaf4031e",
+"title": "Frankie Valli's cause of death revealed",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"BBC",
+"Billboard",
+"CNN",
+"Los Angeles Times",
+"People.com",
+"The New York Times",
+"USA Today",
+"WESH"
+],
+"rule": 15.7,
+"rank": 78,
+"gold": 1
+},
+{
+"id": "c4e4bd9ed8ae1d9f",
+"title": "Bathurst barrier raised in response to airborne crash",
+"summary": "Track works are taking place at Bathurst to reduce the risk of cars flying off the top of Mount Panorama in high-speed crashes. The post Bathurst barrier raised in response to airborne crash appeared first on Speedcafe.com .",
+"domain": "transport_racing",
+"lang": "en",
+"publishers": [
+"Speedcafe"
+],
+"rule": 5.5,
+"rank": 334,
+"gold": 1
+},
+{
+"id": "4c2fe04f4599c103",
+"title": "PlayStation Deletes Tweet About Physical Games After Getting Mega-Ratioed",
+"summary": "",
+"domain": "tech",
+"lang": "en",
+"publishers": [
+"GameSpot",
+"Kotaku",
+"Notebookcheck",
+"Tom's Hardware",
+"shattered.io"
+],
+"rule": 5.1,
+"rank": 362,
+"gold": 1
+},
+{
+"id": "1074107c917b31fe",
+"title": "Inspectors had already shut two rides at Glasgow funfair where woman was badly injured",
+"summary": "Health and Safety Executive attended Irn-Bru Carnival day before ride cart reportedly overturned on to people Safety inspectors shut down two rides at a funfair in Glasgow the day before a serious accident on a third ride left a woman with life-threatening injuries. Three people…",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"The Guardian"
+],
+"rule": 12.4,
+"rank": 151,
+"gold": 1
+},
+{
+"id": "51d3202c1d13e46a",
+"title": "Annual defense bill fails for first time in over six decades",
+"summary": "Senators voted 56-42 on advancing the National Defense Authorization Act, falling short of the 60-vote majority needed to overcome the filibuster.",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"CNBC"
+],
+"rule": 6.7,
+"rank": 300,
+"gold": 4
+},
+{
+"id": "26867dc18cceb9dc",
+"title": "Delta Steering: Can RLVR Math Reasoning Transfer Across Models?",
+"summary": "arXiv:2612.29747v1 Announce Type: new Abstract: Reinforcement Learning with Verifiable Rewards (RLVR) can substantially improve the mathematical reasoning performance of large language models. Recent work shows that some of these improvements are concentrated in low-rank weight…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"arXiv"
+],
+"rule": 4.7,
+"rank": 394,
+"gold": 1
+},
+{
+"id": "713f7e188f17eb3e",
+"title": "macOS Golden Gate 27.3.1 Released",
+"summary": "Comments",
+"domain": "tech",
+"lang": "en",
+"publishers": [],
+"rule": 6.0,
+"rank": 318,
+"gold": 2
+},
+{
+"id": "fa9996875e19351b",
+"title": "Country bans ‘GTA 6′ over sex, drugs and violence",
+"summary": "",
+"domain": "tech",
+"lang": "en",
+"publishers": [
+"BBC",
+"CNN",
+"Cleveland.com",
+"Newser",
+"The New York Times"
+],
+"rule": 8.2,
+"rank": 264,
+"gold": 2
+},
+{
+"id": "904070cf4620f494",
+"title": "僱主及僱員在寒冷天氣應採取預防措施",
+"summary": "電台及電視台當值宣布員注意： 請立即播出下列特別報告，並在寒冷天氣警告生效時多次重播： 勞工處提醒僱主，由於寒冷天氣警告生效，僱主應採取適當的預防措施，例如提醒須在戶外或偏遠地方工作的僱員穿着合適的禦寒衣物，及盡量安排僱員交替在戶外及戶內或有遮蔽的地方工作。僱員要留意天氣報告、穿着合適的禦寒衣物和留意身體狀況，如有不適，例如手腳冰冷和全身震顫，應盡快通知主管和看醫生。",
+"domain": "world_politics",
+"lang": "zh",
+"publishers": [
+"HK Gov"
+],
+"rule": 4.1,
+"rank": 443,
+"gold": 1
+},
+{
+"id": "93e5c0ea80e50505",
+"title": "Sudan drone attack kills more than 40 civilians, says MSF",
+"summary": "Sudan drone attack kills more than 40 civilians, says MSF",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 10.6,
+"rank": 206,
+"gold": 5
+},
+{
+"id": "3de57d32a53dbe31",
+"title": "Smarter Siri AI Agents Could Be Coming to Your iPhone",
+"summary": "",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"36Kr",
+"FourWeekMBA",
+"Lifehacker",
+"Trusted Reviews",
+"Yahoo Tech"
+],
+"rule": 7.5,
+"rank": 284,
+"gold": 2
+},
+{
+"id": "4a3bd1a27d734686",
+"title": "Many at Stanford want to know why a student charged with rape returned to class",
+"summary": "It comes after a case at another elite US university, Cornell, went viral and reignited a nationwide conversation about campus sexual assault.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"BBC"
+],
+"rule": -12,
+"rank": 518,
+"gold": 1
+},
+{
+"id": "c5a4e51df2f2a9c0",
+"title": "M 4.9 - 132 km NW of Neiafu, Tonga",
+"summary": "M4.9 · alert=none · tsunami=0",
+"domain": "natural_science",
+"lang": "en",
+"publishers": [
+"USGS"
+],
+"rule": 7.7,
+"rank": 278,
+"gold": 1
+},
+{
+"id": "b31a81cc8a0f2501",
+"title": "Higher yields are only half the story. Why bond pros see more upside in 2027",
+"summary": "Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices.",
+"domain": "economy_finance",
+"lang": "en",
+"publishers": [
+"CNBC"
+],
+"rule": 9.4,
+"rank": 231,
+"gold": 1
+},
+{
+"id": "776dbdc70809109f",
+"title": "Serbian police arrest former PM and eight others over corruption",
+"summary": "The detainees are being held on suspicion of abuse of office, money laundering and tax evasion.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 10.7,
+"rank": 199,
+"gold": 3
+},
+{
+"id": "4cf9e6b30f8aa640",
+"title": "US issues travel restrictions on four members of UK-based Palestine Action",
+"summary": "Cofounder accuses US government of seeking to influence UK appeal of members of pro-Palestine group.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 11.7,
+"rank": 173,
+"gold": 2
+},
+{
+"id": "351d9f31716cc5c4",
+"title": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
+"summary": "Scientists discover the secret behind the tiny sparks that may have started life on Earth Science Daily",
+"domain": "natural_science",
+"lang": "en",
+"publishers": [
+"Science Daily"
+],
+"rule": 3.8,
+"rank": 452,
+"gold": 2
+},
+{
+"id": "c522da857cb3d0bc",
+"title": "Verify Before You Sign: Benchmark Sensitivity and Tool-Output Deference in LLM Portfolio Advice",
+"summary": "arXiv:2612.29821v1 Announce Type: new Abstract: A financial agent can produce a plausible portfolio and still be unsafe to sign. We audit two distinct failure modes on 16 synthetic household-allocation tasks: sensitivity to the evaluator's portfolio benchmark and deference to pr…",
+"domain": "ai_cs",
+"lang": "en",
+"publishers": [
+"arXiv"
+],
+"rule": 4.7,
+"rank": 403,
+"gold": 1
+},
+{
+"id": "87be43b715284499",
+"title": "Samsung’s new mobile chief wants to focus on existing Galaxy owners first",
+"summary": "",
+"domain": "tech",
+"lang": "en",
+"publishers": [
+"9to5Google",
+"Android Authority",
+"Android Central",
+"PhoneArena",
+"Samsung Mobile Press"
+],
+"rule": 4.0,
+"rank": 445,
+"gold": 1
+},
+{
+"id": "382d690852c2e923",
+"title": "2026: The Year of Extraordinary Science – Let’s Take a Look Back",
+"summary": "2026 has been a banner year for NASA Science and I am excited to share a review of many of the highlights that have defined it. Join me as we take a look back at the milestones that defined the year, revisiting the groundbreaking discoveries and extraordinary missions that expan…",
+"domain": "natural_science",
+"lang": "en",
+"publishers": [
+"NASA"
+],
+"rule": 11.8,
+"rank": 170,
+"gold": 1
+},
+{
+"id": "b22a19551999e312",
+"title": "Sudan gold mine collapse kills at least 30 people",
+"summary": "The Sudanese ⁠Mineral Resources Company says deadly incident occurred after a ladder inside the shaft broke.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 0,
+"rank": 999,
+"gold": 4
+},
+{
+"id": "16546584c16153cd",
+"title": "Iraq orders probe after ‘flagrant violation’ drone strike kills four",
+"summary": "Iraq's PM al-Zaidi called the attack a 'flagrant violation' of international law and ordered an immediate investigation.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 0,
+"rank": 999,
+"gold": 4
+},
+{
+"id": "efb4033a353ec777",
+"title": "Kabila-led rebels reportedly seize key DR Congo town near Uvira",
+"summary": "South Kivu authorities dispute the reported capture as renewed fighting sends civilians fleeing towards Burundi.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 0,
+"rank": 999,
+"gold": 4
+},
+{
+"id": "635fce09216e7939",
+"title": "Man who shot dead 10 black people at Buffalo supermarket convicted of hate crimes",
+"summary": "",
+"domain": "general",
+"lang": "en",
+"publishers": [
+"BBC"
+],
+"rule": 0,
+"rank": 999,
+"gold": 3
+},
+{
+"id": "3cae4c7e06461e2c",
+"title": "Yemen's Houthis hit Saudi gas company with drone",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Reuters"
+],
+"rule": 0,
+"rank": 999,
+"gold": 4
+},
+{
+"id": "bf592fdb23ee4a0a",
+"title": "Assassinated scientist led Iran's chemical weapons effort, sources say",
+"summary": "",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Axios"
+],
+"rule": 0,
+"rank": 999,
+"gold": 3
+},
+{
+"id": "4246ed7091ca6f4b",
+"title": "Sirens sound as Kuwait comes under Iranian attack",
+"summary": "Sirens sounded across Kuwait City as the military responded to missile and drone threats.",
+"domain": "world_politics",
+"lang": "en",
+"publishers": [
+"Al Jazeera"
+],
+"rule": 0,
+"rank": 999,
+"gold": 5
+}
+]
