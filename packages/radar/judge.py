@@ -22,6 +22,8 @@ import rank
 
 HERE = Path(__file__).resolve().parent
 KEEP_DAYS = 9
+FOLLOW_UP = 3.0  # below this an event cannot reach 值得看, so its kind does not matter
+ENOUGH = 4       # rated headlines per event; a fifth hardly changes the result
 
 
 class Model:
@@ -126,8 +128,8 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
         try:
             imp = model.choose(ask['importance'], user, '12345')
             value = sum(int(k) * p for k, p in imp.items())
-            kind = model.choose(ask['kind'], user, 'ABCDE') if value >= 2.3 else {}
-            feature = model.choose(ask['feature'], user, 'NF').get('F', 0) if value >= 2.8 else 0
+            kind = model.choose(ask['kind'], user, 'ABCDE') if value >= FOLLOW_UP else {}
+            feature = model.choose(ask['feature'], user, 'NF').get('F', 0) if value >= FOLLOW_UP else 0
         except (ValueError, KeyError, OSError):
             done['failed'] += 1
             return
@@ -136,7 +138,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
         done['rated'] += 1
 
     current = events()
-    waiting = [e for e in current if e['rate'] and 'feature' not in marks.get(rank.title_key(e['title']), {})]
+    waiting = [e for e in current if e['rate'] and e['rated'] < ENOUGH and 'feature' not in marks.get(rank.title_key(e['title']), {})]
     # Unknown events first, then new headlines of known events. Alternate between
     # the best by rules and the newest, so quiet but serious news is not left last.
     # 'raw' is the rule score before the cap for unrated events; age counts too.

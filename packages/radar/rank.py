@@ -398,7 +398,7 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     return {'id': lead['id'], 'members': [i['id'] for i in items], 'title': lead['title'], 'summary': lead['summary'], 'domain': domain,
             'time': max([i['time'] for i in items if i['source_id'] != 'hn_front'] or [i['time'] for i in items]), 'first_seen': min(i['first_seen_at'] for i in items),
             'publishers': sorted(publishers), 'links': links[:6], 'trust': trust, 'trust_why': trust_why, 'lang': lead['lang'],
-            'hold': hold, 'ai': bool(ai), 'raw': sum(p for _, p in reasons), 'rate': domain != 'factcheck' and not all(i['source_id'] in UNRATED for i in items), 'points': sum(p for _, p in reasons) if ai else min(sum(p for _, p in reasons), w['levels']['worth'] - 15), 'reasons': reasons}
+            'rated': sum(i['key'] in marks for i in items), 'hold': hold, 'ai': bool(ai), 'raw': sum(p for _, p in reasons), 'rate': domain != 'factcheck' and not all(i['source_id'] in UNRATED for i in items), 'points': sum(p for _, p in reasons) if ai else min(sum(p for _, p in reasons), w['levels']['worth'] - 15), 'reasons': reasons}
 
 
 def level(event: dict, w: dict) -> str:
