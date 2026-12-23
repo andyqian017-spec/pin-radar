@@ -234,7 +234,7 @@
   "200": 28
  },
  "levels": {
-  "must": 75,
+  "must": 80,
   "worth": 56
  },
  "hedge": "\\b(accus\\w+|alleg\\w+|reportedly|rumou?r\\w*|leak(s|ed)?|claims?|unconfirmed|sources say|said to be|appears? to|linked to|linking|suspected|could|may|might|fears?)\\b",
@@ -247,6 +247,6 @@
   },
   "support_factor": 0.15,
   "wikipedia": 6,
-  "feature": 30
+  "feature": 35
  }
 }

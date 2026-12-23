@@ -49,6 +49,8 @@ SAME_P, DIFFERENT_P = 0.6, 0.4  # model certainty that two headlines are one eve
 
 
 EXPLAINER = re.compile(r'^(what|why|how|who|opinion|analysis|explainer|watch|column|op-?ed|editorial|live)\b|live updates|\bwhat (to know|it means)\b|\?$', re.I)
+DAY_ONLY = {'wiki_current', 'un_news_en', 'un_news_zh', 'ftc_press', 'nist_news', 'nature_news'}  # date without a real time
+DENIAL = re.compile(r'\b(denies|refut\w+|retract\w*|debunk\w*|hoax|no evidence|walks? back|corrects? (story|report))\b|否认|否認|辟谣|澄清', re.I)
 UNRATED = {'arxiv_cs_ai', 'hkg_zh', 'usgs_quakes', 'nhc_atlantic'}  # rules are enough for these
 ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|images that|(\d+) (things to know|stories))\b', re.I)
 
@@ -90,6 +92,21 @@ def similarity(a: set, b: set, idf: dict) -> float:
     return max(cosine, 0.75 * weight(shared) / min(weight(a), weight(b)))
 
 
+def when(item: dict) -> tuple[str, bool | str]:
+    """When the report came out, and whether that is known to the minute.
+
+    Some sites stamp an old article with a new time whenever they edit it, so a
+    report can never be newer than the moment it was first collected. Others give
+    only a date; then the first sighting on that day is the best estimate."""
+    stamp, seen = item['source_published_at'], item['first_seen_at']
+    if not stamp:
+        return seen, False
+    if item['source_id'] in DAY_ONLY or stamp[11:19] == '00:00:00':
+        return (seen if seen[:10] == stamp[:10] else min(stamp[:10] + 'T12:00:00Z', seen)), False
+    # The first stamp was lost to an edit: the first sighting is up to a quarter hour late.
+    return (seen, 'about') if stamp > seen else (stamp, True)
+
+
 def prepare(item: dict, words: list | None = None) -> dict:
     item = dict(item)
     if item['source_id'] == 'techmeme':
@@ -103,7 +120,7 @@ def prepare(item: dict, words: list | None = None) -> dict:
     if item['source_id'] in MIXED:  # mixed feeds: the headline decides the domain
         hit = next((d['domain'] for d in words or [] if re.search(d['match'], item['title'], re.I)), None)
         item['domain'] = hit or ('tech' if item['domain'] == 'ai_cs' else item['domain'])
-    item['time'] = item['source_published_at'] or item['first_seen_at']
+    item['time'], item['exact'] = when(item)
     item['models'] = {f'{a.lower()} {b}' for a, b in MODEL.findall(item['title'])} | {m.lower() for m in OUTBREAK.findall(item['title'])}
     # Each quake is its own event, and a page of many stories belongs to none of them.
     item['alone'] = item['source_id'] == 'usgs_quakes' or bool(ROUNDUP.search(item['title']))
@@ -277,6 +294,13 @@ def central(items: list[dict]) -> list[dict]:
     return [i for i, x in zip(items, near) if x >= 0.7 * middle]
 
 
+def feature_of(item: dict, marks: dict) -> float:
+    """The language model's doubt plus the headline classifier's; 0.6 and up is a feature."""
+    asked = marks.get(item['key'], {}).get('feature')
+    guess = item.get('feature', 0.0)
+    return guess + asked if asked is not None else guess * 1.25
+
+
 def rating(items: list[dict], lead: dict, judge: dict | None) -> dict | None:
     marks = (judge or {}).get('marks', {})
     found = [marks[i['key']] for i in items if i['key'] in marks]
@@ -287,7 +311,28 @@ def rating(items: list[dict], lead: dict, judge: dict | None) -> dict | None:
     best = sorted((m['imp'] for m in found), reverse=True)[:2]
     average = sum(best) / len(best)
     kinds = (own or found[0])['kind'] or {}  # low ratings are not classified
-    return {'imp': max(average, (own['imp'] + average) / 2) if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None, 'feature': (own or found[0]).get('feature', 0), 'kinds': kinds}
+    return {'imp': max(average, (own['imp'] + average) / 2) if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None, 'feature': feature_of(lead, marks), 'kinds': kinds}
+
+
+def links_of(items: list[dict], lead_id: str) -> list[list]:
+    links, seen = [], set()
+    for i in sorted(items, key=lambda i: (i['id'] != lead_id, i['source_kind'] == 'editor', i['time'])):
+        if i['publisher'] not in seen:
+            seen.add(i['publisher'])
+            links.append([i['publisher'], i['url'], i['time'], i['exact']])
+    return links[:6]
+
+
+def clock(items: list[dict]) -> dict:
+    """First and latest report, and the middle one, which decides how fast an event sinks:
+    one late follow-up must not make an old story look new."""
+    own = [i for i in items if i['source_id'] != 'hn_front' and i['source_kind'] != 'factcheck'] or items
+    order = sorted(own, key=lambda i: i['time'])
+    first = next((i for i in order if i['exact']), order[0])
+    # 'last' is the latest report shown; 'time' covers the whole event and decides the time window.
+    # A date-only report from an earlier day means the story began before 'first'.
+    return {'first': first['time'], 'first_exact': first['exact'], 'earlier': order[0]['time'][:10] < first['time'][:10],
+            'last': order[-1]['time'], 'last_exact': order[-1]['exact'], 'middle': order[len(order) // 2]['time']}
 
 
 def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
@@ -299,9 +344,9 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
 
     def weak(i):  # known to be a side story or an opinion
         m = marks.get(i['key'])
-        return bool(m) and (m['imp'] < top - 0.5 or (m['kind'] or {}).get('C', 0) >= 0.4 or m.get('feature', 0) >= 0.35)
+        return bool(m) and (m['imp'] < top - 0.5 or (m['kind'] or {}).get('C', 0) >= 0.4)
 
-    lead = max(central(items), key=lambda i: (not weak(i), not EXPLAINER.search(i['title']), i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
+    lead = max(central(items), key=lambda i: (not weak(i), not EXPLAINER.search(i['title']), feature_of(i, marks) < 0.6, i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
                                      i['source_kind'] != 'factcheck', i['source_id'] not in ('hn_front', 'wiki_current'), i['lang'] == 'en',
                                      i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)) + bool(re.search(r'\b(releas|launch|introduc|unveil)', i['title'], re.I)),
                                      hours(i['time'])))
@@ -375,8 +420,11 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
         off = {k: a['kind'][k] * p for k, p in ai['kinds'].items() if k in a['kind']}  # weighted by how sure the model is
         if off and round(sum(off.values())) <= -3:
             reasons.append([{'C': '评论或盘点', 'D': '自我宣传', 'E': '例行信息'}[min(off, key=off.get)], round(sum(off.values()))])
-        if ai['feature'] >= 0.2:
-            reasons.append(['像深度报道，不是新事件', -round(min(a['feature'] * (ai['feature'] - 0.15), 15))])
+        # What three established outlets report is news, however the headline reads.
+        if len(strict) >= 3:
+            ai['feature'] = 0
+        if ai['feature'] >= 0.5:
+            reasons.append(['像深度报道，不是新事件', -round(min(a['feature'] * (ai['feature'] - 0.35), 15))])
         reasons += [[label, round(points * a['support_factor'])] for label, points in support]
         reasons += [[label, points * 2] for label, points in fixed]
     if any(i['source_id'] == 'wiki_current' for i in items):
@@ -389,16 +437,13 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
         trust_why.append('等第二家证实')
     if ai and domain != 'factcheck' and (trust == '待证实' or not backed):
         reasons.append(['还没证实', -8] if trust == '待证实' else ['只有一家在报', -3])
-    hold = trust == '待证实' or not backed or bool(ai and ai['feature'] >= 0.35)
-    links, seen = [], set()
-    for i in sorted(items, key=lambda i: (i is not lead, i['source_kind'] == 'editor', i['time'])):
-        if i['publisher'] not in seen:
-            seen.add(i['publisher'])
-            links.append([i['publisher'], i['url']])
+    hold = trust == '待证实' or not backed or bool(ai and ai['feature'] >= 0.7)
+    denial = next((i for i in sorted(items, key=lambda i: i['time'], reverse=True) if DENIAL.search(i['title']) and i is not lead), None)
     return {'id': lead['id'], 'members': [i['id'] for i in items], 'title': lead['title'], 'summary': lead['summary'], 'domain': domain,
             'time': max([i['time'] for i in items if i['source_id'] != 'hn_front'] or [i['time'] for i in items]), 'first_seen': min(i['first_seen_at'] for i in items),
-            'publishers': sorted(publishers), 'links': links[:6], 'trust': trust, 'trust_why': trust_why, 'lang': lead['lang'],
-            'hold': hold, 'ai': bool(ai), 'raw': sum(p for _, p in reasons), 'rate': domain != 'factcheck' and not all(i['source_id'] in UNRATED for i in items), 'points': sum(p for _, p in reasons) if ai else min(sum(p for _, p in reasons), w['levels']['worth'] - 15), 'reasons': reasons}
+            **clock(items), 'denial': [denial['title'], denial['url'], denial['publisher']] if denial else None,
+            'publishers': sorted(publishers), 'links': links_of(items, lead['id']), 'trust': trust, 'trust_why': trust_why, 'lang': lead['lang'],
+            'rated': sum(i['key'] in marks for i in items), 'hold': hold, 'ai': bool(ai), 'raw': sum(p for _, p in reasons), 'rate': domain != 'factcheck' and not all(i['source_id'] in UNRATED for i in items), 'points': sum(p for _, p in reasons) if ai else min(sum(p for _, p in reasons), w['levels']['worth'] - 15), 'reasons': reasons}
 
 
 def level(event: dict, w: dict) -> str:
@@ -410,7 +455,7 @@ def level(event: dict, w: dict) -> str:
 
 def final_score(event: dict, w: dict, now_h: float, domain_points: dict | None = None) -> float:
     total = event['points'] + (domain_points or w['domain_default']).get(event['domain'], 0)
-    age = max(0.0, now_h - hours(event['time']))
+    age = max(0.0, now_h - hours(event['middle']))
     return total * 0.5 ** (age / w['half_life_hours']) if total > 0 else total
 
 
@@ -449,10 +494,100 @@ def fresh_items(items: list[dict], w: dict, generated_at: str) -> list[dict]:
     return live
 
 
+TOLL = re.compile(r'(?:death toll (?:\w+ ){0,3}?(?:to|at|passes|nears|tops)|kill(?:s|ed|ing)?(?: at least| more than| over| nearly)?) (\d{1,3}(?:,\d{3})*|\d+)\b(?!-)'
+                  r'|\b(\d{1,3}(?:,\d{3})*|\d+)(?: \w+){0,2} (?:dead|killed|die)\b', re.I)
+
+
+def tolls(items: list[dict]) -> list[list]:
+    """When the reported number of deaths at least doubled, by ten or more, or first reached ten."""
+    out, best = [], 0
+    for earlier, i in enumerate(sorted(items, key=lambda i: i['time'])):
+        found = TOLL.search(i['title'])
+        n = int((found.group(1) or found.group(2)).replace(',', '')) if found else 0
+        if n > 100000 or 1900 <= n <= 2100:  # a year or a war total, not this event
+            continue
+        if n >= 2 * best and n >= best + 10 and (best or earlier >= 3):
+            out.append([i['first_seen_at'], i['title'], i['url'], i['publisher'], i['exact'], i['time']])
+        best = max(best, n)
+    return out
+
+
+def turns(group: list[dict], groups: list[list[int]], alike, marks: dict) -> list[list]:
+    """Developments that would be news to someone who read the event earlier.
+
+    A single follow-up is usually a recap. A turn needs three outlets, or two and
+    a high rating, and must differ from every larger development before it."""
+    from meaning import APART
+    rows = [[group[i] for i in g if group[i]['source_kind'] != 'factcheck'] for g in groups]
+    names = [len({i['publisher'] for i in r}) for r in rows]
+    start = [min((i['first_seen_at'] for i in r), default='') for r in rows]  # when this page could first show it
+    out = []
+    for n, r in enumerate(rows):
+        weighty = names[n] >= 3 or (names[n] == 2 and max(marks.get(i['key'], {}).get('imp', 0) for i in r) >= 4)
+        if not weighty or any(names[m] >= 3 and start[m] < start[n] and alike[n, m] >= APART for m in range(len(rows)) if m != n):
+            continue
+        plain = [i for i in r if not EXPLAINER.search(i['title']) and not ROUNDUP.search(i['title'])]
+        if plain:
+            best = max(plain, key=lambda i: (i['lang'] == 'en', feature_of(i, marks) < 0.6, i['time']))
+            out.append([start[n], best['title'], best['url'], best['publisher'], best['exact'], best['time']])
+    return out
+
+
+def developments(group: list[dict], event: dict, vectors: dict, marks: dict) -> list[list]:
+    """Up to four other developments inside a wide event, newest first, so that
+    joining the news of one war or one storm hides nothing."""
+    try:
+        import meaning
+    except ImportError:
+        return []
+    groups, alike = meaning.parts(group, vectors)
+    event['turns'] = event.get('turns', []) + turns(group, groups, alike, marks)
+    chosen = [n for n, g in enumerate(groups) if any(group[i]['id'] == event['id'] for i in g)]
+    # The event is as fresh as the development in its headline, not as the whole war.
+    current = [group[i] for n in chosen for i in groups[n]]
+    whole = event['middle']
+    event.update(clock(current), links=links_of(current, event['id']))
+    event['middle'] = max(whole, event['middle'])
+    found = []
+
+    def weight(n):
+        rows = [group[i] for i in groups[n]]
+        return len({i['publisher'] for i in rows}) + 2 * max((marks.get(i['key'], {}).get('imp', 0) for i in rows), default=0)
+
+    for n in sorted(range(len(groups)), key=weight, reverse=True):
+        rows = [group[i] for i in groups[n] if group[i]['source_kind'] != 'factcheck']
+        if n in chosen or not rows or len(found) >= 4 or any(alike[n, c] >= meaning.APART for c in chosen):
+            continue
+        plain = [i for i in rows if not EXPLAINER.search(i['title']) and not ROUNDUP.search(i['title']) and feature_of(i, marks) < 0.6]
+        if not plain or (len({i['publisher'] for i in rows}) < 2 and not any(marks.get(i['key'], {}).get('imp', 0) >= 4 for i in plain)):
+            continue
+        best = max(plain, key=lambda i: (i['lang'] == 'en', i['time']))
+        chosen.append(n)
+        if len({i['publisher'] for i in rows}) >= 3:  # a new turn that several outlets report revives the event
+            event['middle'] = max(event['middle'], clock(rows)['middle'])
+        found.append([best['title'], best['url'], best['publisher'], best['time'], best['exact'], len({i['publisher'] for i in rows})])
+    return sorted(found, key=lambda x: x[3], reverse=True)
+
+
 def build(items: list[dict], w: dict, generated_at: str, judge: dict | None = None) -> list[dict]:
     now_h = hours(generated_at)
     live = fresh_items(items, w, generated_at)
-    events = [score_event(g, w, judge) for g in grouped(live, judge)]
+    vectors = (judge or {}).get('vectors') or {}
+    if vectors:
+        try:
+            import meaning
+            for item, value in zip(live, meaning.feature_scores(live, vectors, json.loads((HERE / 'feature_model.json').read_text()))):
+                item['feature'] = value
+        except ImportError:
+            pass
+    events = []
+    for group in grouped(live, judge):
+        event = score_event(group, w, judge)
+        event['turns'] = tolls(group)
+        # Lets the page recognise an event it has shown, though its headline or id changed.
+        event['m'] = [[i['id'][:8], int(hours(i['first_seen_at']) * 60)] for i in group]
+        event['parts'] = developments(group, event, vectors, (judge or {}).get('marks', {})) if len(group) >= 6 and vectors else []
+        events.append(event)
     events.sort(key=lambda e: -final_score(e, w, now_h))
     return events
 

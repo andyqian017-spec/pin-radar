@@ -306,6 +306,9 @@ def merge(previous: list[dict], fresh: list[dict], now: dt.datetime, known_sourc
         old = by_url.get(item['url'])
         if old:
             item = {**item, 'first_seen_at': old['first_seen_at']}
+            # An edited article often gets a new date. The first one is when it came out.
+            if old['source_published_at'] and item['source_published_at']:
+                item['source_published_at'] = min(old['source_published_at'], item['source_published_at'])
             if old.get('age_unknown') and not item['source_published_at']:
                 item['age_unknown'] = True
             others = (set(old.get('also_in', [])) | {old['source_id']}) - {item['source_id']}
