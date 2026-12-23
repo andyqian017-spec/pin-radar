@@ -494,6 +494,45 @@ def fresh_items(items: list[dict], w: dict, generated_at: str) -> list[dict]:
     return live
 
 
+TOLL = re.compile(r'(?:death toll (?:\w+ ){0,3}?(?:to|at|passes|nears|tops)|kill(?:s|ed|ing)?(?: at least| more than| over| nearly)?) (\d{1,3}(?:,\d{3})*|\d+)\b(?!-)'
+                  r'|\b(\d{1,3}(?:,\d{3})*|\d+)(?: \w+){0,2} (?:dead|killed|die)\b', re.I)
+
+
+def tolls(items: list[dict]) -> list[list]:
+    """When the reported number of deaths at least doubled, by ten or more, or first reached ten."""
+    out, best = [], 0
+    for earlier, i in enumerate(sorted(items, key=lambda i: i['time'])):
+        found = TOLL.search(i['title'])
+        n = int((found.group(1) or found.group(2)).replace(',', '')) if found else 0
+        if n > 100000 or 1900 <= n <= 2100:  # a year or a war total, not this event
+            continue
+        if n >= 2 * best and n >= best + 10 and (best or earlier >= 3):
+            out.append([i['first_seen_at'], i['title'], i['url'], i['publisher'], i['exact'], i['time']])
+        best = max(best, n)
+    return out
+
+
+def turns(group: list[dict], groups: list[list[int]], alike, marks: dict) -> list[list]:
+    """Developments that would be news to someone who read the event earlier.
+
+    A single follow-up is usually a recap. A turn needs three outlets, or two and
+    a high rating, and must differ from every larger development before it."""
+    from meaning import APART
+    rows = [[group[i] for i in g if group[i]['source_kind'] != 'factcheck'] for g in groups]
+    names = [len({i['publisher'] for i in r}) for r in rows]
+    start = [min((i['first_seen_at'] for i in r), default='') for r in rows]  # when this page could first show it
+    out = []
+    for n, r in enumerate(rows):
+        weighty = names[n] >= 3 or (names[n] == 2 and max(marks.get(i['key'], {}).get('imp', 0) for i in r) >= 4)
+        if not weighty or any(names[m] >= 3 and start[m] < start[n] and alike[n, m] >= APART for m in range(len(rows)) if m != n):
+            continue
+        plain = [i for i in r if not EXPLAINER.search(i['title']) and not ROUNDUP.search(i['title'])]
+        if plain:
+            best = max(plain, key=lambda i: (i['lang'] == 'en', feature_of(i, marks) < 0.6, i['time']))
+            out.append([start[n], best['title'], best['url'], best['publisher'], best['exact'], best['time']])
+    return out
+
+
 def developments(group: list[dict], event: dict, vectors: dict, marks: dict) -> list[list]:
     """Up to four other developments inside a wide event, newest first, so that
     joining the news of one war or one storm hides nothing."""
@@ -502,6 +541,7 @@ def developments(group: list[dict], event: dict, vectors: dict, marks: dict) -> 
     except ImportError:
         return []
     groups, alike = meaning.parts(group, vectors)
+    event['turns'] = event.get('turns', []) + turns(group, groups, alike, marks)
     chosen = [n for n, g in enumerate(groups) if any(group[i]['id'] == event['id'] for i in g)]
     # The event is as fresh as the development in its headline, not as the whole war.
     current = [group[i] for n in chosen for i in groups[n]]
@@ -543,6 +583,9 @@ def build(items: list[dict], w: dict, generated_at: str, judge: dict | None = No
     events = []
     for group in grouped(live, judge):
         event = score_event(group, w, judge)
+        event['turns'] = tolls(group)
+        # Lets the page recognise an event it has shown, though its headline or id changed.
+        event['m'] = [[i['id'][:8], int(hours(i['first_seen_at']) * 60)] for i in group]
         event['parts'] = developments(group, event, vectors, (judge or {}).get('marks', {})) if len(group) >= 6 and vectors else []
         events.append(event)
     events.sort(key=lambda e: -final_score(e, w, now_h))

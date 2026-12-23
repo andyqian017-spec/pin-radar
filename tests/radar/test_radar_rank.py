@@ -161,6 +161,12 @@ class ModelRatingTests(unittest.TestCase):
         e = rk.build(rows, W, NOW)[0]
         self.assertEqual((e['first'][:10], e['time'][:10], e['middle'][:10]), ('2026-12-20', '2026-12-21', '2026-12-20'))
 
+    def test_death_toll_jump_is_a_turn(self):
+        rows = [item(n, src, t, h) for n, (src, t, h) in enumerate([('bbc_world', 'Quake in Peru kills 4', 8), ('npr_news', 'Quake in Peru kills 5', 9), ('verge', 'Quake in Peru kills 60', 14)])]
+        for r in rows:
+            r['first_seen_at'] = r['source_published_at']
+        self.assertEqual([t[1] for t in rk.build(rows, W, NOW)[0]['turns']], ['Quake in Peru kills 60'])
+
     def test_denial_is_shown(self):
         rows = [item(1, 'bbc_world', 'Serbia arms plant blast blamed on Russia', 10), item(2, 'npr_news', 'Serbia arms plant blast: Russia denies role in blast', 9)]
         self.assertIn('denies', rk.build(rows, W, NOW)[0]['denial'][0])

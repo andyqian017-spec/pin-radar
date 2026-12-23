@@ -13,6 +13,7 @@ Each event gets an importance level and a support level (which outlets report it
 - Change the questions for the model: `packages/radar/prompts.json`
 - `packages/radar/feature_model.json`: a small classifier trained on 348 hand-labelled headlines; it tells features from news using the same vectors
 - Times: the first known publication time, never later than the first sighting; sources that give only a date are marked as such on the page
+- Read marks live in the reader's browser. A read event returns only after a new development with three outlets (or two and a high rating), or a jump in the death toll. Events shown on several visits and never opened sink.
 - Tests: `python3 -m unittest discover -s tests/radar -p 'test_*.py'`
 - Rhythm: `relay.yml` waits in the `half-hour` environment (wait timer 13 minutes), then starts the next run
 - Stop it: Actions → relay → Disable workflow, then the same for radar
