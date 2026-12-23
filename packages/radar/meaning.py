@@ -16,6 +16,7 @@ import numpy as np
 MEANING, WORDS = 0.6, 0.4   # shares of the likeness score
 SMALL, LARGE = 0.52, 0.36   # likeness needed to join two single reports / a group of ten or more
 ASK = 0.42                  # between ASK and SMALL the language model decides
+ASK_TOP = 0.30              # asked from here on when both events are near the top of the page
 OTHER_LANGUAGE = 0.18       # no shared words across languages, so meaning alone minus this
 CHECK = 0.50                # a fact check must be this close to an event to warn about it
 WINDOW_H = 60
@@ -64,7 +65,7 @@ def likeness(items: list[dict], vectors: dict) -> np.ndarray:
         if item['source_id'] == 'wiki_current':
             wiki.setdefault((item.get('source_published_at') or '')[:10], []).append(i)
     for at in wiki.values():
-        score[np.ix_(at, at)] = -50
+        score[np.ix_(at, at)] = -0.5  # alone they stay apart; a large event may still hold both
     for i, item in enumerate(items):
         if item['alone'] or item['source_kind'] == 'factcheck':
             score[i] = score[:, i] = -50
@@ -137,7 +138,7 @@ def group(items: list[dict], vectors: dict, answers: dict, yes: float, no: float
             known.append((a, b, answer['p']))
     for a, b, p in sorted(known, key=lambda x: -x[2]):
         ra, rb = root(a), root(b)
-        if p < yes or ra == rb or mean[a, b] < LARGE:
+        if p < yes or ra == rb or mean[a, b] < ASK_TOP:
             continue
         if not any(q < no and {root(x), root(y)} == {ra, rb} for x, y, q in known):
             parent[rb] = ra
@@ -191,5 +192,5 @@ def parts(items: list[dict], vectors: dict) -> tuple[list[list[int]], np.ndarray
 def unsure(items: list[dict], vectors: dict) -> list[tuple[float, str, str]]:
     """Pairs of groups that may be one event: likeness and one item id from each side."""
     _, groups, mean = base(items, vectors)
-    a, b = np.where(np.triu(mean, 1) >= ASK)
+    a, b = np.where(np.triu(mean, 1) >= ASK_TOP)
     return sorted(((float(mean[x, y]), items[groups[x][0]]['id'], items[groups[y][0]]['id']) for x, y in zip(a, b)), reverse=True)

@@ -48,9 +48,14 @@ CJK = re.compile(r'[\u4e00-\u9fff]')
 SAME_P, DIFFERENT_P = 0.6, 0.4  # model certainty that two headlines are one event
 
 
-EXPLAINER = re.compile(r'^(what|why|how|who|opinion|analysis|explainer|watch|column|op-?ed|editorial|live)\b|live updates|\bwhat (to know|it means)\b|\?$', re.I)
+EXPLAINER = re.compile(r'^(latest (on|:)|key takeaways|takeaways|what|why|how|who|opinion|analysis|explainer|watch|column|op-?ed|editorial|live)\b|live updates|\bwhat (to know|it means|to expect)\b|\b(key takeaways|news brief|morning rundown|live:|live blog)\b|\?$', re.I)
 DAY_ONLY = {'wiki_current', 'un_news_en', 'un_news_zh', 'ftc_press', 'nist_news', 'nature_news'}  # date without a real time
 DENIAL = re.compile(r'\b(denies|refut\w+|retract\w*|debunk\w*|hoax|no evidence|walks? back|corrects? (story|report))\b|否认|否認|辟谣|澄清', re.I)
+TOPICS = {'A': 'ai_cs', 'E': 'economy_finance', 'P': 'world_politics', 'N': 'natural_science', 'S': 'engineering',
+          'B': 'business', 'T': 'transport_racing', 'M': 'medicine', 'C': 'tech', 'G': 'general'}
+SPECIALIST = {'transport_racing', 'natural_science', 'engineering', 'medicine'}  # feeds of these fields are right about their field
+AI_NAME = re.compile(r"\b(OpenAI|Anthropic|Claude|ChatGPT|GPT|Gemini|DeepMind|Mistral|Nvidia|METR|A\.?I\.?|chips?|chipmak\w+|LLMs?|cyber\w*|hack\w*)\b")
+MARKET = re.compile(r'\b(stocks?|shares|futures|Nasdaq|S&P|markets?|investors?|investment)\b', re.I)
 UNRATED = {'arxiv_cs_ai', 'hkg_zh', 'usgs_quakes', 'nhc_atlantic'}  # rules are enough for these
 ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|images that|(\d+) (things to know|stories))\b', re.I)
 
@@ -335,6 +340,24 @@ def clock(items: list[dict]) -> dict:
             'last': order[-1]['time'], 'last_exact': order[-1]['exact'], 'middle': order[len(order) // 2]['time']}
 
 
+def desk(items: list[dict], marks: dict) -> str | None:
+    """The field of an event: a specialist feed's own field, else the model's answer,
+    with one correction, because the model files AI labs and chip rules under companies."""
+    votes = Counter()
+    for i in items:
+        for letter, p in (marks.get(i['key'], {}).get('topic') or {}).items():
+            votes[letter] += p
+    if not votes:
+        return None
+    field, n = Counter(i['domain'] for i in items).most_common(1)[0]
+    if field in SPECIALIST and n * 2 > len(items):
+        return field
+    best = votes.most_common(1)[0][0]
+    if best in 'BCEG' and sum(bool(AI_NAME.search(i['title'])) for i in items) * 2 > len(items):
+        return 'economy_finance' if sum(bool(MARKET.search(i['title'])) for i in items) * 2 > len(items) else 'ai_cs'
+    return TOPICS[best]
+
+
 def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     kind_points = {**w['source'], 'factcheck': 0}
     # First-hand source, then Techmeme's edited headline, then the newest report,
@@ -351,7 +374,7 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
                                      i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)) + bool(re.search(r'\b(releas|launch|introduc|unveil)', i['title'], re.I)),
                                      hours(i['time'])))
     domains = Counter(i['domain'] for i in items if i['domain'] not in ('general', 'tech')) or Counter(i['domain'] for i in items)
-    domain = domains.most_common(1)[0][0] if domains else 'general'
+    domain = desk(items, marks) or (domains.most_common(1)[0][0] if domains else 'general')
     reasons = []
     if all(i['source_kind'] == 'factcheck' for i in items):
         domain = 'factcheck'
@@ -431,6 +454,11 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
         reasons.append(['维基百科时事收录', w['ai']['wikipedia']])
     reasons = [] if domain == 'factcheck' else [x for x in reasons if x[1]]
     trust, trust_why = credibility(items, publishers, strict, w, ai['claim'] if ai else None)
+    # Coverage is no measure of weight, but what a dozen established outlets all report
+    # should not be hidden: the page says at least that it happened.
+    total = sum(p for _, p in reasons)
+    if ai and len(strict) >= 12 and total < w['levels']['worth'] + 4:
+        reasons.append(['12 家以上主流媒体在报，保底', w['levels']['worth'] + 4 - total])
     # Not 必看 yet: an unconfirmed claim, a feature, or a story only one outlet has.
     backed = len(strict) >= 2 or any(i['source_kind'] == 'official' or i['source_id'] == 'wiki_current' for i in items)
     if not backed and trust != '待证实':

@@ -60,7 +60,7 @@ footer{color:var(--dim);font-size:14px;padding-bottom:40px}
 <script>
 {
 const D=/*DATA*/null;
-const NAMES={ai_cs:'AI 与计算机',economy_finance:'经济金融',world_politics:'国际政治',natural_science:'自然科学',engineering:'工程航天',business:'商业公司',history_society:'历史社会',transport_racing:'交通赛车',medicine:'医学',tech:'消费科技',general:'综合',factcheck:'事实核查'};
+const NAMES={ai_cs:'AI 与计算机',economy_finance:'经济金融',world_politics:'政治与国际',natural_science:'自然科学',engineering:'工程航天',business:'商业公司',history_society:'历史社会',transport_racing:'交通赛车',medicine:'医学',tech:'消费科技',general:'社会文体',factcheck:'事实核查'};
 const $=id=>document.getElementById(id),H=36e5;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),safe=u=>/^https:\/\//.test(u)?esc(u):'#';

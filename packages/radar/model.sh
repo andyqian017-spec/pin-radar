@@ -22,7 +22,7 @@ get "https://huggingface.co/gpustack/bge-m3-GGUF/resolve/main/$EMBED" "$EMBED" "
 rm -rf bin; mkdir bin; tar xzf llama.tgz -C bin --strip-components=1
 SERVER=$(find "$DIR/bin" -name llama-server -type f | head -1)
 export LD_LIBRARY_PATH; LD_LIBRARY_PATH=$(dirname "$SERVER")
-nohup "$SERVER" -m "$MODEL" -c 8192 -np 4 -t 4 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
+nohup "$SERVER" -m "$MODEL" -c 10240 -np 5 -t 4 --host 127.0.0.1 --port 8080 > server.log 2>&1 &
 nohup "$SERVER" -m "$EMBED" --embeddings --pooling cls -c 8192 -b 2048 -ub 2048 -np 8 -t 4 --host 127.0.0.1 --port 8081 > embed.log 2>&1 &
 for _ in $(seq 1 120); do
   curl -sf http://127.0.0.1:8080/health >/dev/null && curl -sf http://127.0.0.1:8081/health >/dev/null && exit 0

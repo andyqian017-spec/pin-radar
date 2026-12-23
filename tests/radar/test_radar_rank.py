@@ -167,6 +167,20 @@ class ModelRatingTests(unittest.TestCase):
             r['first_seen_at'] = r['source_published_at']
         self.assertEqual([t[1] for t in rk.build(rows, W, NOW)[0]['turns']], ['Quake in Peru kills 60'])
 
+    def test_desk_uses_the_model_but_corrects_ai_firms(self):
+        t, u = 'OpenAI offers firms its newest models', 'NATO sends anti-drone units to Romania'
+        book = {'same': {}, 'marks': {rk.title_key(t): {'imp': 4, 'kind': {'A': 1}, 'topic': {'B': .9}}, rk.title_key(u): {'imp': 4, 'kind': {'A': 1}, 'topic': {'P': .9}}}}
+        out = {e['title']: e['domain'] for e in rk.build([item(1, 'npr_news', t, domain='business'), item(2, 'bbc_world', u, domain='economy_finance')], W, NOW, book)}
+        self.assertEqual(out, {t: 'ai_cs', u: 'world_politics'})
+
+    def test_what_a_dozen_outlets_report_is_not_hidden(self):
+        t = 'Beloved film director dies'
+        outlets = ['Reuters', 'CNN', 'NBC News', 'BBC', 'AP News', 'NPR', 'CBS News', 'ABC News', 'The Guardian', 'The New York Times', 'The Washington Post', 'Bloomberg', 'Al Jazeera', 'CNBC']
+        rel = [{'title': f'{t} {p} {n} own wording here{n}', 'publisher': p} for n, p in enumerate(outlets)]
+        book = {'same': {}, 'marks': {rk.title_key(t): {'imp': 2, 'kind': {}}}}
+        e = rk.build([item(1, 'gnews_top', t, kind='editor', related=rel, publisher='Reuters')], W, NOW, book)[0]
+        self.assertEqual(rk.level(e, W), '值得看')
+
     def test_denial_is_shown(self):
         rows = [item(1, 'bbc_world', 'Serbia arms plant blast blamed on Russia', 10), item(2, 'npr_news', 'Serbia arms plant blast: Russia denies role in blast', 9)]
         self.assertIn('denies', rk.build(rows, W, NOW)[0]['denial'][0])
