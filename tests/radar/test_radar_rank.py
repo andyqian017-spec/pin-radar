@@ -146,6 +146,25 @@ class ModelRatingTests(unittest.TestCase):
         self.assertEqual(e['title'], news)
         self.assertIn('4.6', str(e['reasons'][0]) + '4.6' * (e['reasons'][0][1] >= 60))
 
+    def test_edited_article_keeps_its_first_time(self):
+        row = {**item(1, 'cbs_top', 'Dam fails'), 'source_published_at': '2026-12-21T21:30:00Z', 'first_seen_at': '2026-12-21T15:07:00Z'}
+        self.assertEqual(rk.when(row), ('2026-12-21T15:07:00Z', True))
+
+    def test_date_only_is_not_shown_as_a_minute(self):
+        row = {**item(1, 'nature_news', 'Cells map'), 'source_published_at': '2026-12-21T00:00:00Z', 'first_seen_at': '2026-12-21T16:12:00Z'}
+        self.assertEqual(rk.when(row), ('2026-12-21T16:12:00Z', False))
+
+    def test_late_follow_up_does_not_make_an_old_story_new(self):
+        t = 'Dam fails in Ecuador valley'
+        rows = [{**item(n, src, f'{t} {x}'), 'source_published_at': f'2026-12-2{d}T10:00:00Z', 'first_seen_at': f'2026-12-2{d}T10:05:00Z'}
+                for n, (src, x, d) in enumerate([('bbc_world', 'overnight', 0), ('npr_news', 'today', 0), ('verge', 'again', 1)])]
+        e = rk.build(rows, W, NOW)[0]
+        self.assertEqual((e['first'][:10], e['time'][:10], e['middle'][:10]), ('2026-12-20', '2026-12-21', '2026-12-20'))
+
+    def test_denial_is_shown(self):
+        rows = [item(1, 'bbc_world', 'Serbia arms plant blast blamed on Russia', 10), item(2, 'npr_news', 'Serbia arms plant blast: Russia denies role in blast', 9)]
+        self.assertIn('denies', rk.build(rows, W, NOW)[0]['denial'][0])
+
     def test_factcheck_never_ranks_but_warns(self):
         rows = [item(1, 'snopes', 'Did the mayor ban bicycles in Springfield town?', kind='factcheck'),
                 item(2, 'bbc_world', 'Mayor ban on bicycles in Springfield town begins', publisher='BBC')]

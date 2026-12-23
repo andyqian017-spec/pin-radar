@@ -35,6 +35,20 @@ class MeaningTests(unittest.TestCase):
         out = groups(rows, [[1, 0, 0], [1, .1, 0], [0, 1, 0], [.1, 1, 0], [.7, .7, 0]])
         self.assertFalse(any('1' in g and '3' in g for g in out))
 
+    def test_wide_event_lists_its_developments(self):
+        def part(n, title, vec, source, hour):
+            r = {**row(n, title, hour, source=source), 'publisher': source, 'url': f'https://x.test/{n}', 'time': f'2026-12-21T{hour:02}:00:00Z', 'exact': True}
+            return r, vec
+        rows = [part(n, f'Missiles hit the capital {n}', [1, 0, 0], s, 9) for n, s in enumerate('abc')]
+        rows += [part(10 + n, f'Bridge traffic halted {n}', [0, 1, 0], s, 5) for n, s in enumerate('abc')]
+        items = [r for r, _ in rows]
+        vec = {r['key']: mn.pack(v) for r, v in rows}
+        event = {'id': '0', 'middle': '2026-12-21T05:00:00Z'}
+        items = [{**i, 'source_kind': 'media'} for i in items]
+        out = rk.developments(items, event, vec, {})
+        self.assertEqual([p[0][:6] for p in out], ['Bridge'])
+        self.assertEqual(event['middle'], '2026-12-21T09:00:00Z')
+
     def test_two_wikipedia_lines_of_one_day_stay_apart(self):
         rows = [row(1, 'Five people are killed when a bus crashes', source='wiki_current'), row(2, 'Twelve people are killed when a bus crashes', source='wiki_current')]
         self.assertEqual(groups(rows, [[1, 0], [1, 0]]), [['1'], ['2']])

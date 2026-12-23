@@ -122,8 +122,13 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
                 misses += 1
     book['vectors'] = vectors
 
+    tried = set()
+
     def rate(event) -> None:
         key = rank.title_key(event['title'])
+        if key in tried:
+            return
+        tried.add(key)
         user = f"Headline: {event['title']}\nSummary: {(event['summary'] or '-')[:200]}\nReported by: {', '.join(event['publishers'][:5]) or '-'}"
         try:
             imp = model.choose(ask['importance'], user, '12345')
@@ -142,7 +147,8 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
     def finished(mark) -> bool:  # marks from an older version lack 'feature'; it only matters for serious news
         return bool(mark) and ('feature' in mark or mark['imp'] < FOLLOW_UP)
 
-    waiting = [e for e in current if e['rate'] and e['rated'] < ENOUGH and not finished(marks.get(rank.title_key(e['title'])))]
+    shown = {e['id'] for e in sorted(current, key=lambda e: -rank.final_score(e, weights, now_h))[:40]}  # their headline must be rated
+    waiting = [e for e in current if e['rate'] and (e['rated'] < ENOUGH or e['id'] in shown) and not finished(marks.get(rank.title_key(e['title'])))]
     # Unknown events first, then new headlines of known events. Alternate between
     # the best by rules and the newest, so quiet but serious news is not left last.
     # 'raw' is the rule score before the cap for unrated events; age counts too.
@@ -160,6 +166,15 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
         if left() < budget * 0.25:
             break
         rate(e)
+    # A rating can move another headline to the top of its event. Rate that one too.
+    for _ in range(3):
+        lead = [e for e in sorted((e for e in events() if e['rate']), key=lambda e: -rank.final_score(e, weights, now_h))[:25]
+                if not finished(marks.get(rank.title_key(e['title'])))]
+        if not lead or done['failed'] > 20:
+            break
+        for e in lead:
+            if left() > budget * 0.15:
+                rate(e)
     if embed and covered():
         import meaning
         live = {}

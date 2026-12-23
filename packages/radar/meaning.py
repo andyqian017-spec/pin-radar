@@ -72,13 +72,14 @@ def likeness(items: list[dict], vectors: dict) -> np.ndarray:
     return score
 
 
-def link(score: np.ndarray) -> list[list[int]]:
+def link(score: np.ndarray, small: float | None = None, large: float | None = None) -> list[list[int]]:
+    small, large = small or SMALL, large or LARGE
     n = len(score)
     total = score.astype(np.float64)
     size = np.ones(n)
     alive = np.ones(n, bool)
     groups = {i: [i] for i in range(n)}
-    heap = [(-score[a, b], int(a), int(b), 1, 1) for a, b in zip(*np.where(np.triu(score, 1) >= SMALL))]
+    heap = [(-score[a, b], int(a), int(b), 1, 1) for a, b in zip(*np.where(np.triu(score, 1) >= small))]
     heapq.heapify(heap)
     while heap:
         _, a, b, size_a, size_b = heapq.heappop(heap)
@@ -91,7 +92,7 @@ def link(score: np.ndarray) -> list[list[int]]:
         groups[a] += groups.pop(b)
         mean = total[a] / (size[a] * size)
         mean[~alive] = mean[a] = -50
-        need = np.maximum(LARGE, SMALL - (size + size[a] - 2) * (SMALL - LARGE) / 8)
+        need = np.maximum(large, small - (size + size[a] - 2) * (small - large) / 8)
         for c in np.where(mean >= need)[0]:
             heapq.heappush(heap, (-mean[c], a, int(c), size[a], size[c]))
     return list(groups.values())
@@ -161,6 +162,30 @@ def group(items: list[dict], vectors: dict, answers: dict, yes: float, no: float
                 continue
         out.append([items[i]])
     return out
+
+
+def feature_scores(items: list[dict], vectors: dict, model: dict) -> list[float]:
+    """How much each headline reads like a feature or opinion, 0 to 1."""
+    weights = np.frombuffer(base64.b64decode(model['weights']), np.float16).astype(np.float32)
+    out = []
+    for item in items:
+        if item['key'] in vectors and item['lang'] == 'en':
+            v = unpack(vectors[item['key']])
+            if len(v) == len(weights):
+                out.append(1 / (1 + math.exp(-float(v @ weights) - model['bias'])))
+                continue
+        out.append(0.0)
+    return out
+
+
+PART, PART_LARGE, APART = 0.50, 0.46, 0.42
+
+
+def parts(items: list[dict], vectors: dict) -> tuple[list[list[int]], np.ndarray]:
+    """The separate developments inside one wide event, and how alike they are."""
+    score = likeness(items, vectors)
+    groups = link(score, PART, PART_LARGE)
+    return groups, between(score, groups)
 
 
 def unsure(items: list[dict], vectors: dict) -> list[tuple[float, str, str]]:

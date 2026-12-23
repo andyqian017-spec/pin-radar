@@ -34,6 +34,7 @@ ol{list-style:none;margin:0;padding:0}
 #top h2{font-size:20px}#top li:first-child h2{font-size:clamp(23px,3vw,29px);line-height:1.25}
 #top h2 a{text-decoration:none}#top h2 a:hover{text-decoration:underline}
 .meta,.why,.src{font-size:14px;color:var(--dim);margin:4px 0 0}.meta em{font-style:normal;color:var(--ok)}.meta em.must{color:var(--hot);font-weight:700}
+.deny{margin:8px 0 0;font-size:15px;color:#f0c674}.parts{margin-top:10px}.parts p{margin:0;font-size:14px;color:var(--dim)}.parts ul{margin:0;padding:0 0 0 18px}#top .parts li{display:list-item;padding:3px 0;border:0;font-size:15px}.parts small{display:block;color:var(--dim);font-size:13px}
 .sum{margin:8px 0 0;max-width:44em}
 #end{padding-block:28px;text-align:center}#end p{margin:0 0 12px;color:var(--dim)}#end button{background:var(--hot);border-color:var(--hot);color:#1c0d09;font-weight:700}
 #none{padding-block:56px;font-size:20px}
@@ -46,7 +47,7 @@ details{border-top:1px solid var(--line)}summary{min-height:48px;display:flex;al
 footer{color:var(--dim);font-size:14px;padding-bottom:40px}
 </style>
 <section id="rest"><h2>其余，按领域收起</h2><div id="folds"></div></section>
-<footer>排序全部来自公开规则，没有推荐算法，重要度由一个免费的开源小模型读标题打分，再按规则加减，它会判错。标题和摘要都是来源原文。“可信度”只看有哪些来源在报、标题是不是指控或传闻，不能判断真假；几家媒体标题相同，算一家。<p id="health"></p></footer></main>
+<footer>排序全部来自公开规则，没有推荐算法，重要度由一个免费的开源小模型读标题打分，再按规则加减，它会判错。标题和摘要都是来源原文。“可信度”只看有哪些来源在报、标题是不是指控或传闻，不能判断真假；几家媒体标题相同，算一家。时间按你设备的时区显示；有的来源只给日期，会注明。<p id="health"></p></footer></main>
 <script>
 {
 const D=/*DATA*/null;
@@ -54,24 +55,29 @@ const NAMES={ai_cs:'AI 与计算机',economy_finance:'经济金融',world_politi
 const $=id=>document.getElementById(id),H=36e5;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),safe=u=>/^https:\/\//.test(u)?esc(u):'#';
-const clock=t=>{const d=new Date(t),h=d.getHours(),p=h<6?'凌晨':h<12?'早上':h<13?'中午':h<18?'下午':'晚上';return `${d.getMonth()+1}月${d.getDate()}日 ${p}${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}`};
-const ago=t=>{const h=(Date.now()-new Date(t))/H;return h<1?'不到 1 小时前':h<48?Math.round(h)+' 小时前':Math.round(h/24)+' 天前'};
+// All times are in the reader's own time zone, to the minute.
+const day=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+const date=t=>{const d=new Date(t),n=Math.round((day(new Date())-day(d))/864e5);return n===0?'今天':n===1?'昨天':`${d.getMonth()+1}月${d.getDate()}日`};
+const clock=t=>{const d=new Date(t),h=d.getHours(),p=h<6?'凌晨':h<12?'早上':h<13?'中午':h<18?'下午':'晚上';return `${date(t)}${p} ${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}`};
+const at=(t,exact)=>exact?clock(t):`${date(t)}（来源没给几点）`;
+const when=e=>{const one=e.links.length<2||e.first===e.last;return one&&!e.earlier?`发布于 ${at(e.first,e.first_exact)}${e.first_exact?`（${ago(e.first)}）`:''}`:`最早${e.earlier?'早于':'报道'} ${at(e.first,e.first_exact)} · 最新报道 ${at(e.last,e.last_exact)}${e.last_exact?`（${ago(e.last)}）`:''}`};
+const ago=t=>{const m=Math.max(0,Math.floor((Date.now()-new Date(t))/6e4)),h=Math.floor(m/60);return m<1?'刚刚':h<1?`${m} 分钟前`:h<24?`${h} 小时${m%60?` ${m%60} 分钟`:''}前`:`${Math.floor(h/24)} 天${h%24?` ${h%24} 小时`:''}前`};
 let pref=load('pin.pref',{}),read=load('pin.read',null),win=read?'since':'24';
 const bonus=d=>pref[d]==='up'?18:pref[d]==='down'?0:D.domain_default[d]||0;
 const why=e=>[...e.reasons,...(bonus(e.domain)?[[NAMES[e.domain],bonus(e.domain)]]:[]),...(pref[e.domain]==='down'?[['你选了少看，总分乘 0.4','']]:[])];
 const lv=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>=D.levels.must&&!e.hold?'必看':s>=D.levels.worth?'值得看':'可略过'};
 const made=new Date(D.generated_at).getTime();
-const score=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>0?s*.5**(Math.max(0,made-new Date(e.time))/H/D.half_life_hours):s};
+const score=e=>{const s=(e.points+bonus(e.domain))*(pref[e.domain]==='down'?.4:1);return s>0?s*.5**(Math.max(0,made-new Date(e.middle))/H/D.half_life_hours):s};
 function draw(){
   const from=win==='since'?new Date(read||0).getTime():made-win*H;
   // "Since" uses the moment the collector first saw the story, so late arrivals are never skipped.
   const pool=D.events.filter(e=>win==='since'?Math.max(new Date(e.first_seen),new Date(e.time))>from:new Date(e.time)>=from).sort((a,b)=>score(b)-score(a));
   const top=[],used={};for(const e of pool){if(top.length>=15)break;if(score(e)<=0||(used[e.domain]||0)>=(lv(e)==='必看'?8:5)||(top.length>=5&&lv(e)==='可略过'))continue;used[e.domain]=(used[e.domain]||0)+1;top.push(e)}
-  $('top').innerHTML=top.map((e,i)=>`<li><b class="n">${i+1}</b><div><h2><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a></h2><p class="meta"><em class="${lv(e)==='必看'?'must':''}">${lv(e)}</em> · 可信度${esc(e.trust)}（${esc(e.trust_why.join('；'))}） · ${esc(NAMES[e.domain])} · ${ago(e.time)}</p>${e.summary?`<p class="sum">${esc(e.summary)}</p>`:''}<p class="why">为什么排这里：${why(e).map(r=>esc(r[0])+' '+(r[1]>0?'+':'')+r[1]).join('，')}</p><p class="src">原文：${e.links.map(l=>`<a href="${safe(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])}</a>`).join('、')}</p></div></li>`).join('');
+  $('top').innerHTML=top.map((e,i)=>`<li><b class="n">${i+1}</b><div><h2><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a></h2><p class="meta"><em class="${lv(e)==='必看'?'must':''}">${lv(e)}</em> · 可信度${esc(e.trust)}（${esc(e.trust_why.join('；'))}） · ${esc(NAMES[e.domain])}</p><p class="meta">${when(e)}</p>${e.summary?`<p class="sum">${esc(e.summary)}</p>`:''}${e.denial?`<p class="deny">有不同说法：<a href="${safe(e.denial[1])}" target="_blank" rel="noopener noreferrer">${esc(e.denial[0])}</a>（${esc(e.denial[2])}）</p>`:''}${e.parts.length?`<div class="parts"><p>这件事里的其他进展</p><ul>${e.parts.map(p=>`<li><a href="${safe(p[1])}" target="_blank" rel="noopener noreferrer">${esc(p[0])}</a><small>${esc(p[2])} · ${at(p[3],p[4])}</small></li>`).join('')}</ul></div>`:''}<p class="why">为什么排这里：${why(e).map(r=>esc(r[0])+' '+(r[1]>0?'+':'')+r[1]).join('，')}</p><p class="src">原文：${e.links.map(l=>`<a href="${safe(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])}</a> ${at(l[2],l[3])}`).join('，')}</p></div></li>`).join('');
   $('none').hidden=!!top.length;$('none').textContent='上次看完之后没有新内容。';
   $('end').hidden=!top.length;$('endtxt').textContent=`到底了，共 ${top.length} 件。不够分量的都收在下面。`;
   const left=pool.filter(e=>!top.includes(e)),by={};left.forEach(e=>(by[e.domain]??=[]).push(e));
-  $('folds').innerHTML=Object.keys(NAMES).filter(d=>by[d]).map(d=>`<details><summary>${NAMES[d]}<span>${by[d].length} 件</span></summary><ol>${by[d].slice(0,25).map(e=>`<li><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a><small>${esc(e.links[0][0])} · ${ago(e.time)}</small></li>`).join('')}</ol></details>`).join('');
+  $('folds').innerHTML=Object.keys(NAMES).filter(d=>by[d]).map(d=>`<details><summary>${NAMES[d]}<span>${by[d].length} 件</span></summary><ol>${by[d].slice(0,25).map(e=>`<li><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a><small>${esc(e.links[0][0])} · ${at(e.last,e.last_exact)}</small></li>`).join('')}</ol></details>`).join('');
   $('rest').hidden=!left.length;
   document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===win));
   $('w-since').hidden=!read;
@@ -87,6 +93,8 @@ $('done').addEventListener('click',()=>{read=D.generated_at;save('pin.read',read
   const t=D.runs.map(r=>+new Date(r)),gap=Math.max(0,...t.slice(1).map((x,i)=>x-t[i]))/H,span=(made-t[0])/H;
   $('health').textContent=t.length<2?'运行记录：刚开始。':`运行记录：过去 ${span<48?Math.round(span)+' 小时':Math.round(span/24)+' 天'}更新 ${t.length} 次，最长间隔 ${gap<1?Math.round(gap*60)+' 分钟':gap.toFixed(1)+' 小时'}。`+(D.down.length?`本次没连上：${D.down.join('、')}。`:'')+(D.unrated>20?`还有 ${D.unrated} 件没轮到小模型打分，暂时按规则排，不进前两级。`:'');
 }
+// Keep the minutes true while the page stays open, without losing opened sections.
+setInterval(()=>{if(!document.hidden&&![...document.querySelectorAll('#folds details')].some(d=>d.open))draw()},6e4);
 const opened=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-opened>9e5)location.reload()});
 draw();
