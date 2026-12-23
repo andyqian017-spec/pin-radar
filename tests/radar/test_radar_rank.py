@@ -148,7 +148,7 @@ class ModelRatingTests(unittest.TestCase):
 
     def test_edited_article_keeps_its_first_time(self):
         row = {**item(1, 'cbs_top', 'Dam fails'), 'source_published_at': '2026-12-21T21:30:00Z', 'first_seen_at': '2026-12-21T15:07:00Z'}
-        self.assertEqual(rk.when(row), ('2026-12-21T15:07:00Z', True))
+        self.assertEqual(rk.when(row), ('2026-12-21T15:07:00Z', 'about'))
 
     def test_date_only_is_not_shown_as_a_minute(self):
         row = {**item(1, 'nature_news', 'Cells map'), 'source_published_at': '2026-12-21T00:00:00Z', 'first_seen_at': '2026-12-21T16:12:00Z'}

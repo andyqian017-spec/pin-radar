@@ -92,7 +92,7 @@ def similarity(a: set, b: set, idf: dict) -> float:
     return max(cosine, 0.75 * weight(shared) / min(weight(a), weight(b)))
 
 
-def when(item: dict) -> tuple[str, bool]:
+def when(item: dict) -> tuple[str, bool | str]:
     """When the report came out, and whether that is known to the minute.
 
     Some sites stamp an old article with a new time whenever they edit it, so a
@@ -103,7 +103,8 @@ def when(item: dict) -> tuple[str, bool]:
         return seen, False
     if item['source_id'] in DAY_ONLY or stamp[11:19] == '00:00:00':
         return (seen if seen[:10] == stamp[:10] else min(stamp[:10] + 'T12:00:00Z', seen)), False
-    return min(stamp, seen), True
+    # The first stamp was lost to an edit: the first sighting is up to a quarter hour late.
+    return (seen, 'about') if stamp > seen else (stamp, True)
 
 
 def prepare(item: dict, words: list | None = None) -> dict:
