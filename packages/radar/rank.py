@@ -522,6 +522,8 @@ def developments(group: list[dict], event: dict, vectors: dict, marks: dict) -> 
             continue
         best = max(plain, key=lambda i: (i['lang'] == 'en', i['time']))
         chosen.append(n)
+        if len({i['publisher'] for i in rows}) >= 3:  # a new turn that several outlets report revives the event
+            event['middle'] = max(event['middle'], clock(rows)['middle'])
         found.append([best['title'], best['url'], best['publisher'], best['time'], best['exact'], len({i['publisher'] for i in rows})])
     return sorted(found, key=lambda x: x[3], reverse=True)
 

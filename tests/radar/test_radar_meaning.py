@@ -49,6 +49,15 @@ class MeaningTests(unittest.TestCase):
         self.assertEqual([p[0][:6] for p in out], ['Bridge'])
         self.assertEqual(event['middle'], '2026-12-21T09:00:00Z')
 
+    def test_new_turn_revives_an_old_event(self):
+        def part(n, title, vec, source, hour):
+            return {**row(n, title, hour, source=source), 'publisher': source, 'url': f'https://x.test/{n}', 'time': f'2026-12-21T{hour:02}:00:00Z', 'exact': True}, vec
+        rows = [part(n, f'Congress passes chip bill {n}', [1, 0, 0], s, 3) for n, s in enumerate('abc')]
+        rows += [part(10 + n, f'President doubts he will sign {n}', [0, 1, 0], s, 17) for n, s in enumerate('abc')]
+        event = {'id': '0', 'middle': '2026-12-21T03:00:00Z'}
+        rk.developments([r for r, _ in rows], event, {r['key']: mn.pack(v) for r, v in rows}, {})
+        self.assertEqual(event['middle'], '2026-12-21T17:00:00Z')
+
     def test_two_wikipedia_lines_of_one_day_stay_apart(self):
         rows = [row(1, 'Five people are killed when a bus crashes', source='wiki_current'), row(2, 'Twelve people are killed when a bus crashes', source='wiki_current')]
         self.assertEqual(groups(rows, [[1, 0], [1, 0]]), [['1'], ['2']])
