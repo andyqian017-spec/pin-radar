@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash packages/radar/model.sh
-          python3 lab/combo.py
+          mkdir -p lab/live; B=https://andyqian017-spec.github.io/pin-radar
+          for f in latest.json health.json runs.json judge.json vectors.json; do curl -fsSL -o lab/live/$f "$B/$f?t=$GITHUB_RUN_ID"; done
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab && git commit -qm "lab combo answers" && git push -q
+          git add lab/live && git commit -qm "lab live copy" && git push -q
