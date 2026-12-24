@@ -6,7 +6,7 @@ Ranking: a small open model (Qwen3.5-4B, Apache 2.0, run with llama.cpp on the f
 
 Only headlines, links, times and the short summaries that the feeds publish are kept, for seven days. All rights stay with the sources.
 
-Each event gets an importance level and a support level (which outlets report it, first-hand or not, whether the headline is an accusation or rumour). Outlets with the same headline count once, because they usually print one agency story. An unconfirmed claim never reaches the top level. The support level is not a fact check.
+Each event gets an importance level and a support level (which outlets report it, first-hand or not, whether the headline is an accusation or rumour). Outlets with the same headline count once, because they usually print one agency story. An unconfirmed claim never reaches the top level. In a wide event only the reports of the development in the headline count, not everything written about the affair. What is only being considered ("weighs", "could") never reaches the top level either. The support level is not a fact check.
 
 - Change sources: `packages/radar/feeds.json`
 - Change ranking: `packages/radar/weights.json`
@@ -14,6 +14,11 @@ Each event gets an importance level and a support level (which outlets report it
 - `packages/radar/feature_model.json`: a small classifier trained on 348 hand-labelled headlines; it tells features from news using the same vectors
 - Times: the first known publication time, never later than the first sighting; sources that give only a date are marked as such on the page
 - Read marks live in the reader's browser. A read event returns only after a new development with three outlets (or two and a high rating), or a jump in the death toll. Events shown on several visits and never opened sink.
+- Several events of one affair: the first keeps its place, the next ones move down by up to a fifth
+- `daily.json`: the ten weightiest events of each of the last thirty days
+- Self-check at the foot of the page: how many items of Wikipedia's hand-made list of current events were ranked worth reading, and which were not
+- `packages/radar/static/`: icon, manifest and a small service worker, so the page can sit on a phone's home screen and open without a network
+- The model files (3 GB) are kept in the Actions cache, so they are not downloaded every run
 - Tests: `python3 -m unittest discover -s tests/radar -p 'test_*.py'`
 - Rhythm: `relay.yml` waits in the `half-hour` environment (wait timer 13 minutes), then starts the next run
 - Stop it: Actions → relay → Disable workflow, then the same for radar

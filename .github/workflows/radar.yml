@@ -39,13 +39,22 @@ jobs:
           BASE: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir -p site
-          for f in latest.json health.json runs.json judge.json vectors.json; do
+          for f in latest.json health.json runs.json judge.json vectors.json daily.json; do
             code=$(curl -sSL --retry 4 --retry-all-errors --max-time 30 -o "site/$f" -w '%{http_code}' "$BASE/$f?t=$GITHUB_RUN_ID" || true)
             if [ "$code" = 404 ]; then rm -f "site/$f"; echo "$f: none yet"
             elif [ "$code" != 200 ]; then echo "::error::$f returned $code; keeping the old page"; exit 1; fi
           done
       - name: Collect
         run: python3 packages/radar/collect.py --out site
+      # 3 GB of model files: kept on GitHub's side, so the public model hub is not
+      # asked for them 96 times a day and an outage there does not matter.
+      - uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: |
+            ~/radar-model/*.gguf
+            ~/radar-model/llama.tgz
+          key: model-${{ hashFiles('packages/radar/model.sh') }}
       # A model failure must never stop the news: ranking then uses rules alone.
       - name: Start the small model
         id: model
@@ -60,6 +69,7 @@ jobs:
       - name: Rank and build the page
         run: |
           python3 packages/radar/rank.py --data site --out site/index.html --top 15
+          cp packages/radar/static/* site/
           printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:

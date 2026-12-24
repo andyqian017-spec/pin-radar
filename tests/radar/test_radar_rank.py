@@ -181,6 +181,30 @@ class ModelRatingTests(unittest.TestCase):
         e = rk.build([item(1, 'gnews_top', t, kind='editor', related=rel, publisher='Reuters')], W, NOW, book)[0]
         self.assertEqual(rk.level(e, W), '值得看')
 
+    def test_a_possibility_is_never_must_read(self):
+        t, u = 'President weighing strikes on island', 'President orders strikes on island in May'
+        book = self.book(**{t: (4.9, {'A': 1}), u: (4.9, {'A': 1})})
+        def level_of(title):
+            rows = [item(1, 'npr_news', title, publisher='NPR'), item(2, 'bbc_world', title + ' tonight says aide', publisher='BBC')]
+            return rk.level(rk.build(rows, W, NOW, book)[0], W)
+        self.assertEqual((level_of(t), level_of(u)), ('值得看', '必看'))
+
+    def test_day_page_is_closed_after_a_day_and_does_not_repeat(self):
+        t = 'Generals seize power in the capital'
+        rows = [item(1, 'npr_news', t, publisher='NPR'), item(2, 'bbc_world', t + ' overnight', publisher='BBC')]
+        e = rk.build(rows, W, NOW, self.book(**{t: (4.9, {'A': 1})}))
+        old = {'2026-12-01': [{'title': 'old', 'm': ['x']}]}
+        days = rk.remember(old, e, W, NOW)
+        self.assertEqual((sorted(days), len(days['2026-12-21'])), (['2026-12-01', '2026-12-21'], 1))
+        told = {'2026-12-20': [{'title': t, 'm': [m[:8] for m in e[0]['members']]}]}
+        self.assertNotIn('2026-12-21', rk.remember(told, e, W, NOW))
+
+    def test_self_check_names_what_was_ranked_low(self):
+        rows = [item(1, 'wiki_current', 'Two men are sentenced in Pattaya', kind='editor')]
+        e = rk.build(rows, W, NOW, self.book(**{'Two men are sentenced in Pattaya': (1.5, {})}))
+        out = rk.self_check({'items': rows}, e, W, rk.hours(NOW))
+        self.assertEqual((out['listed'], out['shown'], len(out['low'])), (1, 0, 1))
+
     def test_denial_is_shown(self):
         rows = [item(1, 'bbc_world', 'Serbia arms plant blast blamed on Russia', 10), item(2, 'npr_news', 'Serbia arms plant blast: Russia denies role in blast', 9)]
         self.assertIn('denies', rk.build(rows, W, NOW)[0]['denial'][0])

@@ -1,4 +1,5 @@
 """Offline tests for packages/radar/meaning.py with hand-made vectors."""
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -58,6 +59,24 @@ class MeaningTests(unittest.TestCase):
         rk.developments([r for r, _ in rows], event, {r['key']: mn.pack(v) for r, v in rows}, {})
         self.assertEqual(event['middle'], '2026-12-21T17:00:00Z')
         self.assertEqual([t[1][:9] for t in event['turns'] if t[0] > '2026-12-21T12'], ['President'])
+
+    def test_trust_counts_only_reports_of_the_headline(self):
+        w = json.loads((ROOT / 'packages/radar/weights.json').read_text())
+        names = ['Reuters', 'BBC', 'AP News', 'NPR']
+        base = {'exact': True, 'first_seen_at': '2026-12-21T09:05:00Z', 'url': 'https://x.test/', 'time': '2026-12-21T09:00:00Z'}
+        words = ['Ports attacked by hackers', 'Hospital systems offline after breach', 'Minister blames gangs for wave', 'Agencies shut online services']
+        rows = [{**row(n, t, 9), **base, 'publisher': p} for n, (t, p) in enumerate(zip(words, names))]
+        lead = {**row(9, 'Vendor says calls jumped 3,000%', 9), **base, 'publisher': 'TechCrunch'}
+        event = {'id': '9', 'middle': base['time'], 'trust': '较高', 'trust_why': ['5 家主流媒体各自在报'], 'hold': False}
+        vec = {**{r['key']: mn.pack([1, 0]) for r in rows}, lead['key']: mn.pack([0, 1])}
+        rk.developments(rows + [lead], event, vec, {}, w)
+        self.assertNotEqual(event['trust'], '较高')
+        self.assertTrue(any('整件事有' in x or '没有主流' in x for x in event['trust_why']), event['trust_why'])
+
+    def test_neighbours_are_events_of_one_affair(self):
+        vec = {'a': mn.pack([1, 0]), 'b': mn.pack([.9, .4]), 'c': mn.pack([0, 1])}
+        out = mn.neighbours([['a'], ['b'], ['c']], vec)
+        self.assertEqual([[n for n, _ in x] for x in out], [[1], [0], []])
 
     def test_two_wikipedia_lines_of_one_day_stay_apart(self):
         rows = [row(1, 'Five people are killed when a bus crashes', source='wiki_current'), row(2, 'Twelve people are killed when a bus crashes', source='wiki_current')]

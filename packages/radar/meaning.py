@@ -179,6 +179,17 @@ def feature_scores(items: list[dict], vectors: dict, model: dict) -> list[float]
     return out
 
 
+def neighbours(groups: list[list[str]], vectors: dict, least: float = 0.66) -> list[list[tuple[int, float]]]:
+    """Events about the same affair: likeness of the average vectors."""
+    if not groups:
+        return []
+    size = len(unpack(next(iter(vectors.values()))))
+    centre = np.stack([np.mean([unpack(vectors[k]) for k in g if k in vectors] or [np.zeros(size, np.float32)], axis=0) for g in groups])
+    centre /= np.maximum(np.linalg.norm(centre, axis=1, keepdims=True), 1e-9)
+    like = centre @ centre.T
+    return [[(int(b), float(like[a, b])) for b in np.argsort(-like[a]) if b != a and like[a, b] >= least][:12] for a in range(len(groups))]
+
+
 PART, PART_LARGE, APART = 0.50, 0.46, 0.42
 
 
