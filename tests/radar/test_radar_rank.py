@@ -146,6 +146,76 @@ class ModelRatingTests(unittest.TestCase):
         self.assertEqual(e['title'], news)
         self.assertIn('4.6', str(e['reasons'][0]) + '4.6' * (e['reasons'][0][1] >= 60))
 
+    def test_edited_article_keeps_its_first_time(self):
+        row = {**item(1, 'cbs_top', 'Dam fails'), 'source_published_at': '2026-12-21T21:30:00Z', 'first_seen_at': '2026-12-21T15:07:00Z'}
+        self.assertEqual(rk.when(row), ('2026-12-21T15:07:00Z', 'about'))
+
+    def test_date_only_is_not_shown_as_a_minute(self):
+        row = {**item(1, 'nature_news', 'Cells map'), 'source_published_at': '2026-12-21T00:00:00Z', 'first_seen_at': '2026-12-21T16:12:00Z'}
+        self.assertEqual(rk.when(row), ('2026-12-21T16:12:00Z', False))
+
+    def test_late_follow_up_does_not_make_an_old_story_new(self):
+        t = 'Dam fails in Ecuador valley'
+        rows = [{**item(n, src, f'{t} {x}'), 'source_published_at': f'2026-12-2{d}T10:00:00Z', 'first_seen_at': f'2026-12-2{d}T10:05:00Z'}
+                for n, (src, x, d) in enumerate([('bbc_world', 'overnight', 0), ('npr_news', 'today', 0), ('verge', 'again', 1)])]
+        e = rk.build(rows, W, NOW)[0]
+        self.assertEqual((e['first'][:10], e['time'][:10], e['middle'][:10]), ('2026-12-20', '2026-12-21', '2026-12-20'))
+
+    def test_death_toll_jump_is_a_turn(self):
+        rows = [item(n, src, t, h) for n, (src, t, h) in enumerate([('bbc_world', 'Quake in Peru kills 4', 8), ('npr_news', 'Quake in Peru kills 5', 9), ('verge', 'Quake in Peru kills 60', 14)])]
+        for r in rows:
+            r['first_seen_at'] = r['source_published_at']
+        self.assertEqual([t[1] for t in rk.build(rows, W, NOW)[0]['turns']], ['Quake in Peru kills 60'])
+
+    def test_desk_uses_the_model_but_corrects_ai_firms(self):
+        t, u = 'OpenAI offers firms its newest models', 'NATO sends anti-drone units to Romania'
+        book = {'same': {}, 'marks': {rk.title_key(t): {'imp': 4, 'kind': {'A': 1}, 'topic': {'B': .9}}, rk.title_key(u): {'imp': 4, 'kind': {'A': 1}, 'topic': {'P': .9}}}}
+        out = {e['title']: e['domain'] for e in rk.build([item(1, 'npr_news', t, domain='business'), item(2, 'bbc_world', u, domain='economy_finance')], W, NOW, book)}
+        self.assertEqual(out, {t: 'ai_cs', u: 'world_politics'})
+
+    def test_what_a_dozen_outlets_report_is_not_hidden(self):
+        t = 'Beloved film director dies'
+        outlets = ['Reuters', 'CNN', 'NBC News', 'BBC', 'AP News', 'NPR', 'CBS News', 'ABC News', 'The Guardian', 'The New York Times', 'The Washington Post', 'Bloomberg', 'Al Jazeera', 'CNBC']
+        rel = [{'title': f'{t} {p} {n} own wording here{n}', 'publisher': p} for n, p in enumerate(outlets)]
+        book = {'same': {}, 'marks': {rk.title_key(t): {'imp': 2, 'kind': {}}}}
+        e = rk.build([item(1, 'gnews_top', t, kind='editor', related=rel, publisher='Reuters')], W, NOW, book)[0]
+        self.assertEqual(rk.level(e, W), '值得看')
+
+    def test_a_possibility_is_never_must_read(self):
+        t, u = 'President weighing strikes on island', 'President orders strikes on island in May'
+        book = self.book(**{t: (4.9, {'A': 1}), u: (4.9, {'A': 1})})
+        def level_of(title):
+            rows = [item(1, 'npr_news', title, publisher='NPR'), item(2, 'bbc_world', title + ' tonight says aide', publisher='BBC')]
+            return rk.level(rk.build(rows, W, NOW, book)[0], W)
+        self.assertEqual((level_of(t), level_of(u)), ('值得看', '必看'))
+
+    def test_day_page_is_closed_after_a_day_and_does_not_repeat(self):
+        t = 'Generals seize power in the capital'
+        rows = [item(1, 'npr_news', t, publisher='NPR'), item(2, 'bbc_world', t + ' overnight', publisher='BBC')]
+        e = rk.build(rows, W, NOW, self.book(**{t: (4.9, {'A': 1})}))
+        old = {'2026-12-01': [{'title': 'old', 'm': ['x']}]}
+        days = rk.remember(old, e, W, NOW)
+        self.assertEqual((sorted(days), len(days['2026-12-21'])), (['2026-12-01', '2026-12-21'], 1))
+        told = {'2026-12-20': [{'title': t, 'm': [m[:8] for m in e[0]['members']]}]}
+        self.assertNotIn('2026-12-21', rk.remember(told, e, W, NOW))
+
+    def test_self_check_names_what_was_ranked_low(self):
+        rows = [item(1, 'wiki_current', 'Two men are sentenced in Pattaya', kind='editor')]
+        e = rk.build(rows, W, NOW, self.book(**{'Two men are sentenced in Pattaya': (1.5, {})}))
+        out = rk.self_check({'items': rows}, e, W, rk.hours(NOW))
+        self.assertEqual((out['listed'], out['shown'], len(out['low'])), (1, 0, 1))
+
+    def test_a_line_only_wikipedia_has_stays_low(self):
+        t = 'Five civilians are injured by shelling in one town'
+        alone = rk.build([item(1, 'wiki_current', t, kind='editor')], W, NOW, self.book(**{t: (4.2, {'A': 1})}))[0]
+        both = rk.build([item(1, 'wiki_current', t, kind='editor'), item(2, 'bbc_world', t + ' today', publisher='BBC')], W, NOW, self.book(**{t: (4.2, {'A': 1})}))[0]
+        self.assertLess(alone['points'], both['points'])
+        self.assertTrue(alone['hold'])
+
+    def test_denial_is_shown(self):
+        rows = [item(1, 'bbc_world', 'Serbia arms plant blast blamed on Russia', 10), item(2, 'npr_news', 'Serbia arms plant blast: Russia denies role in blast', 9)]
+        self.assertIn('denies', rk.build(rows, W, NOW)[0]['denial'][0])
+
     def test_factcheck_never_ranks_but_warns(self):
         rows = [item(1, 'snopes', 'Did the mayor ban bicycles in Springfield town?', kind='factcheck'),
                 item(2, 'bbc_world', 'Mayor ban on bicycles in Springfield town begins', publisher='BBC')]

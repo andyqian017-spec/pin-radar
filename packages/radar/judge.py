@@ -4,8 +4,8 @@
 No account, no key, no cost. Each headline is rated once and remembered in
 judge.json. If the model fails, ranking falls back to rules and still publishes.
 
-Four questions, all answered by reading token probabilities, not free text:
-  importance 1-5, kind of statement A-E, news or feature, and "same event?" for likely pairs.
+Five questions, all answered by reading token probabilities, not free text:
+  importance 1-5, kind of statement A-E, news or feature, newspaper desk, and "same event?" for likely pairs.
 A second, smaller model turns each headline into a vector, so meaning.py can group
 reports of one event in any language.
 """
@@ -37,7 +37,7 @@ class Model:
                 'max_tokens': tokens, 'temperature': 0, 'cache_prompt': True,
                 'chat_template_kwargs': {'enable_thinking': False}}
         # One slot per question, so its fixed instructions stay in the cache.
-        body['id_slot'] = self.slots.setdefault(system, len(self.slots) % 4)
+        body['id_slot'] = self.slots.setdefault(system, len(self.slots) % 5)
         if probs:
             body.update(logprobs=True, top_logprobs=20)
         request = urllib.request.Request(self.url + '/v1/chat/completions', json.dumps(body).encode(),
@@ -89,7 +89,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
     vectors = json.loads(vector_path.read_text()) if vector_path.exists() else {}
     today = state['generated_at'][:10]
     now_h = rank.hours(state['generated_at'])
-    done = {'rated': 0, 'embedded': 0, 'compared': 0, 'failed': 0}
+    done = {'rated': 0, 'embedded': 0, 'parts': 0, 'compared': 0, 'failed': 0}
 
     def events() -> list[dict]:
         return rank.build(state['items'], weights, state['generated_at'], book)
@@ -135,11 +135,12 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
             value = sum(int(k) * p for k, p in imp.items())
             kind = model.choose(ask['kind'], user, 'ABCDE') if value >= FOLLOW_UP else {}
             feature = model.choose(ask['feature'], user, 'NF').get('F', 0) if value >= FOLLOW_UP else 0
+            topic = model.choose(ask['topic'], user, ''.join(rank.TOPICS)) if value >= FOLLOW_UP else {}
         except (ValueError, KeyError, OSError):
             done['failed'] += 1
             return
         marks[key] = {'imp': round(value, 2),
-                      'kind': {k: round(p, 2) for k, p in kind.items() if p >= 0.05}, 'feature': round(feature, 2), 'day': today}
+                      'kind': {k: round(p, 2) for k, p in kind.items() if p >= 0.05}, 'feature': round(feature, 2), 'topic': {k: round(p, 2) for k, p in topic.items() if p >= 0.1}, 'day': today}
         done['rated'] += 1
 
     current = events()
@@ -147,8 +148,12 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
     def finished(mark) -> bool:  # marks from an older version lack 'feature'; it only matters for serious news
         return bool(mark) and ('feature' in mark or mark['imp'] < FOLLOW_UP)
 
+    def topicless(e) -> bool:  # marks from an older version
+        mark = marks.get(rank.title_key(e['title']))
+        return e['id'] in shown and bool(mark) and mark['imp'] >= FOLLOW_UP and 'topic' not in mark
+
     shown = {e['id'] for e in sorted(current, key=lambda e: -rank.final_score(e, weights, now_h))[:40]}  # their headline must be rated
-    waiting = [e for e in current if e['rate'] and (e['rated'] < ENOUGH or e['id'] in shown) and not finished(marks.get(rank.title_key(e['title'])))]
+    waiting = [e for e in current if e['rate'] and (e['rated'] < ENOUGH or e['id'] in shown) and (not finished(marks.get(rank.title_key(e['title']))) or topicless(e))]
     # Unknown events first, then new headlines of known events. Alternate between
     # the best by rules and the newest, so quiet but serious news is not left last.
     # 'raw' is the rule score before the cap for unrated events; age counts too.
@@ -182,11 +187,32 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
             for m in e['members']:
                 live[m] = e
         floor = weights['ai']['per_step'] * 1.9
-        for _, a, b in meaning.unsure(items, book['vectors']):
+        top = {e['id'] for e in sorted(events(), key=lambda e: -rank.final_score(e, weights, now_h))[:45]}
+        # Strangers inside wide events of the front page: ask about each part once.
+        by_id = {i['id']: i for i in items}
+        order = {e['id']: n for n, e in enumerate(sorted(events(), key=lambda e: -rank.final_score(e, weights, now_h))[:60])}
+        ask_about = [(order[live[a]['id']], a, b) for a, b in meaning.doubts(items, book['vectors'], same) if a in live and live[a]['id'] in order]
+        tell = lambda n, i: f"{n}: {i['title']}\n   {(i['summary'] or '')[:220]}"
+        for _, a, b in sorted(ask_about):
+            if left() < budget * 0.1 or done['parts'] >= budget / 6:
+                break
+            a, b = by_id[a], by_id[b]
+            try:
+                p = model.choose(ask['same'], tell(1, a) + '\n' + tell(2, b), 'YN').get('Y', 0)
+            except (ValueError, KeyError, OSError):
+                done['failed'] += 1
+                continue
+            same[pair_key(a['key'], b['key'])] = {'p': round(p, 2), 'day': today, 't': [a['title'][:90], b['title'][:90]]}
+            done['parts'] += 1
+        if done['parts']:
+            live = {m: e for e in events() for m in e['members']}
+        for alike, a, b in meaning.unsure(items, book['vectors'], same):
             if left() < 5 or done['compared'] >= 80:
                 break
             a, b = live.get(a), live.get(b)
             if not a or not b or a is b or min(a['points'], b['points']) < floor or not (a['ai'] and b['ai']):
+                continue
+            if alike < meaning.ASK and not (a['id'] in top and b['id'] in top):
                 continue
             key = pair_key(rank.title_key(a['title']), rank.title_key(b['title']))
             if key in same:

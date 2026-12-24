@@ -27,6 +27,8 @@ class Fake:
         self.calls.append((allowed, user))
         if allowed == 'YN':
             return {'Y': 0.95, 'N': 0.05}
+        if allowed.startswith('AEP'):
+            return {'P': 1.0}
         if allowed == 'NF':
             return {'N': 1.0}
         if allowed == 'ABCDE':
@@ -49,6 +51,14 @@ class JudgeTests(unittest.TestCase):
             n = len(model.calls)
             second = self.run_once(rows, model, d)
             self.assertEqual((second['rated'], len(model.calls)), (0, n))
+
+    def test_minor_news_gets_one_question_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            model = Fake()
+            self.run_once([item(1, 'Cake recipe'), item(2, 'Drone attack on market')], model, d)
+            asked = [allowed for allowed, user in model.calls if 'Cake' in user]
+            self.assertEqual(asked, ['12345'])
+            self.assertEqual(len([1 for _, user in model.calls if 'Drone' in user]), 4)
 
     def test_bad_answer_is_skipped_not_guessed(self):
         with tempfile.TemporaryDirectory() as d:

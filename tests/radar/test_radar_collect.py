@@ -61,6 +61,14 @@ class ParseTests(unittest.TestCase):
         self.assertLessEqual(len(rc.clean_text('x ' * 500, rc.SUMMARY_CHARS)), rc.SUMMARY_CHARS)
 
 
+class RetentionTests(unittest.TestCase):
+    def test_old_item_still_listed_keeps_its_first_sighting(self):
+        now = dt.datetime(2026, 12, 21, 22, tzinfo=dt.timezone.utc)
+        old = {'url': 'https://a.test/1', 'source_id': 'a', 'first_seen_at': '2026-12-10T00:00:00Z', 'last_seen_at': '2026-12-21T21:45:00Z', 'source_published_at': '2026-12-10T00:00:00Z'}
+        gone = {**old, 'url': 'https://a.test/2', 'last_seen_at': '2026-12-20T00:00:00Z'}
+        self.assertEqual([i['url'] for i in rc.merge([old, gone], [], now)], ['https://a.test/1'])
+
+
 class NewFormatTests(unittest.TestCase):
     def test_undeclared_prefix_is_tolerated(self):
         raw = b'<rss><channel><item><title>A claim &nbsp; here</title><link>https://a.test/1</link><foo:bar>x</foo:bar></item></channel></rss>'

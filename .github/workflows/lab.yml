@@ -9,11 +9,12 @@ jobs:
   lab:
     if: ${{ github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash packages/radar/model.sh
-          python3 lab/parts.py
+          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
+          BUDGET=800 bash packages/radar/local.sh lab/live
+          BUDGET=300 bash packages/radar/local.sh lab/live
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/parts_out.json && git commit -qm "lab parts" && git push -q
+          git add -A lab/live && git commit -qm "lab full run" && git push -q

@@ -29,9 +29,9 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 MAX_BYTES = 4 * 1024 * 1024
 TIMEOUT = 20
 DEFAULT_MAX_ITEMS = 40
-RETAIN_DAYS = 7
+RETAIN_DAYS = 3.5  # the page shows 72 hours
 STALE_DAYS = 30
-MAX_RETAINED = 4000
+MAX_RETAINED = 9000
 SUMMARY_CHARS = 280
 UA = 'PIN-Radar/0.1 (+personal non-commercial reader; metadata only)'
 TRACKING = re.compile(r'^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$|ref$|cmpid$|ocid$)', re.I)
@@ -318,8 +318,11 @@ def merge(previous: list[dict], fresh: list[dict], now: dt.datetime, known_sourc
             item = {**item, 'age_unknown': True}
         by_url[item['url']] = item
     cutoff = utc_iso(now - dt.timedelta(days=RETAIN_DAYS))
+    # An older item stays while its feed still lists it: dropping it would let the
+    # next run add it back with a new first_seen_at.
+    listed = utc_iso(now - dt.timedelta(hours=6))
     kept = [i for i in by_url.values()
-            if (i.get('source_published_at') or i.get('last_seen_at') or i['first_seen_at']) >= cutoff]
+            if i.get('last_seen_at', '') >= listed or (i.get('source_published_at') or i.get('last_seen_at') or i['first_seen_at']) >= cutoff]
     kept.sort(key=lambda i: (not i.get('age_unknown'), i.get('source_published_at') or i['first_seen_at']), reverse=True)
     return kept[:MAX_RETAINED]
 
