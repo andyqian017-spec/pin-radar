@@ -9,12 +9,11 @@ jobs:
   lab:
     if: ${{ github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
-          BUDGET=800 bash packages/radar/local.sh lab/live
-          BUDGET=300 bash packages/radar/local.sh lab/live
+          mkdir -p lab/live; B=https://andyqian017-spec.github.io/pin-radar
+          for f in latest.json health.json runs.json judge.json vectors.json daily.json index.html; do curl -fsSL -o lab/live/$f "$B/$f?t=$GITHUB_RUN_ID"; done
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add -A lab/live && git commit -qm "lab full run" && git push -q
+          git add lab/live && git commit -qm "lab live copy" && git push -q
