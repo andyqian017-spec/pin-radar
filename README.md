@@ -14,6 +14,10 @@ Each event gets an importance level and a support level (which outlets report it
 - `packages/radar/feature_model.json`: a small classifier trained on 348 hand-labelled headlines; it tells features from news using the same vectors
 - Times: the first known publication time, never later than the first sighting; sources that give only a date are marked as such on the page
 - Read marks live in the reader's browser. A read event returns only after a new development with three outlets (or two and a high rating), or a jump in the death toll. Events shown on several visits and never opened sink.
+- Headline of a large event: the wording that most outlets share, not simply the newest one
+- Strangers in a wide event: the model is asked about each part once; parts it calls another story (under 0.10) become their own event. On 169 hand-labelled parts this took out 82 of 107 strangers and wrongly cut 6 of 62 that belonged
+- A line that only Wikipedia's list has loses points; it needs a second outlet
+- Run it without GitHub: `bash packages/radar/local.sh` (Linux tested; Mac needs `brew install llama.cpp` and is untested). It makes one update and sets up no timer
 - Several events of one affair: the first keeps its place, the next ones move down by up to a fifth
 - `daily.json`: the ten weightiest events of each of the last thirty days
 - Self-check at the foot of the page: how many items of Wikipedia's hand-made list of current events were ranked worth reading, and which were not

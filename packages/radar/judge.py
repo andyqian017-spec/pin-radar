@@ -89,7 +89,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
     vectors = json.loads(vector_path.read_text()) if vector_path.exists() else {}
     today = state['generated_at'][:10]
     now_h = rank.hours(state['generated_at'])
-    done = {'rated': 0, 'embedded': 0, 'compared': 0, 'failed': 0}
+    done = {'rated': 0, 'embedded': 0, 'parts': 0, 'compared': 0, 'failed': 0}
 
     def events() -> list[dict]:
         return rank.build(state['items'], weights, state['generated_at'], book)
@@ -188,7 +188,25 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
                 live[m] = e
         floor = weights['ai']['per_step'] * 1.9
         top = {e['id'] for e in sorted(events(), key=lambda e: -rank.final_score(e, weights, now_h))[:45]}
-        for alike, a, b in meaning.unsure(items, book['vectors']):
+        # Strangers inside wide events of the front page: ask about each part once.
+        by_id = {i['id']: i for i in items}
+        order = {e['id']: n for n, e in enumerate(sorted(events(), key=lambda e: -rank.final_score(e, weights, now_h))[:60])}
+        ask_about = [(order[live[a]['id']], a, b) for a, b in meaning.doubts(items, book['vectors'], same) if a in live and live[a]['id'] in order]
+        tell = lambda n, i: f"{n}: {i['title']}\n   {(i['summary'] or '')[:220]}"
+        for _, a, b in sorted(ask_about):
+            if left() < budget * 0.1 or done['parts'] >= budget / 6:
+                break
+            a, b = by_id[a], by_id[b]
+            try:
+                p = model.choose(ask['same'], tell(1, a) + '\n' + tell(2, b), 'YN').get('Y', 0)
+            except (ValueError, KeyError, OSError):
+                done['failed'] += 1
+                continue
+            same[pair_key(a['key'], b['key'])] = {'p': round(p, 2), 'day': today, 't': [a['title'][:90], b['title'][:90]]}
+            done['parts'] += 1
+        if done['parts']:
+            live = {m: e for e in events() for m in e['members']}
+        for alike, a, b in meaning.unsure(items, book['vectors'], same):
             if left() < 5 or done['compared'] >= 80:
                 break
             a, b = live.get(a), live.get(b)

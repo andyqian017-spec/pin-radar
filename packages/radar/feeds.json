@@ -318,14 +318,6 @@
    "disabled_reason": "stale: newest item 2026-10"
   },
   {
-   "id": "nih_news",
-   "domain": "medicine",
-   "lang": "en",
-   "kind": "official",
-   "url": "https://www.nih.gov/news-releases/feed.xml",
-   "publisher": "NIH"
-  },
-  {
    "id": "gnews_top",
    "domain": "general",
    "lang": "en",

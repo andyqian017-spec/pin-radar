@@ -73,6 +73,32 @@ class MeaningTests(unittest.TestCase):
         self.assertNotEqual(event['trust'], '较高')
         self.assertTrue(any('整件事有' in x or '没有主流' in x for x in event['trust_why']), event['trust_why'])
 
+    def test_a_stranger_is_taken_out_of_a_wide_event(self):
+        rows = [{**row(n, f'Lender agrees loan for country one, report {n}'), 'publisher': p} for n, p in enumerate(['A', 'B', 'C', 'D'])]
+        rows += [{**row(10 + n, f'Lender agrees bailout for country two, note {n}'), 'publisher': p} for n, p in enumerate(['A', 'B'])]
+        vec = {r['key']: mn.pack([1, .0, .02 * n]) for n, r in enumerate(rows[:4])} | {r['key']: mn.pack([.45, .893, .02 * n]) for n, r in enumerate(rows[4:])}
+        small, large = mn.SMALL, mn.LARGE
+        mn.SMALL, mn.LARGE = 0.45, 0.30
+        try:
+            together = mn.group(rows, vec, {}, 0.6, 0.4)
+            self.assertEqual(len(together), 1)
+            asked = mn.doubts(rows, vec, {})
+            self.assertEqual(len(asked), 1)
+            by = {r['id']: r['key'] for r in rows}
+            key = '|'.join(sorted(by[i] for i in asked[0]))
+            self.assertEqual(sorted(len(g) for g in mn.group(rows, vec, {key: {'p': 0.03}}, 0.6, 0.4)), [2, 4])
+            self.assertEqual(len(mn.group(rows, vec, {key: {'p': 0.3}}, 0.6, 0.4)), 1)
+            self.assertEqual(mn.doubts(rows, vec, {key: {'p': 0.3}}), [])
+        finally:
+            mn.SMALL, mn.LARGE = small, large
+
+    def test_headline_is_what_most_outlets_say(self):
+        w = json.loads((ROOT / 'packages/radar/weights.json').read_text())
+        rows = [{**row(n, t, h), 'publisher': p} for n, (t, p, h) in enumerate([
+            ('Actor dies at 96', 'Reuters', 1), ('Famous actor dies aged 96', 'BBC', 2), ('Actor, screen legend, dead at 96', 'AP News', 3), ('He found paradise in a small town', 'NPR', 9)])]
+        vec = {r['key']: mn.pack(v) for r, v in zip(rows, [[1, 0], [1, .1], [1, .15], [.5, .9]])}
+        self.assertIn('96', rk.headline(rows, {}, vec, w, lambda i: False)['title'])
+
     def test_neighbours_are_events_of_one_affair(self):
         vec = {'a': mn.pack([1, 0]), 'b': mn.pack([.9, .4]), 'c': mn.pack([0, 1])}
         out = mn.neighbours([['a'], ['b'], ['c']], vec)

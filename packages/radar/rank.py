@@ -20,6 +20,7 @@ import json
 import math
 import re
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -216,14 +217,17 @@ DEATHS = re.compile(r'\b(\d{1,3}(?:,\d{3})+|\d{1,6})\s+(?:people\s+)?(?:are\s+|w
 MONEY = re.compile(r'\$(\d+(?:\.\d+)?)\s?(million|billion|m|bn|b)\b', re.I)
 
 
+@lru_cache(maxsize=20000)
+def established(name: str, known_outlets: tuple) -> str | None:
+    for known in known_outlets:
+        if re.match(re.escape(known) + r'(\.\w+| News| - .*)?$', name, re.I):
+            return re.sub(r'^the ', '', known.lower())
+    return None
+
+
 def strict_outlets(publishers: set, w: dict) -> set:
-    out = set()
-    for name in publishers:
-        for known in w['strict_outlets']:
-            if re.match(re.escape(known) + r'(\.\w+| News| - .*)?$', name, re.I):
-                out.add(re.sub(r'^the ', '', known.lower()))
-                break
-    return out
+    known = tuple(w['strict_outlets'])
+    return {found for name in publishers if (found := established(name, known))}
 
 
 def independent(items: list[dict], w: dict) -> set:
@@ -302,6 +306,10 @@ def central(items: list[dict]) -> list[dict]:
     return [i for i, x in zip(items, near) if x >= 0.7 * middle]
 
 
+SAME_STORY = 0.82   # likeness of two headlines that say the same thing
+HEAD_FADE_H = 28.0  # hours a headline may be older before one doubling of outlets no longer saves it
+
+
 def feature_of(item: dict, marks: dict) -> float:
     """The language model's doubt plus the headline classifier's; 0.6 and up is a feature."""
     asked = marks.get(item['key'], {}).get('feature')
@@ -361,6 +369,30 @@ def desk(items: list[dict], marks: dict) -> str | None:
     return TOPICS[best]
 
 
+def headline(items: list[dict], marks: dict, vectors: dict, w: dict, bad) -> dict | None:
+    """The headline of a larger event: what most outlets say, in its newest wording.
+
+    Choosing by time alone put 'found paradise in Carmel' above the news of a death."""
+    from meaning import np, unpack
+    rows = [i for i in items if i['key'] in vectors and i['source_kind'] != 'factcheck' and i['source_id'] != 'hn_front' and not bad(i)]
+    rows = [i for i in rows if i['lang'] == 'en'] or rows
+    if len(rows) < 3:
+        return None
+    v = np.stack([unpack(vectors[i['key']]) for i in rows])
+    near = v @ v.T >= SAME_STORY
+    own = [strict_outlets({i['publisher']}, w) for i in rows]
+    count = [len({rows[j]['publisher'] for j in np.where(near[n])[0]}) for n in range(len(rows))]
+    last = max(i['hour'] for i in rows)
+
+    def worth(n):
+        i = rows[n]
+        clean = i['source_kind'] != 'editor' or i['source_id'] in ('techmeme', 'gnews_top')
+        return (math.log2(1 + count[n]) - min(last - i['hour'], 48) / HEAD_FADE_H + 0.5 * bool(own[n]) + 0.4 * (i['source_kind'] in ('official', 'company'))
+                + 0.4 * (i['source_id'] == 'techmeme') + 0.3 * clean + min(marks.get(i['key'], {}).get('imp', 0), 5) * 0.15)
+
+    return rows[max(range(len(rows)), key=worth)]
+
+
 def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     kind_points = {**w['source'], 'factcheck': 0}
     # First-hand source, then Techmeme's edited headline, then the newest report,
@@ -376,6 +408,11 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
                                      i['source_kind'] != 'factcheck', i['source_id'] not in ('hn_front', 'wiki_current'), i['lang'] == 'en',
                                      i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)) + bool(re.search(r'\b(releas|launch|introduc|unveil)', i['title'], re.I)),
                                      hours(i['time'])))
+    if len(items) >= 4 and (judge or {}).get('vectors'):
+        try:
+            lead = headline(items, marks, judge['vectors'], w, lambda i: weak(i) or bool(EXPLAINER.search(i['title'])) or bool(ROUNDUP.search(i['title'])) or feature_of(i, marks) >= 0.6) or lead
+        except ImportError:
+            pass
     domains = Counter(i['domain'] for i in items if i['domain'] not in ('general', 'tech')) or Counter(i['domain'] for i in items)
     domain = desk(items, marks) or (domains.most_common(1)[0][0] if domains else 'general')
     reasons = []
@@ -453,8 +490,12 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
             reasons.append(['像深度报道，不是新事件', -round(min(a['feature'] * (ai['feature'] - 0.35), 15))])
         reasons += [[label, round(points * a['support_factor'])] for label, points in support]
         reasons += [[label, points * 2] for label, points in fixed]
-    if any(i['source_id'] == 'wiki_current' for i in items):
-        reasons.append(['维基百科时事收录', w['ai']['wikipedia']])
+    # Wikipedia editors list much that no feed here carries: five injured in one town. Without
+    # a second outlet their line says little about weight.
+    listed = any(i['source_id'] == 'wiki_current' for i in items)
+    carried = {i['publisher'] for i in items if i['source_id'] != 'wiki_current' and i['source_kind'] != 'factcheck'}
+    if listed:
+        reasons.append(['维基百科时事收录', w['ai']['wikipedia']] if carried else ['只有维基百科收录', w['ai']['wikipedia_alone']])
     reasons = [] if domain == 'factcheck' else [x for x in reasons if x[1]]
     trust, trust_why = credibility(items, publishers, strict, w, ai['claim'] if ai else None)
     # Coverage is no measure of weight, but what a dozen established outlets all report
@@ -463,7 +504,7 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     if ai and len(strict) >= 12 and total < w['levels']['worth'] + 4:
         reasons.append(['12 家以上主流媒体在报，保底', w['levels']['worth'] + 4 - total])
     # Not 必看 yet: an unconfirmed claim, a feature, or a story only one outlet has.
-    backed = len(strict) >= 2 or any(i['source_kind'] == 'official' or i['source_id'] == 'wiki_current' for i in items)
+    backed = len(strict) >= 2 or any(i['source_kind'] == 'official' for i in items) or (listed and bool(carried))
     if not backed and trust != '待证实':
         trust_why.append('等第二家证实')
     if ai and domain != 'factcheck' and (trust == '待证实' or not backed):

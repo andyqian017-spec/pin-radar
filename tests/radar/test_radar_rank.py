@@ -205,6 +205,13 @@ class ModelRatingTests(unittest.TestCase):
         out = rk.self_check({'items': rows}, e, W, rk.hours(NOW))
         self.assertEqual((out['listed'], out['shown'], len(out['low'])), (1, 0, 1))
 
+    def test_a_line_only_wikipedia_has_stays_low(self):
+        t = 'Five civilians are injured by shelling in one town'
+        alone = rk.build([item(1, 'wiki_current', t, kind='editor')], W, NOW, self.book(**{t: (4.2, {'A': 1})}))[0]
+        both = rk.build([item(1, 'wiki_current', t, kind='editor'), item(2, 'bbc_world', t + ' today', publisher='BBC')], W, NOW, self.book(**{t: (4.2, {'A': 1})}))[0]
+        self.assertLess(alone['points'], both['points'])
+        self.assertTrue(alone['hold'])
+
     def test_denial_is_shown(self):
         rows = [item(1, 'bbc_world', 'Serbia arms plant blast blamed on Russia', 10), item(2, 'npr_news', 'Serbia arms plant blast: Russia denies role in blast', 9)]
         self.assertIn('denies', rk.build(rows, W, NOW)[0]['denial'][0])
