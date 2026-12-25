@@ -226,8 +226,15 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
             same[key] = {'p': round(answer.get('Y', 0), 2), 'day': today, 't': [a['title'][:90], b['title'][:90]]}
             done['compared'] += 1
 
+    # Last, with what time is left: Chinese lines for what the page shows first.
+    if hasattr(model, 'chat') and not done['failed'] > 20:
+        import translate
+        begun, share = clock(), budget * 0.35
+        done.update(translate.fill(translate.Translator(model, ask), sorted(events(), key=lambda e: -rank.final_score(e, weights, now_h)), book, rank.title_key, today,
+                                   lambda: min(left() - 5, share - (clock() - begun))))
+
     day_number = lambda d: int(rank.hours(d + 'T00:00:00Z') / 24)
-    for table in (marks, same):
+    for table in (marks, same, book.get('zh', {})):
         for key in [k for k, v in table.items() if day_number(today) - day_number(v['day']) > KEEP_DAYS]:
             del table[key]
     present = {i['key'] for i in items}

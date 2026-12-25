@@ -63,7 +63,8 @@ def main() -> int:
     if not path.exists() and not send(topic, '推送已接通。以后只在有特别重大的新闻时响。', title='情报雷达'):
         return 0  # tried again next time
     for e in chosen(page['events'], sent, now):
-        if not send(topic, f"{e['title']}\n{len(e['publishers'])} 家在报", title='重大新闻', click=e['links'][0][1], priority=4):
+        chinese = page.get('zh', {}).get(e['title'], [''])[0]
+        if not send(topic, (chinese + '\n' if chinese else '') + f"{e['title']}\n{len(e['publishers'])} 家在报", title='重大新闻', click=e['links'][0][1], priority=4):
             break
         sent.append({'id': e['id'], 'day': now.astimezone(ZONE).strftime('%Y-%m-%d'), 'm': [m[0] for m in e['m']]})
     path.write_text(json.dumps(sent[-60:]) + '\n')
