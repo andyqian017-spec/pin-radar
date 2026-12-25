@@ -36,6 +36,16 @@ def chosen(events: list[dict], sent: list[dict], now: dt.datetime) -> list[dict]
     return out[:max(0, A_DAY - len(today))]
 
 
+def send(topic: str, message: str, **more) -> bool:
+    body = json.dumps({'topic': topic, 'message': message, **more}, ensure_ascii=False).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/', body, {'Content-Type': 'application/json'}), timeout=20).read()
+        return True
+    except (OSError, ValueError) as exc:
+        print('phone: failed', type(exc).__name__, getattr(exc, 'code', ''))
+        return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--data', type=Path, required=True)
@@ -50,12 +60,10 @@ def main() -> int:
     text = args.page.read_text()
     page = json.JSONDecoder().raw_decode(text[text.index('const D=') + 8:])[0]
     now = dt.datetime.fromisoformat(page['generated_at'].replace('Z', '+00:00'))
+    if not path.exists() and not send(topic, '推送已接通。以后只在有特别重大的新闻时响。', title='情报雷达'):
+        return 0  # tried again next time
     for e in chosen(page['events'], sent, now):
-        body = json.dumps({'topic': topic, 'title': '重大新闻', 'message': f"{e['title']}\n{len(e['publishers'])} 家在报", 'click': e['links'][0][1], 'priority': 4}, ensure_ascii=False).encode()
-        try:
-            urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/', body, {'Content-Type': 'application/json'}), timeout=20).read()
-        except OSError as exc:
-            print('phone: failed', type(exc).__name__)
+        if not send(topic, f"{e['title']}\n{len(e['publishers'])} 家在报", title='重大新闻', click=e['links'][0][1], priority=4):
             break
         sent.append({'id': e['id'], 'day': now.astimezone(ZONE).strftime('%Y-%m-%d'), 'm': [m[0] for m in e['m']]})
     path.write_text(json.dumps(sent[-60:]) + '\n')

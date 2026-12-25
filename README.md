@@ -1,6 +1,6 @@
 # Radar
 
-A personal news page. Every 15 minutes GitHub Actions reads about seventy public feeds, groups reports of the same event, ranks them, and publishes one page with at most fifteen events on top. No account, no key, no secrets, no cost.
+A personal news page. Every 15 minutes (hourly from midnight to 6 am in California) GitHub Actions reads about seventy public feeds, groups reports of the same event, ranks them, and publishes one page with at most fifteen events on top. No account, no key, no cost.
 
 Ranking: a small open model (Qwen3.5-4B, Apache 2.0, run with llama.cpp on the free runner) reads each headline once and rates its importance, what kind of statement it is, and whether two similar headlines are one event. Rules then add or subtract points. A second small model (bge-m3, MIT) turns headlines into vectors, so reports of one event are grouped by meaning, in any language (`packages/radar/meaning.py`). A story that only one outlet has, with no official source, never reaches the top level. If the models fail, rules alone decide and nothing reaches the top two levels. The model can be wrong.
 
@@ -18,6 +18,7 @@ Each event gets an importance level and a support level (which outlets report it
 - Strangers in a wide event: the model is asked about each part once; parts it calls another story (under 0.10) become their own event. On 169 hand-labelled parts this took out 82 of 107 strangers and wrongly cut 6 of 62 that belonged
 - A line that only Wikipedia's list has loses points; it needs a second outlet
 - Run it without GitHub: `bash packages/radar/local.sh` (Linux tested; Mac needs `brew install llama.cpp` and is untested). It makes one update and sets up no timer
+- Phone message through ntfy.sh, only if the repository secret `NTFY_TOPIC` is set: 90 points or more, five outlets, well supported, first seen within six hours, at most three a day, silent from 10 pm to 7 am. Remove the secret to stop it
 - Several events of one affair: the first keeps its place, the next ones move down by up to a fifth
 - `daily.json`: the ten weightiest events of each of the last thirty days
 - Self-check at the foot of the page: how many items of Wikipedia's hand-made list of current events were ranked worth reading, and which were not

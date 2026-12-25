@@ -1,4 +1,4 @@
-# Keeps the 15-minute rhythm (set by the owner) of the one approved task, because GitHub's own
+# Keeps the 15-minute rhythm, hourly from midnight to 6 am in California (both set by the owner), of the one approved task, because GitHub's own
 # schedule proved unreliable (0 of 7 slots ran on 2026-12-21).
 # The job waits in the "half-hour" environment (its wait timer uses no machine),
 # then starts one radar run and the next relay.
@@ -37,7 +37,8 @@ jobs:
           # From midnight to 6 am in California: one run an hour instead of four.
           hour=$(TZ=America/Los_Angeles date +%H)
           if [ "$hour" -lt 6 ]; then
-            last=$(gh api "repos/$GH_REPO/actions/workflows/radar.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at')
+            last=$(gh api "repos/$GH_REPO/actions/workflows/radar.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at' || true)
+            [ -n "$last" ] || last='1 day ago'
             age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 60 ))
             echo "night: last run $age minutes ago"
             if [ "$age" -lt 55 ]; then exit 0; fi
