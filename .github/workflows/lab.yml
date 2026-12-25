@@ -9,12 +9,21 @@ jobs:
   lab:
     if: ${{ github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -fsSL -o /tmp/index.html "https://andyqian017-spec.github.io/pin-radar/?t=$GITHUB_RUN_ID"
           bash packages/radar/model.sh
+          S=$(find ~/radar-model/bin -name llama-server -type f | head -1); export LD_LIBRARY_PATH=$(dirname $S)
+          cd /tmp
+          for r in tencent/HY-MT1.5-1.8B-GGUF tencent/HY-MT1.5-7B-GGUF; do curl -s https://huggingface.co/api/models/$r | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('id'),d.get('cardData',{}).get('license'),[x['rfilename'] for x in d.get('siblings',[])])"; done
+          curl -fsSL -o hy18.gguf https://huggingface.co/tencent/HY-MT1.5-1.8B-GGUF/resolve/main/HY-MT1.5-1.8B-Q8_0.gguf || true
+          curl -fsSL -o hy7.gguf https://huggingface.co/tencent/HY-MT1.5-7B-GGUF/resolve/main/HY-MT1.5-7B-Q4_K_M.gguf || true
+          ls -la *.gguf
+          nohup $S -m hy18.gguf -c 4096 -np 1 -t 4 --port 8082 > a.log 2>&1 &
+          nohup $S -m hy7.gguf -c 4096 -np 1 -t 4 --port 8083 > b.log 2>&1 &
+          sleep 60; tail -2 a.log b.log
+          cd $GITHUB_WORKSPACE
           python3 lab/zh.py
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
           git add lab/zh_out.json && git commit -qm "lab zh out" && git push -q
