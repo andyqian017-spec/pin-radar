@@ -124,7 +124,8 @@ def prepare(item: dict, words: list | None = None) -> dict:
             item['publisher'] = credit.group(1).strip()
             item['title'] = item['title'][:credit.start()].strip()
         item['summary'] = item['summary'].partition(' — ')[2]  # the part before the dash repeats the headline
-    if 'Google News' in item['summary']:
+    item['summary'] = BOILERPLATE.sub(' ', item['summary']).strip()
+    if 'Google News' in item['summary'] or item['summary'].rstrip('.') in ('Comments', item['title'].rstrip('.')):
         item['summary'] = ''
     if item['source_id'] in MIXED:  # mixed feeds: the headline decides the domain
         hit = next((d['domain'] for d in words or [] if re.search(d['match'], item['title'], re.I)), None)
@@ -306,6 +307,7 @@ def central(items: list[dict]) -> list[dict]:
     return [i for i, x in zip(items, near) if x >= 0.7 * middle]
 
 
+BOILERPLATE = re.compile(r'arXiv:\S+ Announce Type: \S+ Abstract: |Get our breaking news email ?, free app or daily news podcast|This is a breaking news story\.', re.I)
 SAME_STORY = 0.82   # likeness of two headlines that say the same thing
 HEAD_FADE_H = 28.0  # hours a headline may be older before one doubling of outlets no longer saves it
 
@@ -713,7 +715,7 @@ def related(events: list[dict], vectors: dict, w: dict, now_h: float, live: list
         e['near'] = [[top[n]['id'], round(p, 2)] for n, p in near]
 
 
-def remember(days: dict, events: list[dict], w: dict, generated_at: str, zone: str = 'America/Los_Angeles') -> dict:
+def remember(days: dict, events: list[dict], w: dict, generated_at: str, zone: str = 'America/Los_Angeles', zh: dict | None = None) -> dict:
     """The ten weightiest events of each day, so a missed day can be caught up.
     Today and yesterday are still being written; older days are closed."""
     from datetime import datetime, timedelta
@@ -730,12 +732,18 @@ def remember(days: dict, events: list[dict], w: dict, generated_at: str, zone: s
                 continue
             if len(told & set(ids)) * 2 > len(ids):  # the page of an earlier day has it
                 continue
-            rows.append({'title': e['title'], 'url': e['links'][0][1], 'from': e['links'][0][0], 'domain': e['domain'], 'level': level(e, w), 'm': ids[:60]})
+            rows.append({'title': e['title'], 'zh': (zh or {}).get(title_key(e['title']), {}).get('t', ''), 'url': e['links'][0][1], 'from': e['links'][0][0], 'domain': e['domain'], 'level': level(e, w), 'm': ids[:60]})
             if len(rows) == 10:
                 break
         if rows:
             days[day] = rows
     return {d: days[d] for d in sorted(days)[-30:]}
+
+
+def chinese(events: list[dict], zh: dict) -> dict:
+    """Translations by headline, for the headlines the page can show."""
+    titles = {e['title'] for e in events} | {p[0] for e in events for p in e['parts']} | {t[1] for e in events for t in e.get('turns', [])}
+    return {t: [zh[k]['t'], zh[k].get('s', '')] for t in sorted(titles) if (k := title_key(t)) in zh and zh[k]['t']}
 
 
 def self_check(state: dict, events: list[dict], w: dict, now_h: float) -> dict:
@@ -774,7 +782,7 @@ def main(argv=None) -> int:
     runs = [r for r in runs if now_h - hours(r[0]) <= 24 * 14]
     runs_path.write_text(json.dumps(runs) + '\n')
     days_path = args.data / 'daily.json'
-    days = remember(json.loads(days_path.read_text()) if days_path.exists() else {}, events, w, state['generated_at'])
+    days = remember(json.loads(days_path.read_text()) if days_path.exists() else {}, events, w, state['generated_at'], zh=judge.get('zh'))
     days_path.write_text(json.dumps(days, ensure_ascii=False) + '\n')
     check = self_check(state, events, w, now_h)
     print('wikipedia check', check['shown'], 'of', check['listed'])
@@ -787,7 +795,7 @@ def main(argv=None) -> int:
                    'feeds_ok': health['feeds_ok'], 'feeds_total': health['feeds_total'],
                    'runs': [r[0] for r in runs if now_h - hours(r[0]) <= 24 * 7],
                    'down': [f['id'] for f in health['feeds'] if f['status'] == 'error'], 'unrated': sum(e['rate'] and not e['ai'] for e in events), 'check': check,
-                   'days': [[d, [{k: v for k, v in r.items() if k != 'm'} for r in rows]] for d, rows in reversed(days.items())], 'events': events[:400]}
+                   'zh': chinese(events[:400], judge.get('zh', {})), 'days': [[d, [{k: v for k, v in r.items() if k != 'm'} for r in rows]] for d, rows in reversed(days.items())], 'events': events[:400]}
         text = json.dumps(payload, ensure_ascii=False).replace('<', '\\u003c').replace('\u2028', ' ').replace('\u2029', ' ')
         args.out.write_text(args.page.read_text().replace('/*DATA*/null', text))
     print(f'{len(state["items"])} items -> {len(events)} events')
