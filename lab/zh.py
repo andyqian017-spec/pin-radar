@@ -25,7 +25,7 @@ def hy(port):
         return call(f'http://127.0.0.1:{port}',[{'role':'user','content':u}])
     return f
 out=[]
-E={'qwen':qwen,'hy18':hy(8082),'hy7':hy(8083)}
+E={'qwen':qwen,'hy1':hy(8082),'hy2':hy(8083)}
 res={}
 for name,f in E.items():
     t0=time.time();r=[]

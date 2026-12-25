@@ -16,13 +16,16 @@ jobs:
           bash packages/radar/model.sh
           S=$(find ~/radar-model/bin -name llama-server -type f | head -1); export LD_LIBRARY_PATH=$(dirname $S)
           cd /tmp
-          for r in tencent/HY-MT1.5-1.8B-GGUF tencent/HY-MT1.5-7B-GGUF; do curl -s https://huggingface.co/api/models/$r | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('id'),d.get('cardData',{}).get('license'),[x['rfilename'] for x in d.get('siblings',[])])"; done
-          curl -fsSL -o hy18.gguf https://huggingface.co/tencent/HY-MT1.5-1.8B-GGUF/resolve/main/HY-MT1.5-1.8B-Q8_0.gguf || true
-          curl -fsSL -o hy7.gguf https://huggingface.co/tencent/HY-MT1.5-7B-GGUF/resolve/main/HY-MT1.5-7B-Q4_K_M.gguf || true
-          ls -la *.gguf
-          nohup $S -m hy18.gguf -c 4096 -np 1 -t 4 --port 8082 > a.log 2>&1 &
-          nohup $S -m hy7.gguf -c 4096 -np 1 -t 4 --port 8083 > b.log 2>&1 &
-          sleep 60; tail -2 a.log b.log
+          curl -s https://huggingface.co/api/models/tencent/Hy-MT2-1.8B-GGUF | python3 -c "import json,sys;d=json.load(sys.stdin);print('MT2',d.get('cardData'),[x['rfilename'] for x in d.get('siblings',[])])"
+          curl -fsSL https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/raw/main/README.md | grep -iE -A6 "prompt|license|翻译" | head -60 || true
+          curl -fsSL https://huggingface.co/tencent/HY-MT1.5-1.8B-GGUF/raw/main/License.txt | head -c 2500 || true
+          curl -fsSL -o hy1.gguf https://huggingface.co/tencent/HY-MT1.5-1.8B-GGUF/resolve/main/HY-MT1.5-1.8B-Q8_0.gguf
+          F=$(curl -s https://huggingface.co/api/models/tencent/Hy-MT2-1.8B-GGUF | python3 -c "import json,sys;n=[x['rfilename'] for x in json.load(sys.stdin)['siblings'] if x['rfilename'].endswith('.gguf')];print(([x for x in n if 'Q8' in x.upper()] or n)[0])")
+          echo "file $F"; curl -fsSL -o hy2.gguf "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/resolve/main/$F"
+          sha256sum *.gguf; ls -la *.gguf
+          nohup $S -m hy1.gguf -c 4096 -np 1 -t 4 --port 8082 > a.log 2>&1 &
+          nohup $S -m hy2.gguf -c 4096 -np 1 -t 4 --port 8083 > b.log 2>&1 &
+          sleep 30; tail -n 2 a.log; tail -n 4 b.log
           cd $GITHUB_WORKSPACE
           python3 lab/zh.py
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
