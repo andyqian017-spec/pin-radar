@@ -1,0 +1,997 @@
+{
+ "at": "2026-12-26T22:47:29Z",
+ "events": 1508,
+ "feeds": {
+  "hkg_zh": [
+   51,
+   0,
+   0,
+   0,
+   0.14
+  ],
+  "cbs_top": [
+   90,
+   18,
+   0,
+   0,
+   0.23
+  ],
+  "nyt_home": [
+   82,
+   16,
+   0,
+   1,
+   1.02
+  ],
+  "aljazeera": [
+   209,
+   54,
+   6,
+   17,
+   0.4
+  ],
+  "straits_world": [
+   70,
+   28,
+   0,
+   5,
+   4.15
+  ],
+  "gnews_world": [
+   165,
+   42,
+   5,
+   18,
+   6.36
+  ],
+  "guardian_world": [
+   88,
+   16,
+   2,
+   3,
+   0.29
+  ],
+  "hn_front": [
+   192,
+   9,
+   0,
+   2,
+   0.84
+  ],
+  "bbc_world": [
+   55,
+   22,
+   0,
+   3,
+   0.39
+  ],
+  "reuters_world": [
+   49,
+   24,
+   0,
+   6,
+   1.53
+  ],
+  "techcrunch": [
+   13,
+   3,
+   0,
+   0,
+   0.11
+  ],
+  "usgs_quakes": [
+   31,
+   0,
+   0,
+   0,
+   0.48
+  ],
+  "france24": [
+   78,
+   21,
+   1,
+   5,
+   0.31
+  ],
+  "ap_news": [
+   75,
+   18,
+   0,
+   0,
+   1.32
+  ],
+  "gnews_business": [
+   208,
+   23,
+   9,
+   13,
+   6.99
+  ],
+  "axios": [
+   13,
+   3,
+   1,
+   1,
+   31.36
+  ],
+  "abc_top": [
+   53,
+   16,
+   0,
+   0,
+   0.33
+  ],
+  "gnews_health": [
+   75,
+   4,
+   3,
+   3,
+   5.89
+  ],
+  "dw_top": [
+   63,
+   22,
+   0,
+   1,
+   0.26
+  ],
+  "techmeme": [
+   60,
+   14,
+   2,
+   4,
+   0.12
+  ],
+  "gnews_nation": [
+   233,
+   19,
+   2,
+   9,
+   4.76
+  ],
+  "gnews_top": [
+   350,
+   27,
+   2,
+   11,
+   3.81
+  ],
+  "euronews": [
+   38,
+   9,
+   0,
+   1,
+   19.77
+  ],
+  "the_decoder": [
+   10,
+   2,
+   1,
+   1,
+   9.83
+  ],
+  "speedcafe": [
+   9,
+   0,
+   0,
+   0,
+   0.15
+  ],
+  "snopes": [
+   17,
+   0,
+   0,
+   0,
+   0.18
+  ],
+  "gnews_technology": [
+   151,
+   4,
+   0,
+   1,
+   6.25
+  ],
+  "bloomberg_mkt": [
+   92,
+   10,
+   1,
+   4,
+   0.26
+  ],
+  "npr_news": [
+   34,
+   8,
+   0,
+   1,
+   0.19
+  ],
+  "cnbc_top": [
+   19,
+   3,
+   0,
+   1,
+   0.22
+  ],
+  "bleeping": [
+   9,
+   3,
+   0,
+   1,
+   46.93
+  ],
+  "wsj_world": [
+   22,
+   7,
+   0,
+   1,
+   0.21
+  ],
+  "sky_world": [
+   11,
+   5,
+   0,
+   1,
+   2.83
+  ],
+  "ft_home": [
+   38,
+   7,
+   1,
+   1,
+   0.57
+  ],
+  "scmp_china": [
+   29,
+   6,
+   2,
+   3,
+   39.17
+  ],
+  "gnews_science": [
+   65,
+   5,
+   1,
+   3,
+   6.56
+  ],
+  "wiki_current": [
+   47,
+   28,
+   1,
+   0,
+   null
+  ],
+  "pew_research": [
+   1,
+   0,
+   0,
+   0,
+   0.05
+  ],
+  "un_news_en": [
+   8,
+   3,
+   1,
+   0,
+   null
+  ],
+  "scmp_tech": [
+   10,
+   1,
+   0,
+   0,
+   40.36
+  ],
+  "bbc_zh": [
+   23,
+   7,
+   0,
+   0,
+   0.15
+  ],
+  "nasa_news": [
+   4,
+   2,
+   0,
+   1,
+   1.1
+  ],
+  "whitehouse_news": [
+   6,
+   1,
+   0,
+   0,
+   0.38
+  ],
+  "un_news_zh": [
+   7,
+   5,
+   2,
+   0,
+   null
+  ],
+  "arstechnica": [
+   6,
+   0,
+   0,
+   0,
+   0.17
+  ],
+  "arxiv_cs_ai": [
+   50,
+   0,
+   0,
+   0,
+   0.56
+  ],
+  "verge": [
+   8,
+   2,
+   0,
+   0,
+   0.27
+  ],
+  "science_news": [
+   2,
+   1,
+   0,
+   0,
+   null
+  ],
+  "ieee_spectrum": [
+   2,
+   0,
+   0,
+   0,
+   13.16
+  ],
+  "stat_news": [
+   4,
+   1,
+   0,
+   0,
+   0.16
+  ],
+  "leadstories": [
+   5,
+   0,
+   0,
+   0,
+   0.14
+  ],
+  "ecb_press": [
+   1,
+   0,
+   0,
+   0,
+   0.11
+  ]
+ },
+ "bad": [
+  {
+   "id": "fullfact",
+   "domain": "general",
+   "url": "https://fullfact.org/feed/all/",
+   "checked_at": "2026-12-26T22:47:29Z",
+   "status": "error",
+   "error": "NETWORK_URLERROR",
+   "ms": 20117,
+   "failures_in_a_row": 4
+  }
+ ],
+ "near": [
+  [
+   0.875,
+   "Israeli military officer tells class to shoot four-year-old children",
+   "Jerusalem Daily: Israeli officer tells class to shoot Palestinian children",
+   41,
+   28
+  ],
+  [
+   0.788,
+   "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+   "Peru's mudslide death toll rises to more than 70, with scores still missing",
+   61,
+   42
+  ],
+  [
+   0.658,
+   "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people",
+   "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   38,
+   36
+  ],
+  [
+   0.635,
+   "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
+   "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
+   71,
+   61
+  ],
+  [
+   0.62,
+   "DR Congo: Ebola outbreak death toll tops 7,000",
+   "Cars swept away by flash floods in DR Congo amid deadly torrential rains",
+   64,
+   42
+  ],
+  [
+   0.618,
+   "El Nino Rains Push Paraguay River To Record High As Storm Deaths Mount",
+   "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+   75,
+   61
+  ],
+  [
+   0.616,
+   "At least 14 die in retirement home fire in Brazil",
+   "Brazil swelters on Christmas Day as Rio hits its highest heat alert",
+   59,
+   31
+  ],
+  [
+   0.612,
+   "US warship spotted off Cuba as fears of military strike mount",
+   "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten",
+   64,
+   41
+  ],
+  [
+   0.605,
+   "Trump’s Christmas message to Americans reiterates focus on crime",
+   "Christmas coal: Trump signs 100% tariff on anthracite imports, citing national security",
+   39,
+   34
+  ],
+  [
+   0.605,
+   "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   "Coinbase says attackers exploited a bug to steal a \"small amount\" of corporate cash, not customer funds, after an analyst flagged ~$80M in withdrawals",
+   36,
+   33
+  ],
+  [
+   0.604,
+   "Map Shows Where Millions Could Be Hit By Bomb Cyclone Days After Christmas",
+   "2 earthquakes rattle the East Bay on Christmas morning",
+   45,
+   28
+  ],
+  [
+   0.597,
+   "El Nino Rains Push Paraguay River To Record High As Storm Deaths Mount",
+   "Peru's mudslide death toll rises to more than 70, with scores still missing",
+   75,
+   42
+  ],
+  [
+   0.595,
+   "China's central bank vows to maintain financial market stability",
+   "China’s Xi Signals He’ll Press Ahead With Anti-Graft Campaign",
+   34,
+   29
+  ],
+  [
+   0.592,
+   "New York City official sounds alarm about AI-fueled cyberattacks",
+   "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+   42,
+   37
+  ],
+  [
+   0.592,
+   "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people",
+   "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+   38,
+   37
+  ],
+  [
+   0.592,
+   "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference",
+   "China on course for $300bn tax record after crackdown on wealthy",
+   42,
+   33
+  ],
+  [
+   0.589,
+   "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference",
+   "China Plans Controls for Solar, Battery Output Capacity in 2027",
+   42,
+   38
+  ],
+  [
+   0.588,
+   "China on course for $300bn tax record after crackdown on wealthy",
+   "China’s Xi Signals He’ll Press Ahead With Anti-Graft Campaign",
+   33,
+   29
+  ],
+  [
+   0.587,
+   "Trump says he will sign a bill curbing China’s access to advanced US computing chips",
+   "China’s Xi Signals He’ll Press Ahead With Anti-Graft Campaign",
+   35,
+   29
+  ],
+  [
+   0.584,
+   "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference",
+   "Chinese robot lab raises hope of faster cancer drug tests using patients’ own tumour cells",
+   42,
+   27
+  ],
+  [
+   0.583,
+   "Israeli strikes in Gaza kill nine, including child, Hamas media reports a commander killed",
+   "Israeli father says army’s admission it killed his hostage son reopens ‘raw wound’",
+   76,
+   55
+  ],
+  [
+   0.582,
+   "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference",
+   "China’s Xi Signals He’ll Press Ahead With Anti-Graft Campaign",
+   42,
+   29
+  ],
+  [
+   0.579,
+   "Flood warnings announced after one of UK’s warmest Christmas Days on record",
+   "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+   38,
+   35
+  ],
+  [
+   0.578,
+   "Xi urges China’s Politburo to resist ‘corrosive influence’ at year-end meeting",
+   "China’s Xi Signals He’ll Press Ahead With Anti-Graft Campaign",
+   43,
+   29
+  ],
+  [
+   0.575,
+   "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
+   "Ukraine soldiers use ground robot to evacuate four civilians from a front-line village",
+   79,
+   43
+  ],
+  [
+   0.575,
+   "Astronomers Have Detected Radio Signals Coming Directly From an Exoplanet For The First Time",
+   "Scientists Discover ‘Giant Ring’ In Space That Defies the Laws of the Universe",
+   39,
+   30
+  ],
+  [
+   0.573,
+   "Russian LNG Rushes to Make It to EU Before Looming Import Ban",
+   "EU’s Gas-Buffer Depletion Slows With Stocks Back at 2021 Levels",
+   55,
+   32
+  ],
+  [
+   0.573,
+   "China Plans Controls for Solar, Battery Output Capacity in 2027",
+   "New US export controls further dim Nvidia's China outlook; China and Hong Kong sales fell to 8% of revenue in Q1 to Q3 FY 2026, down from 19.2% in FY 2025",
+   38,
+   27
+  ],
+  [
+   0.569,
+   "Filing: Meta spends \"somewhere north of $100M in an annual run rate\" for news content, including an October 2024 deal worth $11.2M/year for \"real-time AI use\"",
+   "AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half",
+   40,
+   39
+  ],
+  [
+   0.568,
+   "Moment landslide crashes down an Indonesian hillside on Christmas Day",
+   "2 earthquakes rattle the East Bay on Christmas morning",
+   49,
+   28
+  ],
+  [
+   0.568,
+   "China Plans Controls for Solar, Battery Output Capacity in 2027",
+   "China on course for $300bn tax record after crackdown on wealthy",
+   38,
+   33
+  ],
+  [
+   0.568,
+   "A South Sudan military helicopter crashes on Christmas Day, killing all 15 aboard",
+   "Moment landslide crashes down an Indonesian hillside on Christmas Day",
+   69,
+   49
+  ],
+  [
+   0.567,
+   "Anger after Israeli officers take selfie with unconscious Palestinian woman",
+   "Jerusalem Daily: Israeli officer tells class to shoot Palestinian children",
+   33,
+   28
+  ],
+  [
+   0.566,
+   "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+   "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   37,
+   36
+  ],
+  [
+   0.565,
+   "Fire engulfs commercial stores in the Philippines as fireworks explode",
+   "Brazil swelters on Christmas Day as Rio hits its highest heat alert",
+   37,
+   31
+  ],
+  [
+   0.564,
+   "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
+   "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+   79,
+   43
+  ],
+  [
+   0.563,
+   "China on course for $300bn tax record after crackdown on wealthy",
+   "China hopes boosting childcare will address looming demographic crisis",
+   33,
+   30
+  ],
+  [
+   0.563,
+   "Avalanche, falling boulder kill seven in Indian Kashmir after heavy snowfall",
+   "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District, Azad Kashmir, Pakistan.",
+   77,
+   37
+  ],
+  [
+   0.562,
+   "Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District, Azad Kashmir, Pakistan.",
+   "A residential building collapses in Asyut, Egypt, killing two people and wounding six more.",
+   37,
+   31
+  ],
+  [
+   0.561,
+   "New Zealand wildfire destroys 16 homes, forces hundreds to evacuate",
+   "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+   50,
+   35
+  ],
+  [
+   0.56,
+   "Poland says Russian drone crashed on its territory",
+   "Ukraine soldiers use ground robot to evacuate four civilians from a front-line village",
+   57,
+   43
+  ],
+  [
+   0.56,
+   "20 women killed in Nigeria stampede during Christmas food distribution",
+   "Fire engulfs commercial stores in the Philippines as fireworks explode",
+   73,
+   37
+  ]
+ ],
+ "big": [
+  [
+   99,
+   "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
+   [
+    "Fragile Christmas truce begins in Ukraine after a day of deadly Russian strikes",
+    "Ukraine: Christmas ceasefire begins after deadly Russian attacks",
+    "Ukraine, Russia Begin Fragile Christmas Truce",
+    "Russia-Ukraine ceasefire begins. History suggests these deals rarely hold",
+    "Russia-Ukraine ceasefire begins. History suggests these deals rarely hold",
+    "Ukraine: The Christmas truce takes effect after days of intense strikes",
+    "Christmas truce takes effect in war-weary Ukraine",
+    "Ukraine-Russia Christmas ceasefire takes effect, despite deadly parting shot from Russia",
+    "Christmas: What do Ukrainians and Russians think about the truce?",
+    "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+    "Could the Christmas truce between Russian and Ukraine lead to a longer ceasefire?",
+    "'We wish it could last longer' - Ukrainians enjoy calm during ceasefire",
+    "Ukrainians fear renewed attacks as Christmas ceasefire ends",
+    "Ukraine, Russia say Christmas truce largely holding despite violations reported by both sides",
+    "Ukraine-Russia ceasefire largely holding despite accusations from both sides of frontline violations",
+    "Ukraine: Christmas ceasefire largely holding despite minor violations",
+    "Russia says ceasefire holding as both sides report thousands of violations",
+    "Ukraine, Russia both allege Christmas ceasefire violations as truce begins",
+    "Two-day Ukraine-Russia ceasefire begins - as both sides warn they will 'respond' to violations",
+    "Ukraine: 48-hour Christmas ceasefire with Russia comes to an end",
+    "Russia and Ukraine largely observe holiday ceasefire",
+    "Ukraine: Zelenskyy, Putin say Christmas ceasefire is holding",
+    "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+    "Live: Putin says Christmas truce with Ukraine broadly ‘observed by both sides’",
+    "Ukraine’s Zelenskyy calls for truce extension as Russia reports violations",
+    "Ukraine’s Zelenskyy calls for truce extension as Russia reports violations",
+    "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+    "Ukraine war: Kyiv and European allies call for extending two-day truce",
+    "Ukraine war: Kyiv and European allies call for extending two-day truce",
+    "Ukraine war: Kyiv, Europe call on Russia to extend ceasefire",
+    "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
+    "Kremlin dismisses calls to extend 48-hour Ukraine truce",
+    "Ukraine: Is there any chance of an extension to the ceasefire?",
+    "US military says no major long-range attacks reported during Ukraine ceasefire",
+    "US military says no major long-range attacks reported during Ukraine ceasefire",
+    "Russia and Ukraine ceasefire ends with accusations of breaches but no major strikes",
+    "As Christmas ceasefire holds, a look at where the Ukraine war stands",
+    "Christmas Truce in Ukraine Mostly Holds, So Far",
+    "Russia has violated Christmas ceasefire but most parts are ‘calm’, says Zelenskyy – as it happened",
+    "Zelenskyy condemns Russian strikes ahead of Christmas ceasefire",
+    "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+    "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+    "Ukraine and Russia accuse each other of violating U.S.-brokered Christmas ceasefire",
+    "Ukraine and Russia accuse each other of violating holiday truce",
+    "Russia and Ukraine swap accusations over Christmas ceasefire",
+    "Ukraine and Russia trade blame over violations as Christmas truce begins",
+    "Ukraine and Russia trade blame over violations as Christmas truce begins",
+    "Russia, Ukraine trade blame over drone strikes violating Christmas ceasefire",
+    "Kyiv, Moscow trade blame over ceasefire violations",
+    "Russian attack kills 2 as Moscow and Kyiv trade accusations of Christmas truce violations",
+    "Russian attack kills 2 amid accusations of Christmas truce violations",
+    "Russian attack kills 2 as Moscow, Kyiv trade accusations of truce violations",
+    "Massive Russian strikes across Ukraine kill at least 17 before Christmas ceasefire begins",
+    "Russia hits Kyiv with missiles after Christmas truce ends",
+    "Russia hits Kyiv with missiles after Christmas truce ends",
+    "Ukraine: Russian missiles hit Kyiv as Christmas truce ends",
+    "Russia attacks Kyiv with missiles after ceasefire ends, mayor says",
+    "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
+    "Kyiv attacked by missiles as Christmas ceasefire ends",
+    "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says"
+   ]
+  ],
+  [
+   61,
+   "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+   [
+    "Sydney records coldest Christmas in 14 years",
+    "Major winter storm disrupts US Christmas travel as hundereds of flights cancelled",
+    "Major winter storm disrupts US Christmas travel as hundereds of flights cancelled",
+    "Potent US Christmas storm knocks out power and disrupts travel",
+    "US weather grinch disrupts Christmas travel for many",
+    "Major cross-country Christmas storm snarling holiday travel plans for millions",
+    "Winter storm hinders travel with snow, rain, flooding",
+    "Christmas travel disrupted as storms, floods hit US: What’s the latest?",
+    "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
+    "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
+    "Storms are still disrupting travel as the holidays provide no break from winter’s grasp",
+    "US storm continues to disrupt holiday travel",
+    "Hazardous winter storm system disrupts holiday travel",
+    "US: Snowstorms, heavy rain and fierce winds sweep across the country, disrupting holiday travel",
+    "Heavy rain and snow disrupt holiday air travel across the eastern US",
+    "Snow storms, severe winds and heavy rain across US upend Christmas Day plans for millions",
+    "Holiday travellers face delays as storms sweep across US",
+    "Wind, snow sparks holiday travel chaos across the US",
+    "Storms spark US holiday travel chaos",
+    "Hundreds of flights cancelled as wretched US weather sparks holiday travel chaos",
+    "Winter storm leaves damage, flooding and a \"bumpy ride\" for holiday travelers",
+    "Winter storm leaves damage, floods and a \"bumpy ride\" for travelers",
+    "Winter storm barrels across U.S. ahead of the holidays: Damage, travel impact and forecast",
+    "Photos show flooding and travel disruption as powerful winter storms batter the Northeast over Christmas",
+    "Christmas Eve storm brings flight delays to Burlington International airport",
+    "Christmas Eve storms bring flight chaos and flood warnings to US",
+    "Live updates as powerful Christmas Eve storm brings downpours, damaging winds",
+    "Live updates as powerful Christmas Eve storm brings downpours, damaging winds",
+    "Christmas chaos: Winter storms delay more than 4,000 flights. Live updates",
+    "The weather outside is frightful: Christmas Eve travelers face delayed flights and flooded roads",
+    "Thousands of flights disrupted, power cut due to US storms: The latest",
+    "Flights canceled and thousands without power as storms stretch into Christmas Day",
+    "Winter storm brings flooding and power outages to Northeast, disrupts thousands of flights nationwide",
+    "Track live: Tens of thousands lose power as Christmas storm batters Maine",
+    "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+    "Raging storm leaves more than 250,000 US homes powerless before Christmas",
+    "Heavy rain soaks NYC on Christmas Eve, floods subways and roads",
+    "Christmas Eve dampener as NYC gets drenched with rain and 50 mph winds, coastal flood warnings issued",
+    "Wettest. Christmas. Eve. Ever: NYC shatters rainfall record",
+    "Christmas Eve storm live updates: NYC marks wettest Christmas Eve on record as heavy wind, rain pummel the Big Apple",
+    "Flights resume at NYC and NJ airports as holiday travelers slog through storm",
+    "NYC Flights Disrupted as Holiday Storm Snarls Northeast Travel",
+    "JFK, LaGuardia and Newark airports hit with ground stops as Christmas Eve storm sparks NYC travel chaos",
+    "Christmas Eve Storm on the East Coast Makes Canceled Plans Pile Up",
+    "Christmas Eve Storm on the East Coast Makes Canceled Plans Pile Up",
+    "East Coast storm may become bomb cyclone with winds, flooding",
+    "Travel disruptions continue amid wet, stormy weather",
+    "Stormy Weather",
+    "Wicked winter weather freezes some holiday plans",
+    "Weekend pause in violent storms as skies reload for early week impact on East and West coasts",
+    "Powerful storm heads towards the Northeast this weekend",
+    "More wild weather on way for Australia’s south-east as Queensland braces for cyclone",
+    "‘People should stay well away’: strong winds, dangerous surf and high tides usher in a wet Christmas for south-east Australia",
+    "Christmas Eve: A Windy Warm-Up, Then a Chance for Snow Tonight & Friday",
+    "Strong, Unusually Warm Storm Lashes Northeastern US",
+    "Michigan Weather: Snow squalls possible, dangerous travel conditions on Christmas Eve",
+    "Rain, downpours possible today before Christmas turns sunny",
+    "PSE warns possible multi-day power outages as another powerful storm approaches Western Washington",
+    "Risk of river flooding increases during, after Christmas Eve storm in NH",
+    "Cross-country storm clears out, but Great Lakes and West Coast see new weather woes"
+   ]
+  ],
+  [
+   55,
+   "Trump says he will sign a bill curbing China’s access to advanced US computing chips",
+   [
+    "Trump says he will sign bill cracking down on chip exports",
+    "Trump says he’ll sign bill restricting export of advanced chips",
+    "Trump says he'll sign bill to tighten AI chip export restrictions",
+    "Trump Says He’ll Sign Chip Export Bill. China Warns of ‘Countermeasures’",
+    "Trump says he’ll sign sweeping chip bills as China vows ‘resolute countermeasures’",
+    "Trump plans to sign sweeping AI chip export bill as China threatens countermeasures",
+    "Trump says he'll sign sweeping AI chips export bill: Report",
+    "Trump says he’ll sign chip export bill, but ‘details’ are up to him",
+    "Trump says he'll sign chips export bill after announcing extension of trade truce with China",
+    "Trump says he'll sign bill restricting chip exports to China; Pentagon weighs action in Cuba",
+    "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
+    "China accuses US of ‘weaponising’ trade as Trump to sign chip export bill",
+    "Trump set to sign bill seeking AI chip curbs on China: What we know",
+    "Trump set to sign bill seeking AI chip curbs on China: What we know",
+    "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+    "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+    "Can the US block China’s access to AI chips?",
+    "Trump says he will approve crackdown on Chinese access to advanced AI chips",
+    "What has Trump said on bill passed by Congress to restrict China's access to AI chips?",
+    "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+    "Trump says he will sign a bill curbing China’s access to advanced US computing chips",
+    "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+    "Trump says he will sign export control bill despite reservations",
+    "Trump will sign sweeping export controls bill despite reservations",
+    "Trump Says He Will Sign AI Chip Exports Control Bill Despite His Reservations",
+    "Trump will sign AI chip export control bill despite misgivings",
+    "Trump says he will sign export controls bill into law",
+    "Trump says he will sign export controls bill into law",
+    "Trump says he'll sign chip export control bill that Congress passed unanimously",
+    "President Trump says he will sign the chip export controls bill that Congress passed unanimously, despite his view that it \"can cause lots of problems\"",
+    "China threatens \"resolute countermeasures\" if Trump signs the chip controls bill; Trump earlier played down risks, saying \"China and I have a good relationship\"",
+    "\"I'm Going to Sign It\": Trump Folds on the China Chip Bill He Said Was Crashing Chip Stocks",
+    "Trump Will Reluctantly Sign Chip-Export Bill",
+    "Trump Won’t Veto Congress’s AI Chip Bill. Now China Is Warning of Economic “Chaos.”",
+    "Trump says he won’t veto legislation restricting AI chip exports",
+    "China warns of global supply chain chaos if Trump implements chip export control bill",
+    "China warns of global supply chain chaos if Trump implements chip export control bill",
+    "China warns of \"chaos\" if Trump signs chip exports bill",
+    "Supply chain ‘chaos’: China warns US against signing export bill",
+    "Supply chain ‘chaos’: China warns US against signing export bill",
+    "China warns of global economic chaos over US chip law",
+    "US chip controls would cause ‘massive shocks’ to supply chains, warns China",
+    "特朗普擬簽署晶片出口管制法案，中國警告將引發全球經濟混亂",
+    "Chip export restrictions could trigger trade war and rattle stocks, Trump warns",
+    "Trump signals selective China chip curbs, Beijing vows to retaliate",
+    "Rare-Earth Stocks Rebound as Trump Vows to Sign Chip Curbs Bill",
+    "US lawmakers are preparing bipartisan chip bills for 2027 despite Trump's warnings they could cause a trade war and China's threats to cut off rare earths",
+    "China pledges retaliatory measures if U.S. enacts chip export bill",
+    "Wall Street higher, dollar dips as Trump to sign chip crackdown",
+    "Congress pressing forward on more chips bills, veto or not",
+    "Paul Krugman Says Trump Left Congress No Choice On China Chip Exports — ‘Can’t Be Trusted’",
+    "China Says US Chip Curbs Will Backfire, Spurring Breakthroughs",
+    "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
+    "'Xi Holds All the Cards': Steve Hanke Says Trump Knows US 'Would Lose a Trade War With China' Over Chip Export Bill",
+    "New US chip export controls could delay Xi Jinping's strategy of world domination via techno-industrial supremacy, lowering the risk of a Taiwan invasion"
+   ]
+  ],
+  [
+   46,
+   "US warship spotted off Cuba as fears of military strike mount",
+   [
+    "US warship spotted off the coast of Cuba amid mounting tensions",
+    "US warship spotted off Cuban coast",
+    "US warship spotted near Cuba as military tensions escalate",
+    "US warship spotted off Cuban coast as fears of strike grow",
+    "US warship spotted off Cuban coast as fears of a strike grow",
+    "US warship spotted off Cuba as fears of military strike mount",
+    "US warship spotted off Cuba as fears of military strike mount",
+    "US warship spotted off Cuba as fears of military strike mount",
+    "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+    "U.S. warship spotted near Cuba as Trump weighs military action",
+    "US Navy warship spotted near Cuba",
+    "US warship seen near Cuba after Trump’s latest threat: What we know so far",
+    "US warship seen near Cuba after Trump’s latest threat: What we know so far",
+    "Trump refuses to rule out military action against Cuba",
+    "Trump refuses to rule out US military action against Cuba amid escalating tensions",
+    "Trump doesn't rule out US military action against Cuba",
+    "Democrats say they will oppose any US military action in Cuba",
+    "US lawmakers increasingly warn Trump against taking military action in Cuba",
+    "US lawmakers increasingly warn Trump against taking military action in Cuba",
+    "Lawmakers warn against military action in Cuba",
+    "Trump to decide on Cuba intervention in the 'next couple of weeks'",
+    "Trump says ‘we’ll figure out’ over the next few weeks whether to take military action against Cuba",
+    "Cuba on edge as rumors of potential US military action rattle island",
+    "Why talk of US military action against Cuba is growing",
+    "Pentagon deliberates Cuba military options as signs of action multiply",
+    "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state'",
+    "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state'",
+    "Trump says Rubio talks to Cuba ‘a lot’, calls island a ‘failed nation’",
+    "China says US should ‘cease threats of force’ against Cuba",
+    "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
+    "China says US must ‘stop threatening Cuba’",
+    "Cuba Is Bracing for Possible U.S. Strike With Air-Raid Sirens and School Drills",
+    "Cuba Is Bracing for Possible U.S. Strike With Air-Raid Sirens and School Drills",
+    "Cuba braces for possible US military strike with air-raid drills, school exercises",
+    "Cuba's U.N. ambassador says they're ready to face U.S. military threat",
+    "Cuba's U.N. ambassador says they're ready to face any military threat from U.S.",
+    "Cuban U.N. ambassador on potential U.S. operation: \"Cuba is ready\"",
+    "Cuban ambassador on talks with U.S., potential military action",
+    "Trump Is Weighing Military Strikes in Cuba as Top Advisers Urge Caution",
+    "Trump Is Weighing Military Strikes in Cuba as Top Advisers Urge Caution",
+    "Trump Weighs Military Force in Cuba as Top Advisers Warn of Risks",
+    "Why are tensions high between the US and Cuba right now?",
+    "US military repositions key aircraft near Cuba: AFP analysis",
+    "Live updates: Bipartisan lawmakers weigh in on looming conflict with Cuba",
+    "Trump aides ramp up Cuba rhetoric as U.S. calls military movement routine",
+    "As the US threatens Cuba, what are the possible scenarios?"
+   ]
+  ],
+  [
+   31,
+   "US, China extend trade truce by six months amid AI chip tensions",
+   [
+    "U.S. and China agree to extend their trade truce for 6 months",
+    "U.S. and China agree to extend their trade truce for 6 months",
+    "US and China extend trade truce by 6 months",
+    "US and China agree to extend trade truce by six months",
+    "US and China Agree to Extend Trade Truce",
+    "US, China agree to extend trade truce for another 6 months, Trump says",
+    "US, China agree to extend trade truce for six months despite chip tensions",
+    "US, China extend trade truce by six months amid AI chip tensions",
+    "US and China extend trade truce until July 2027 despite tensions over chip restrictions",
+    "US and China extend trade truce by six months, freezing tariffs until July",
+    "The US and China extend their 2025 trade truce, which caps tariffs and maintains supplies of rare earths and other minerals to the US, by six months to July 10",
+    "Trump extends China trade truce by 6 months as he weighs chip export curbs",
+    "Trump administration extends China trade truce",
+    "美中同意貿易休戰期再延六個月",
+    "EM Stocks, Currencies Gain as US-China Trade Truce Extended",
+    "US Says China Trade Truce Extended for Six Months",
+    "US & China Agree to Extend Trade Truce, US Diesel Falls Below $5 a Gallon",
+    "S&P 500 Set for Second Weekly Gain; US, China Extend Trade Truce; US Diesel Falls Below $5/Gallon",
+    "China Extends US Trade Truce, Delaying Showdown Over Chips",
+    "China urges US not to implement chip bill, confirms trade truce extension",
+    "Stock futures higher as chips stocks, trade deal extension bolster year-end rally: Live updates",
+    "Stocks edge higher following US-China trade truce extension",
+    "Trade Truce Helps Extend Stock Rally",
+    "Rare earth stocks sink as US-China trade truce extension eases worries of global supply",
+    "Asia rare earth stocks fall as U.S.-China trade truce extension eases supply fears",
+    "Shares advance on US-China trade truce extension and oil prices fall",
+    "Soy Steady as Market Weighs Extension of US-China Trade Truce",
+    "US-China Trade Truce, Tech Rally Lift Sentiment",
+    "Exclusive | How the US-China trade truce came close to unravelling",
+    "Stocks get Christmas lift from US-China trade truce, dollar firm",
+    "‘Very difficult’ Miami talks – and the US-China trade truce that nearly unravelled"
+   ]
+  ],
+  [
+   29,
+   "Finnish president says downed object was likely a Russian cruise missile",
+   [
+    "Finland says downed object was probably a Russian cruise missile",
+    "Finland Says Downed Object Was ‘Likely’ a Russian Cruise Missile",
+    "Finland downed suspected Russian cruise missile, Stubb says",
+    "Finnish president says downed object was likely a Russian cruise missile",
+    "Finnish president says downed object was likely a Russian cruise missile",
+    "Finnish president says downed object was likely a Russian missile",
+    "Finnish president: Object shot down in Finnish airspace ‘highly likely’ Russian cruise missile",
+    "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
+    "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
+    "Finland says object shot down was ‘highly likely’ Russian missile, reports new airspace violation",
+    "Object shot down by Finland \"highly likely\" a Russian cruise missile",
+    "Finland says it shot down a Russian cruise missile that violated its airspace",
+    "Finland says it likely shot down an armed Russian cruise missile",
+    "Finland says it likely shot down an armed Russian cruise missile",
+    "Finland Says Missile It Shot Down Dec. 23 Was Likely Russian",
+    "Finland Says Missile It Shot Down Dec. 23 Was Likely Russian",
+    "UK expresses solidarity with Finland after president says object was shot down in its airspace",
+    "Nato to bolster defences after suspected Russian missile shot down over Finland",
+    "EU and NATO rally behind Finland after it shot down Russian missile",
+    "Suspected Russian plane near Porvoo",
+    "Finland reports new suspected Russian plane violation after protest over downed missile",
+    "Finland shoots down flying object, probes suspected airspace violation",
+    "Finland shoots down flying object, probes suspected airspace violation",
+    "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+    "Finland summons Russian ambassador after 'serious and exceptional' violation of country's airspace",
+    "Finland determines how long Russian aircraft violated its airspace",
+    "Finland Says Russia Has Violated Its Airspace a Second Time This Week",
+    "One Flipped Bit Sent Russian Missile into Finland",
+    "Finland shoots down mystery object — and social media users hope it wasn’t Santa"
+   ]
+  ]
+ ]
+}
