@@ -13,6 +13,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 lab/feeds_try.py
+          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
+          mkdir -p site; for f in latest.json health.json runs.json judge.json vectors.json daily.json; do curl -sSL --retry 3 -o site/$f "https://andyqian017-spec.github.io/pin-radar/$f?t=$GITHUB_RUN_ID"; done
+          python3 packages/radar/collect.py --out site | tail -5
+          bash packages/radar/model.sh
+          time python3 packages/radar/judge.py --data site --budget 800 | tee lab/full_judge.txt
+          python3 packages/radar/rank.py --data site --out site/index.html --top 5
+          python3 lab/top.py site/index.html 70 > lab/full_top.txt
+          python3 - <<'E' > lab/full_info.txt
+          import json
+          h=json.load(open('site/health.json')); print([ (f['id'],f.get('error'),f['status']) for f in h['feeds'] if f['status']!='ok'])
+          L=json.load(open('site/latest.json')); L=L if isinstance(L,list) else L['items']
+          for s in ('nature_news','axios','scmp_tech','scmp_china','bleeping','the_decoder','ap_news'):
+              r=[x for x in L if x['source_id']==s]; print('##',s,len(r)); [print('  ',x['source_published_at'],x['title'][:110]) for x in r[:25]]
+          z=json.load(open('site/judge.json'))['zh']; print('zh',len(z),'dropped',sum(not v['t'] for v in z.values()),'new round',sum(v.get('v')==2 for v in z.values()))
+          E
+          cp site/index.html lab/full_index.html
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/feeds_try.json && git commit -qm "lab feeds" && git push -q
+          git add lab/full_* && git commit -qm "lab full" && git push -q

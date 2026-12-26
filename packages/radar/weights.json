@@ -58,7 +58,7 @@
    "domains": [
     "ai_cs"
    ],
-   "match": "(^|\\b(introduc\\w*|launch\\w*|releas\\w*|unveil\\w*|announc\\w*|debut\\w*)\\b[^.]{0,40})(open[- ]?ai\\S* )?(gpt|claude|gemini|llama|grok|qwen|deepseek|mistral|kimi|muse|lyria|sora|veo|opus|sonnet)[- ]?([a-z]+ ){0,2}v?\\d"
+   "match": "(^|\\b(introduc\\w*|launch\\w*|releas\\w*|unveil\\w*|announc\\w*|debut\\w*)\\b[^.]{0,40})(open[- ]?ai\\S* )?(gpt|claude|gemini|llama|grok|qwen|deepseek|mistral|kimi|glm|hy|hunyuan|minimax|ernie|doubao|seed|gemma|nemotron|phi|nova|muse|lyria|sora|veo|opus|sonnet)[- ]?([a-z]+ ){0,2}v?\\d"
   },
   {
    "id": "rate_decision",
@@ -189,7 +189,7 @@
   }
  ],
  "strict_outlets": [
-  "Reuters",
+  "South China Morning Post", "BleepingComputer", "Reuters",
   "AP News",
   "Associated Press",
   "AFP",

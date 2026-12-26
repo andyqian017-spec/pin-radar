@@ -42,7 +42,7 @@ SAME = {alias: main for main, aliases in {
 TECHMEME_CREDIT = re.compile(r'\s*\((?:[^()]*/)?([^()/]+)\)\s*$')
 MODEL = re.compile(r'\b(gpt|opus|sonnet|haiku|fable|gemini|llama|grok|qwen|deepseek|mistral|kimi|muse|lyria|sora|veo)[ -]?v?(\d+(?:\.\d+)?)\b', re.I)
 OUTBREAK = re.compile(r'\b(mers|sars|ebola|marburg|mpox|nipah|h5n1|h7n9)\b', re.I)  # rare enough to name one event
-MIXED = {'gnews_technology', 'gnews_business', 'gnews_top', 'techmeme', 'hn_front', 'verge', 'techcrunch', 'arstechnica', 'npr_news', 'cnbc_top'}
+MIXED = {'gnews_technology', 'gnews_business', 'gnews_top', 'techmeme', 'hn_front', 'verge', 'techcrunch', 'arstechnica', 'npr_news', 'cnbc_top', 'axios', 'scmp_tech', 'bleeping', 'the_decoder'}
 CJK = re.compile(r'[\u4e00-\u9fff]')
 
 
@@ -313,6 +313,7 @@ def central(items: list[dict]) -> list[dict]:
 
 BOILERPLATE = re.compile(r'arXiv:\S+ Announce Type: \S+ Abstract: |Get our breaking news email ?, free app or daily news podcast|This is a breaking news story\.', re.I)
 ALONE_H = 4
+RELEASED = re.compile(r'\b(releas|launch|introduc|unveil|open[- ]?(weight|source)|weights)', re.I)
 PROGRAMME = re.compile(r'^\d{1,2}/\d{1,2}: ')  # "12/26: CBS Saturday Morning": a broadcast, not news
 SAME_STORY = 0.82   # likeness of two headlines that say the same thing
 UNREAD = -0.4      # a headline the model has not seen yet may be a feature
@@ -523,7 +524,8 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None, now_h: fl
         reasons.append(['还没证实', -8] if trust == '待证实' else ['只有一家在报', -3])
         if len(strict) < 2 and waited >= ALONE_H and not any(i['source_kind'] in ('official', 'company') for i in items):
             reasons.append([f'{ALONE_H} 小时没有第二家跟进', -7])
-        if not strict and all(i['source_id'] == 'hn_front' for i in items):
+        shipped = re.search(w['rules'][0]['match'], lead['title'], re.I) and (len(lead['title'].split()) <= 5 or RELEASED.search(lead['title']))
+        if not strict and not shipped and all(i['source_id'] == 'hn_front' for i in items):
             over = sum(p for _, p in reasons) - (w['levels']['worth'] - 1)
             if over > 0:
                 reasons.append(['只在 Hacker News 上，不进“值得看”', -over])
