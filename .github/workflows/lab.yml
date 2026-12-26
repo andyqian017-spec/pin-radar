@@ -13,9 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
-          mkdir -p site; for f in index.html latest.json health.json runs.json judge.json vectors.json daily.json; do curl -sSL --retry 3 -o site/$f "https://andyqian017-spec.github.io/pin-radar/$f?t=$GITHUB_RUN_ID"; done
-          python3 lab/audit.py
-          cp site/index.html lab/full_index.html; cp site/daily.json lab/daily.json
+          bash packages/radar/model.sh
+          time python3 lab/scope.py
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/audit.json lab/full_index.html lab/daily.json && git commit -qm "lab audit" && git push -q
+          git add lab/scope_out.json && git commit -qm "lab scope" && git push -q
