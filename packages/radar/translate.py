@@ -27,9 +27,21 @@ def numbers_en(text: str) -> list[float]:
     return [float(m[1].replace(',', '')) * EN.get((m[2] or '').lower(), 1) for m in found]
 
 
+def spelled(text: str) -> float:
+    """六十 = 60, 两百三十 = 230"""
+    total, digit = 0, 0
+    for c in text:
+        if c in '十百千':
+            total, digit = total + (digit or 1) * {'十': 10, '百': 100, '千': 1000}[c], 0
+        else:
+            digit = 2 if c == '两' else DIGITS.index(c) + 1
+    return float(total + digit)
+
+
 def numbers_zh(text: str) -> list[float]:
     found = re.finditer(r'(\d[\d,]*(?:\.\d+)?)\s*多?\s*(万亿|千亿|百亿|十亿|千万|百万|十万|亿|万|千|百)?', text)
     out = [float(m[1].replace(',', '')) * ZH.get(m[2] or '', 1) for m in found]
+    out += [spelled(m[0]) for m in re.finditer(r'[一二两三四五六七八九十百千]*[十百千][一二两三四五六七八九十百千]*', text)]
     return out + [float(DIGITS.index(c) + 1) for c in text if c in DIGITS] + ([2.0] if '两' in text else [])
 
 
@@ -92,7 +104,7 @@ def fill(translator: Translator, events: list[dict], book: dict, key_of, today: 
         if re.search(r'[\u4e00-\u9fff]{2}', title):  # already Chinese
             continue
         key = key_of(title)
-        row = zh.get(key)
+        row = known = zh.get(key)
         if row and row.get('v') != ROUND and (full or not row['t']):
             row = None
         if row and (not full or 's' in row):
@@ -104,6 +116,8 @@ def fill(translator: Translator, events: list[dict], book: dict, key_of, today: 
             if not row:
                 row = {'t': translator.headline(title, summary), 'v': ROUND}
                 done['zh' if row['t'] else 'zh_dropped'] += 1
+                if not row['t'] and known and known['t']:  # a line that passed before is better than none
+                    row['t'] = known['t']
             if full:
                 row['s'] = translator.summary(summary)
         except (ValueError, KeyError, OSError):

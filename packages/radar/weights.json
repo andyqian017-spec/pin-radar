@@ -247,6 +247,7 @@
   },
   "support_factor": 0.15,
   "wikipedia": 6, "wikipedia_alone": -6,
-  "feature": 35
+  "feature": 35,
+    "local_event": 22
  }
 }

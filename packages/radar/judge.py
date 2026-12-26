@@ -153,11 +153,15 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
             kind = model.choose(ask['kind'], user, 'ABCDE') if value >= FOLLOW_UP else {}
             feature = model.choose(ask['feature'], user, 'NF').get('F', 0) if value >= FOLLOW_UP else 0
             topic = model.choose(ask['topic'], user, ''.join(rank.TOPICS)) if value >= FOLLOW_UP else {}
+            # A single accident or crime? The second question clears war and politics the first
+            # one takes for it: 170 headlines labelled by hand, 18 of 22 found, 1 of 148 wrong.
+            local = model.choose(ask['local'], user, 'YN').get('Y', 0) if value >= FOLLOW_UP else 0
+            local = (local + model.choose(ask['matters'], user, 'YN').get('N', 0)) / 2 if local >= 0.3 else 0
         except (ValueError, KeyError, OSError):
             done['failed'] += 1
             return
         marks[key] = {'imp': round(value, 2),
-                      'kind': {k: round(p, 2) for k, p in kind.items() if p >= 0.05}, 'feature': round(feature, 2), 'topic': {k: round(p, 2) for k, p in topic.items() if p >= 0.1}, 'day': today}
+                      'kind': {k: round(p, 2) for k, p in kind.items() if p >= 0.05}, 'feature': round(feature, 2), 'local': round(local, 2), 'topic': {k: round(p, 2) for k, p in topic.items() if p >= 0.1}, 'day': today}
         done['rated'] += 1
 
     current = events()
@@ -167,7 +171,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
 
     def topicless(e) -> bool:  # marks from an older version
         mark = marks.get(rank.title_key(e['title']))
-        return e['id'] in shown and bool(mark) and mark['imp'] >= FOLLOW_UP and 'topic' not in mark
+        return e['id'] in shown and bool(mark) and mark['imp'] >= FOLLOW_UP and ('topic' not in mark or 'local' not in mark)
 
     shown = {e['id'] for e in sorted(current, key=lambda e: -rank.final_score(e, weights, now_h))[:40]}  # their headline must be rated
     waiting = [e for e in current if e['rate'] and (e['rated'] < ENOUGH or e['id'] in shown) and (not finished(marks.get(rank.title_key(e['title']))) or topicless(e))]

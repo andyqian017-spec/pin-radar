@@ -337,7 +337,9 @@ def rating(items: list[dict], lead: dict, judge: dict | None) -> dict | None:
     best = sorted((m['imp'] for m in found), reverse=True)[:2]
     average = sum(best) / len(best)
     kinds = (own or found[0])['kind'] or {}  # low ratings are not classified
-    return {'imp': max(average, (own['imp'] + average) / 2) if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None, 'feature': feature_of(lead, marks), 'kinds': kinds}
+    local = [m['local'] for m in found if 'local' in m and m['imp'] >= best[-1] - 0.5]
+    return {'imp': max(average, (own['imp'] + average) / 2) if own else average, 'kind': max(kinds, key=kinds.get) if kinds else 'A', 'claim': kinds.get('B', 0) if kinds else None, 'feature': feature_of(lead, marks), 'kinds': kinds,
+            'local': (own or {}).get('local', sum(local) / len(local) if local else 0)}
 
 
 def links_of(items: list[dict], lead_id: str) -> list[list]:
@@ -498,6 +500,9 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None, now_h: fl
             ai['feature'] = 0
         if ai['feature'] >= 0.5:
             reasons.append(['像深度报道，不是新事件', -round(min(a['feature'] * (ai['feature'] - 0.35), 15))])
+        # Sad for those hit, but it ends there. Fifty dead shake a whole country.
+        if ai['local'] >= 0.5 and toll < 50:
+            reasons.append(['孤立的事故或案件', -round(a['local_event'] * ai['local'])])
         reasons += [[label, round(points * a['support_factor'])] for label, points in support]
         reasons += [[label, points * 2] for label, points in fixed]
     # Wikipedia editors list much that no feed here carries: five injured in one town. Without
