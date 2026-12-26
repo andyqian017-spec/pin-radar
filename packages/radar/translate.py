@@ -2,7 +2,10 @@
 
 The English stays on the page. A translation is dropped if a number of the English
 text is missing in it, or if the model, asked again, doubts that both say the same.
-On 71 headlines of 2026-12-25 four or five of those shown were still wrong or odd.
+A headline is translated alone first; if the model is not sure of it, once more with the
+first lines of the article, and the surer one is kept. Read by eye on 78 headlines of
+2026-12-26: a limit of 0.6 threw away about 20 good ones and stopped three or four wrong
+ones; between 0.4 and 0.6 there was no plainly wrong one. Some errors still get through.
 """
 from __future__ import annotations
 
@@ -11,7 +14,8 @@ import re
 from pathlib import Path
 
 GLOSSARY = json.loads((Path(__file__).resolve().parent / 'glossary.json').read_text())
-SURE = 0.6
+SURE, CLEAR = 0.4, 0.7
+ROUND = 2  # raise it to try headlines again that an older version dropped
 EN = {'thousand': 1e3, 'k': 1e3, 'million': 1e6, 'm': 1e6, 'mn': 1e6, 'billion': 1e9, 'bn': 1e9, 'b': 1e9, 'trillion': 1e12, 'tn': 1e12}
 ZH = {'百': 1e2, '千': 1e3, '万': 1e4, '十万': 1e5, '百万': 1e6, '千万': 1e7, '亿': 1e8, '十亿': 1e9, '百亿': 1e10, '千亿': 1e11, '万亿': 1e12}
 WORDS = {'two': '[两二2双俩]', 'three': '[三3]', 'four': '[四4]', 'five': '[五5]', 'six': '[六6]', 'seven': '[七7]', 'eight': '[八8]', 'nine': '[九9]', 'ten': '[十]|10', 'dozens': '数十|几十|多'}
@@ -24,7 +28,7 @@ def numbers_en(text: str) -> list[float]:
 
 
 def numbers_zh(text: str) -> list[float]:
-    found = re.finditer(r'(\d[\d,]*(?:\.\d+)?)\s*(万亿|千亿|百亿|十亿|千万|百万|十万|亿|万|千|百)?', text)
+    found = re.finditer(r'(\d[\d,]*(?:\.\d+)?)\s*多?\s*(万亿|千亿|百亿|十亿|千万|百万|十万|亿|万|千|百)?', text)
     out = [float(m[1].replace(',', '')) * ZH.get(m[2] or '', 1) for m in found]
     return out + [float(DIGITS.index(c) + 1) for c in text if c in DIGITS] + ([2.0] if '两' in text else [])
 
@@ -57,21 +61,25 @@ class Translator:
     def __init__(self, model, ask: dict):
         self.model, self.ask = model, ask
 
-    def one(self, prompt: str, user: str, english: str) -> str:
+    def one(self, prompt: str, user: str, english: str) -> tuple[float, str]:
         text = self.model.chat(self.ask[prompt], user, 300, False)['message']['content'].strip()
         text = re.sub(r'^(->|标题[:：]|Headline:)\s*', '', text).replace(' - ', '-')
         if '\n' in text or not faithful(english, text):
-            return ''
+            return 0, ''
         sure = self.model.choose(self.ask['zh_check'], f'English: {english}\nChinese: {text}', 'YN').get('Y', 0)
-        return text if sure >= SURE else ''
+        return (sure, text) if sure >= SURE else (sure, '')
 
     def headline(self, title: str, summary: str = '') -> str:
         lines = whole(summary)[:320]
-        return self.one('zh_headline', names(title) + f'Headline: {title}' + (f'\nFirst lines: {lines}' if lines else ''), title)
+        ask = names(title) + f'Headline: {title}'
+        best = self.one('zh_headline', ask, title)
+        if best[0] < CLEAR and lines:
+            best = max(best, self.one('zh_headline', f'{ask}\nFirst lines: {lines}', title))
+        return best[1]
 
     def summary(self, summary: str) -> str:
         text = whole(summary)
-        return self.one('zh_text', names(text) + f'Text: {text}', text) if text else ''
+        return self.one('zh_text', names(text) + f'Text: {text}', text)[1] if text else ''
 
 
 def fill(translator: Translator, events: list[dict], book: dict, key_of, today: str, left, archive: list[str] = ()) -> dict:
@@ -85,6 +93,8 @@ def fill(translator: Translator, events: list[dict], book: dict, key_of, today: 
             continue
         key = key_of(title)
         row = zh.get(key)
+        if row and not row['t'] and row.get('v') != ROUND:
+            row = None
         if row and (not full or 's' in row):
             row['day'] = today
             continue
@@ -92,7 +102,7 @@ def fill(translator: Translator, events: list[dict], book: dict, key_of, today: 
             break
         try:
             if not row:
-                row = {'t': translator.headline(title, summary)}
+                row = {'t': translator.headline(title, summary), 'v': ROUND}
                 done['zh' if row['t'] else 'zh_dropped'] += 1
             if full:
                 row['s'] = translator.summary(summary)

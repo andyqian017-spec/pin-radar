@@ -13,7 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash packages/radar/model.sh
-          python3 lab/zhcheck.py
+          python3 lab/feeds_try.py
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/zhcheck_out.json && git commit -qm "lab zh check" && git push -q
+          git add lab/feeds_try.json && git commit -qm "lab feeds" && git push -q
