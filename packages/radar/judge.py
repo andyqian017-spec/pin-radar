@@ -70,6 +70,23 @@ def embedder(url: str):
     return embed
 
 
+def untold(data: Path) -> list[str]:
+    """Headlines of the day pages that have no Chinese line yet, newest day first."""
+    path = data / 'daily.json'
+    days = json.loads(path.read_text()) if path.exists() else {}
+    return [r['title'] for d in sorted(days, reverse=True) for r in days[d] if not r.get('zh')]
+
+
+def both_ways(model, prompt: str, a: dict, b: dict) -> tuple[float, bool]:
+    """How sure the model is that two headlines are one event. A yes is asked again in
+    the other order: "farm bill signed" and "coal tariff signed" gave 0.87 and 0.00."""
+    part = lambda n, e: f"{n}: {e['title']}\n   {(e['summary'] or '')[:220]}"
+    p = model.choose(prompt, part(1, a) + '\n' + part(2, b), 'YN').get('Y', 0)
+    if p < rank.SAME_P:
+        return p, False
+    return (p + model.choose(prompt, part(1, b) + '\n' + part(2, a), 'YN').get('Y', 0)) / 2, True
+
+
 def pair_key(a: str, b: str) -> str:
     return '|'.join(sorted((a, b)))
 
@@ -89,7 +106,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
     vectors = json.loads(vector_path.read_text()) if vector_path.exists() else {}
     today = state['generated_at'][:10]
     now_h = rank.hours(state['generated_at'])
-    done = {'rated': 0, 'embedded': 0, 'parts': 0, 'compared': 0, 'failed': 0}
+    done = {'rated': 0, 'embedded': 0, 'parts': 0, 'again': 0, 'compared': 0, 'failed': 0}
 
     def events() -> list[dict]:
         return rank.build(state['items'], weights, state['generated_at'], book)
@@ -206,6 +223,23 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
             done['parts'] += 1
         if done['parts']:
             live = {m: e for e in events() for m in e['members']}
+        # Yes answers from the time when only one order was asked: ask the other one now.
+        words = {i['key']: i for i in items}
+        for key, answer in sorted(same.items(), key=lambda x: min(order.get(live[words[k]['id']]['id'], 99) if k in words and words[k]['id'] in live else 99 for k in x[0].split('|'))):
+            a, b = (words.get(k) for k in key.split('|'))
+            if answer['p'] < rank.SAME_P or answer.get('both') or not a or not b:
+                continue
+            if left() < budget * 0.3 or done['again'] >= budget / 5:
+                break
+            try:
+                p, both = both_ways(model, ask['same'], a, b)
+            except (ValueError, KeyError, OSError):
+                done['failed'] += 1
+                continue
+            answer.update(p=round(p, 2), both=both)
+            done['again'] += 1
+        if done['again']:
+            live = {m: e for e in events() for m in e['members']}
         for alike, a, b in meaning.unsure(items, book['vectors'], same):
             if left() < 5 or done['compared'] >= 80:
                 break
@@ -217,13 +251,12 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
             key = pair_key(rank.title_key(a['title']), rank.title_key(b['title']))
             if key in same:
                 continue
-            part = lambda n, e: f"{n}: {e['title']}\n   {(e['summary'] or '')[:220]}"
             try:
-                answer = model.choose(ask['same'], part(1, a) + '\n' + part(2, b), 'YN')
+                p, both = both_ways(model, ask['same'], a, b)
             except (ValueError, KeyError, OSError):
                 done['failed'] += 1
                 continue
-            same[key] = {'p': round(answer.get('Y', 0), 2), 'day': today, 't': [a['title'][:90], b['title'][:90]]}
+            same[key] = {'p': round(p, 2), 'both': both, 'day': today, 't': [a['title'][:90], b['title'][:90]]}
             done['compared'] += 1
 
     # Last, with what time is left: Chinese lines for what the page shows first.
@@ -231,7 +264,7 @@ def run(data: Path, model, budget: float, clock=time.monotonic, embed=None) -> d
         import translate
         begun, share = clock(), budget * 0.35
         done.update(translate.fill(translate.Translator(model, ask), sorted(events(), key=lambda e: -rank.final_score(e, weights, now_h)), book, rank.title_key, today,
-                                   lambda: min(left() - 5, share - (clock() - begun))))
+                                   lambda: min(left() - 5, share - (clock() - begun)), untold(data)))
 
     day_number = lambda d: int(rank.hours(d + 'T00:00:00Z') / 24)
     for table in (marks, same, book.get('zh', {})):

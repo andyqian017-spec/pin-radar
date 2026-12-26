@@ -46,10 +46,10 @@ MIXED = {'gnews_technology', 'gnews_business', 'gnews_top', 'techmeme', 'hn_fron
 CJK = re.compile(r'[\u4e00-\u9fff]')
 
 
-SAME_P, DIFFERENT_P = 0.6, 0.4  # model certainty that two headlines are one event
+SAME_P, DIFFERENT_P = 0.5, 0.4  # model certainty that two headlines are one event, mean of both orders
 
 
-EXPLAINER = re.compile(r'^(latest (on|:)|key takeaways|takeaways|what|why|how|who|opinion|analysis|explainer|watch|column|op-?ed|editorial|live)\b|live updates|\bwhat (to know|it means|to expect)\b|\b(key takeaways|news brief|morning rundown|live blog)\b|\blive:|\?$', re.I)
+EXPLAINER = re.compile(r'^(latest (on|:)|moment|key takeaways|takeaways|what|why|how|who|opinion|analysis|explainer|watch|column|op-?ed|editorial|live)\b|live updates|\bwhat (to know|it means|to expect)\b|\b(key takeaways|news brief|morning rundown|live blog)\b|\blive:|\?$', re.I)
 DAY_ONLY = {'wiki_current', 'un_news_en', 'un_news_zh', 'ftc_press', 'nist_news', 'nature_news'}  # date without a real time
 DENIAL = re.compile(r'\b(denies|refut\w+|retract\w*|debunk\w*|hoax|no evidence|walks? back|corrects? (story|report))\b|否认|否認|辟谣|澄清', re.I)
 TOPICS = {'A': 'ai_cs', 'E': 'economy_finance', 'P': 'world_politics', 'N': 'natural_science', 'S': 'engineering',
@@ -61,7 +61,7 @@ MARKET = re.compile(r'\b(stocks?|shares|futures|Nasdaq|S&P|markets?|investors?|i
 # happen as if it had happened. 'may' only in lower case, because of the month.
 POSSIBLE = re.compile(r'\b((?i:weigh(?:s|ing)|consider(?:s|ing)|mull(?:s|ing)|could|might|poised to|likely|expected to|predicts?|forecasts?)|may)\b')
 UNRATED = {'arxiv_cs_ai', 'hkg_zh', 'usgs_quakes', 'nhc_atlantic'}  # rules are enough for these
-ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|markets? wrap|market news and analysis|war briefing|news now|images that|\d+ (things to know|stories (to|you|we)))\b|^podcast:|\bnewsletter:|\bmarket news,', re.I)
+ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|markets? wrap|market news and analysis|war briefing|news now|images that|\d+ (things to know|stories (to|you|we))|latest news bulletin|while you were sleeping)\b|^podcast:|\bnewsletter:|\bmarket news,', re.I)
 
 
 def title_key(title: str) -> str:
@@ -309,6 +309,7 @@ def central(items: list[dict]) -> list[dict]:
 
 BOILERPLATE = re.compile(r'arXiv:\S+ Announce Type: \S+ Abstract: |Get our breaking news email ?, free app or daily news podcast|This is a breaking news story\.', re.I)
 SAME_STORY = 0.82   # likeness of two headlines that say the same thing
+UNREAD = -0.4      # a headline the model has not seen yet may be a feature
 HEAD_FADE_H = 28.0  # hours a headline may be older before one doubling of outlets no longer saves it
 
 
@@ -390,7 +391,7 @@ def headline(items: list[dict], marks: dict, vectors: dict, w: dict, bad) -> dic
         i = rows[n]
         clean = i['source_kind'] != 'editor' or i['source_id'] in ('techmeme', 'gnews_top')
         return (math.log2(1 + count[n]) - min(last - i['hour'], 48) / HEAD_FADE_H + 0.5 * bool(own[n]) + 0.4 * (i['source_kind'] in ('official', 'company'))
-                + 0.4 * (i['source_id'] == 'techmeme') + 0.3 * clean + min(marks.get(i['key'], {}).get('imp', 0), 5) * 0.15)
+                + 0.4 * (i['source_id'] == 'techmeme') + 0.3 * clean + (min(marks[i['key']]['imp'], 5) * 0.15 if 'imp' in marks.get(i['key'], {}) else UNREAD))
 
     return rows[max(range(len(rows)), key=worth)]
 
@@ -737,6 +738,9 @@ def remember(days: dict, events: list[dict], w: dict, generated_at: str, zone: s
                 break
         if rows:
             days[day] = rows
+    for rows in days.values():
+        for r in rows:
+            r['zh'] = r.get('zh') or (zh or {}).get(title_key(r['title']), {}).get('t', '')
     return {d: days[d] for d in sorted(days)[-30:]}
 
 

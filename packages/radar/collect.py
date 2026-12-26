@@ -240,6 +240,8 @@ def normalize(feed: dict, rows: list[dict], seen_at: str) -> list[dict]:
         publisher = (row.get('publisher') if feed.get('format') == 'wiki' else feed.get('publisher')) or row.get('publisher') or feed.get('publisher') or feed['id']
         if title.endswith(' - ' + publisher):
             title = title[:-len(publisher) - 3]
+        if len(title.split()) < feed.get('min_words', 0) or feed.get('min_words') and ' | ' in title:  # tag and team pages
+            continue
         published = row.get('published')
         if published and published > seen_at:  # a future date must not pin an item to the top
             published = seen_at
