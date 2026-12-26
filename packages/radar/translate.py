@@ -15,7 +15,7 @@ from pathlib import Path
 
 GLOSSARY = json.loads((Path(__file__).resolve().parent / 'glossary.json').read_text())
 SURE, CLEAR = 0.4, 0.7
-ROUND = 2  # raise it to try headlines again that an older version dropped
+ROUND = 2  # raise it to redo the lines on top and those an older version dropped
 EN = {'thousand': 1e3, 'k': 1e3, 'million': 1e6, 'm': 1e6, 'mn': 1e6, 'billion': 1e9, 'bn': 1e9, 'b': 1e9, 'trillion': 1e12, 'tn': 1e12}
 ZH = {'百': 1e2, '千': 1e3, '万': 1e4, '十万': 1e5, '百万': 1e6, '千万': 1e7, '亿': 1e8, '十亿': 1e9, '百亿': 1e10, '千亿': 1e11, '万亿': 1e12}
 WORDS = {'two': '[两二2双俩]', 'three': '[三3]', 'four': '[四4]', 'five': '[五5]', 'six': '[六6]', 'seven': '[七7]', 'eight': '[八8]', 'nine': '[九9]', 'ten': '[十]|10', 'dozens': '数十|几十|多'}
@@ -93,7 +93,7 @@ def fill(translator: Translator, events: list[dict], book: dict, key_of, today: 
             continue
         key = key_of(title)
         row = zh.get(key)
-        if row and not row['t'] and row.get('v') != ROUND:
+        if row and row.get('v') != ROUND and (full or not row['t']):
             row = None
         if row and (not full or 's' in row):
             row['day'] = today

@@ -171,16 +171,6 @@
    "publisher": "NASA"
   },
   {
-   "id": "nature_news",
-   "domain": "natural_science",
-   "lang": "en",
-   "kind": "research",
-   "url": "https://news.google.com/rss/search?q=site:nature.com/articles/d41586+when:3d&hl=en-US&gl=US&ceid=US:en",
-   "publisher": "Nature",
-   "min_words": 4,
-   "max_items": 25
-  },
-  {
    "id": "science_news",
    "domain": "natural_science",
    "lang": "en",

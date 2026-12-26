@@ -518,7 +518,7 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None, now_h: fl
     if not backed and trust != '待证实':
         trust_why.append('等第二家证实')
     if ai and domain != 'factcheck' and (trust == '待证实' or not backed):
-        # In 3.5 days of December 2026 a second outlet followed 9 of 11 big stories within
+        # In 3.5 days of December 2026 a second outlet followed 8 of 9 big stories within
         # four hours, half of them within two. What nobody follows is rarely big.
         waited = (now_h or 0) - min(i['hour'] for i in items) if now_h and 'hour' in items[0] else 0
         reasons.append(['还没证实', -8] if trust == '待证实' else ['只有一家在报', -3])
