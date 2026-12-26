@@ -15,7 +15,7 @@ from pathlib import Path
 
 GLOSSARY = json.loads((Path(__file__).resolve().parent / 'glossary.json').read_text())
 SURE, CLEAR = 0.4, 0.7
-ROUND = 2  # raise it to redo the lines on top and those an older version dropped
+ROUND = 3  # raise it to try again what an older version dropped
 EN = {'thousand': 1e3, 'k': 1e3, 'million': 1e6, 'm': 1e6, 'mn': 1e6, 'billion': 1e9, 'bn': 1e9, 'b': 1e9, 'trillion': 1e12, 'tn': 1e12}
 ZH = {'百': 1e2, '千': 1e3, '万': 1e4, '十万': 1e5, '百万': 1e6, '千万': 1e7, '亿': 1e8, '十亿': 1e9, '百亿': 1e10, '千亿': 1e11, '万亿': 1e12}
 WORDS = {'two': '[两二2双俩]', 'three': '[三3]', 'four': '[四4]', 'five': '[五5]', 'six': '[六6]', 'seven': '[七7]', 'eight': '[八8]', 'nine': '[九9]', 'ten': '[十]|10', 'dozens': '数十|几十|多'}
@@ -27,9 +27,21 @@ def numbers_en(text: str) -> list[float]:
     return [float(m[1].replace(',', '')) * EN.get((m[2] or '').lower(), 1) for m in found]
 
 
+def spelled(text: str) -> float:
+    """六十 = 60, 两百三十 = 230"""
+    total, digit = 0, 0
+    for c in text:
+        if c in '十百千':
+            total, digit = total + (digit or 1) * {'十': 10, '百': 100, '千': 1000}[c], 0
+        else:
+            digit = 2 if c == '两' else DIGITS.index(c) + 1
+    return float(total + digit)
+
+
 def numbers_zh(text: str) -> list[float]:
     found = re.finditer(r'(\d[\d,]*(?:\.\d+)?)\s*多?\s*(万亿|千亿|百亿|十亿|千万|百万|十万|亿|万|千|百)?', text)
     out = [float(m[1].replace(',', '')) * ZH.get(m[2] or '', 1) for m in found]
+    out += [spelled(m[0]) for m in re.finditer(r'[一二两三四五六七八九十百千]*[十百千][一二两三四五六七八九十百千]*', text)]
     return out + [float(DIGITS.index(c) + 1) for c in text if c in DIGITS] + ([2.0] if '两' in text else [])
 
 
@@ -92,8 +104,8 @@ def fill(translator: Translator, events: list[dict], book: dict, key_of, today: 
         if re.search(r'[\u4e00-\u9fff]{2}', title):  # already Chinese
             continue
         key = key_of(title)
-        row = zh.get(key)
-        if row and row.get('v') != ROUND and (full or not row['t']):
+        row = known = zh.get(key)
+        if row and row.get('v') != ROUND and (not row['t'] or full and 'v' not in row):
             row = None
         if row and (not full or 's' in row):
             row['day'] = today
@@ -104,6 +116,8 @@ def fill(translator: Translator, events: list[dict], book: dict, key_of, today: 
             if not row:
                 row = {'t': translator.headline(title, summary), 'v': ROUND}
                 done['zh' if row['t'] else 'zh_dropped'] += 1
+                if not row['t'] and known and known['t']:  # a line that passed before is better than none
+                    row['t'] = known['t']
             if full:
                 row['s'] = translator.summary(summary)
         except (ValueError, KeyError, OSError):

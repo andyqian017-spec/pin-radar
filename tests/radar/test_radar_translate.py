@@ -25,7 +25,8 @@ class TranslateTests(unittest.TestCase):
     def test_numbers_must_survive(self):
         good = [('Japan raises spending to $10.25bn', '日本将开支增至102.5亿美元'), ('Hack exposes data of 860K people', '黑客攻击泄露约86万人数据'), ('Storms leave 200,000 without power', '风暴致20万人断电'),
                 ('Two men found dead', '两名男子被发现死亡'), ('Tariff of 100% on coal', '对煤炭征收100%关税'), ('Dozens killed in Peru', '秘鲁数十人遇难'), ('Fee breach hits 17.45M accounts', '1745万账户受影响'),
-                ('Russia may have lost more than 700,000 troops', '俄罗斯可能损失了70多万名士兵')]
+                ('Russia may have lost more than 700,000 troops', '俄罗斯可能损失了70多万名士兵'),
+                ('Seven killed, 60 wounded in strike', '袭击致七人死亡、六十人受伤'), ('Flood toll hits 230', '洪水死亡人数达两百三十人')]
         bad = [('Japan raises spending to $10.25bn', '日本将开支增至125亿美元'), ('Countries paid $680bn extra', '各国多支付680亿美元'), ('Two men found dead', '男子被发现死亡'), ('Bomb kills 27', 'Bomb kills 27'),
                ('Bomb kills 27 people at a funeral', '爆炸致27人死亡（注：原文如此）')]
         self.assertEqual([tr.faithful(*x) for x in good], [True] * len(good))
@@ -51,6 +52,13 @@ class TranslateTests(unittest.TestCase):
         model.choose = lambda system, user, allowed: {'Y': 0.9 if '叫停' in user else 0.5}
         self.assertEqual(tr.Translator(model, ASK).headline('Court stops sale of glasses', 'The court ruled on Friday that the sale must stop.'), '法院叫停眼镜销售')
         self.assertEqual(tr.Translator(model, ASK).headline('Court stops sale of glasses'), '法院停止眼镜')
+
+    def test_redoing_a_line_never_loses_it(self):
+        book = {'zh': {'court stops sale of glasses': {'t': '法院叫停眼镜销售', 's': '', 'day': '2026-12-24'}}}
+        model = Fake({'Court': '法院停止眼镜'})
+        model.choose = lambda system, user, allowed: {'Y': 0.1}
+        tr.fill(tr.Translator(model, ASK), [{'title': 'Court stops sale of glasses', 'summary': '', 'parts': []}], book, str.lower, '2026-12-25', lambda: 100)
+        self.assertEqual(book['zh']['court stops sale of glasses']['t'], '法院叫停眼镜销售')
 
     def test_headlines_dropped_by_an_older_version_are_tried_again(self):
         book = {'zh': {'court stops sale of glasses': {'t': '', 's': '', 'day': '2026-12-24'}}}

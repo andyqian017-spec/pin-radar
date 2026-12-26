@@ -242,6 +242,14 @@ class SecondLookTests(unittest.TestCase):
         self.assertIn('4 小时没有第二家跟进', self.points([item(1, 'bbc_world', 'Officer tells class to shoot', 12)]))
         self.assertNotIn('4 小时没有第二家跟进', self.points([item(1, 'fed_press', 'Board raises rates by a point', 12, kind='official')]))
 
+    def test_a_lone_accident_loses_points_unless_dozens_die(self):
+        def score(title, local):
+            row = item(1, 'bbc_world', title, 20)
+            return {r[0] for r in rk.build([row], W, NOW, {'marks': {rk.title_key(title): {'imp': 4.1, 'kind': {'A': 1}, 'local': local}}, 'same': {}})[0]['reasons']}
+        self.assertIn('孤立的事故或案件', score('Fire in care home leaves 14 dead', 0.96))
+        self.assertNotIn('孤立的事故或案件', score('Fire in care home leaves 74 dead', 0.96))
+        self.assertNotIn('孤立的事故或案件', score('Drone strike on school leaves 7 dead', 0.4))
+
     def test_broadcast_titles_and_labels_go(self):
         rows = [item(1, 'cbs_top', '12/26: CBS Saturday Morning', domain='general'), item(2, 'abc_top', 'WATCH: Storm floods a town in Georgia', domain='general')]
         self.assertEqual([e['title'] for e in rk.build(rows, W, NOW)], ['Storm floods a town in Georgia'])
