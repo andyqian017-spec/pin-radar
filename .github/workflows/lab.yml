@@ -9,10 +9,11 @@ jobs:
   lab:
     if: ${{ github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 lab/probe.py
+          bash packages/radar/model.sh
+          python3 lab/swap.py
           git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add lab/probe_out.json && git commit -qm "lab probe" && git push -q
+          git add lab/swap_out.json && git commit -qm "lab swap" && git push -q
