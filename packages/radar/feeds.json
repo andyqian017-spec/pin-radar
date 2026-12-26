@@ -41,6 +41,7 @@
    "kind": "research",
    "url": "https://rss.arxiv.org/rss/cs.AI",
    "max_items": 25,
+   "may_be_empty": true,
    "publisher": "arXiv"
   },
   {
@@ -168,14 +169,6 @@
    "kind": "official",
    "url": "https://www.nasa.gov/news-release/feed/",
    "publisher": "NASA"
-  },
-  {
-   "id": "nature_news",
-   "domain": "natural_science",
-   "lang": "en",
-   "kind": "research",
-   "url": "https://www.nature.com/nature.rss",
-   "publisher": "Nature"
   },
   {
    "id": "science_news",
@@ -569,8 +562,13 @@
    "max_items": 25
   },
   {"id": "reuters_world", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://news.google.com/rss/search?q=site:reuters.com/world+when:1d&hl=en-US&gl=US&ceid=US:en", "publisher": "Reuters", "max_items": 60, "min_words": 5},
-  {"id": "ap_news", "domain": "general", "lang": "en", "kind": "media", "url": "https://news.google.com/rss/search?q=site:apnews.com/article+when:1d&hl=en-US&gl=US&ceid=US:en", "publisher": "AP News", "max_items": 100, "min_words": 6, "skip": "\\b(NBA|NFL|NHL|MLB|WNBA|TDs?|touchdowns?|playoffs?|quarterback|LB|RB|QB|toss|skid|Bowl|innings|wicket|rebounds|scores? \\d+|Sports on TV|Today in Sports|3rd|cricket|Atlantic Division|matchup|rout|coach|Lakers|Celtics|Knicks|Spurs|Packers|Bears|Chiefs|49ers|Broncos|Bills|Raiders|Giants|Lions|Eagles|Timberwolves|Red Wings|Bruins)\\b"},
+  {"id": "ap_news", "domain": "general", "lang": "en", "kind": "media", "url": "https://news.google.com/rss/search?q=site:apnews.com/article+when:1d&hl=en-US&gl=US&ceid=US:en", "publisher": "AP News", "max_items": 100, "min_words": 6, "skip": "\\b(NBA|NFL|NHL|MLB|WNBA|TDs?|touchdowns?|playoffs?|quarterback|LB|RB|QB|toss|skid|Bowl|innings|wicket|rebounds|scores? \\d+|Sports on TV|Today in Sports|3rd|cricket|Atlantic Division|matchup|rout|coach|Lakers|Celtics|Knicks|Spurs|Packers|Bears|Chiefs|49ers|Broncos|Bills|Raiders|Giants|Lions|Eagles|Timberwolves|Red Wings|Bruins|Maple Leafs|Canucks|Oilers|Flyers|Penguins|Sabres|Islanders|Canadiens|Blackhawks|Predators|Kraken|Golden Knights|Avalanche after|Clippers|Warriors|Nuggets|Mavericks|Rockets, |Grizzlies|Pelicans|Pistons|Pacers|Cavaliers|Raptors|Hornets|Bucks|Trail Blazers|Steelers|Ravens|Bengals|Browns|Colts|Jaguars|Texans|Titans|Chargers|Cowboys|Commanders|Buccaneers|Seahawks|Vikings|Yankees|Dodgers|Mets|Premier League|La Liga|Serie A|Bundesliga|own-goal|hat trick|shootout (win|loss|victory)|\\d-goal|conference (foe|play)|non-conference|(win|winning|losing|home|road) streak|\\d-game|(host|play|take on) the [A-Z]\\w+( \\w+)? (after|in|into|on)|ATP|WTA|PGA|Formula 1|Grand Prix|World Cup qualif\\w+|triple-double|double-double|free agent|linebacker|wide receiver|running back|\\d(st|nd|rd|th) straight (road |home )?(win|loss)|(road|home) slide|Boxing Day test|Aston Villa)\\b"},
   {"id": "euronews", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://www.euronews.com/rss?level=theme&name=news", "publisher": "Euronews.com"},
+  {"id": "bleeping", "domain": "ai_cs", "lang": "en", "kind": "media", "url": "https://www.bleepingcomputer.com/feed/", "publisher": "BleepingComputer"},
+  {"id": "the_decoder", "domain": "ai_cs", "lang": "en", "kind": "media", "url": "https://the-decoder.com/feed/", "publisher": "The Decoder"},
+  {"id": "scmp_tech", "domain": "ai_cs", "lang": "en", "kind": "media", "url": "https://www.scmp.com/rss/36/feed", "publisher": "South China Morning Post", "max_items": 40},
+  {"id": "scmp_china", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://www.scmp.com/rss/4/feed", "publisher": "South China Morning Post", "max_items": 40},
+  {"id": "axios", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://api.axios.com/feed/", "publisher": "Axios", "max_items": 40},
   {"id": "straits_world", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://www.straitstimes.com/news/world/rss.xml", "publisher": "The Straits Times"},
   {
    "id": "snopes",

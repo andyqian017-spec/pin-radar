@@ -42,7 +42,7 @@ SAME = {alias: main for main, aliases in {
 TECHMEME_CREDIT = re.compile(r'\s*\((?:[^()]*/)?([^()/]+)\)\s*$')
 MODEL = re.compile(r'\b(gpt|opus|sonnet|haiku|fable|gemini|llama|grok|qwen|deepseek|mistral|kimi|muse|lyria|sora|veo)[ -]?v?(\d+(?:\.\d+)?)\b', re.I)
 OUTBREAK = re.compile(r'\b(mers|sars|ebola|marburg|mpox|nipah|h5n1|h7n9)\b', re.I)  # rare enough to name one event
-MIXED = {'gnews_technology', 'gnews_business', 'gnews_top', 'techmeme', 'hn_front', 'verge', 'techcrunch', 'arstechnica', 'npr_news', 'cnbc_top'}
+MIXED = {'gnews_technology', 'gnews_business', 'gnews_top', 'techmeme', 'hn_front', 'verge', 'techcrunch', 'arstechnica', 'npr_news', 'cnbc_top', 'axios', 'scmp_tech', 'bleeping', 'the_decoder'}
 CJK = re.compile(r'[\u4e00-\u9fff]')
 
 
@@ -61,7 +61,7 @@ MARKET = re.compile(r'\b(stocks?|shares|futures|Nasdaq|S&P|markets?|investors?|i
 # happen as if it had happened. 'may' only in lower case, because of the month.
 POSSIBLE = re.compile(r'\b((?i:weigh(?:s|ing)|consider(?:s|ing)|mull(?:s|ing)|could|might|poised to|likely|expected to|predicts?|forecasts?)|may)\b')
 UNRATED = {'arxiv_cs_ai', 'hkg_zh', 'usgs_quakes', 'nhc_atlantic'}  # rules are enough for these
-ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|markets? wrap|market news and analysis|war briefing|news now|images that|\d+ (things to know|stories (to|you|we))|latest news bulletin|while you were sleeping)\b|^podcast:|\bnewsletter:|\bmarket news,', re.I)
+ROUNDUP = re.compile(r'\b(news in brief|morning briefing|evening briefing|week in (review|pictures|photos)|top stories|markets? wrap|market news and analysis|war briefing|news now|images that|\d+ (things to know|stories (to|you|we))|latest news bulletin|while you were sleeping|(and|in) other \w+ news)\b|^podcast:|^[\w ]{2,24} daily:|\bnewsletter:|\bmarket news,', re.I)
 
 
 def title_key(title: str) -> str:
@@ -124,6 +124,8 @@ def prepare(item: dict, words: list | None = None) -> dict:
             item['publisher'] = credit.group(1).strip()
             item['title'] = item['title'][:credit.start()].strip()
         item['summary'] = item['summary'].partition(' — ')[2]  # the part before the dash repeats the headline
+    item['title'] = re.sub(r'^(WATCH|VIDEO|LISTEN|PHOTOS|BREAKING): ', '', item['title'])
+    item['publisher'] = {'New York Times': 'The New York Times', 'Washington Post': 'The Washington Post', 'Wall Street Journal': 'The Wall Street Journal'}.get(item['publisher'], item['publisher'])
     item['summary'] = BOILERPLATE.sub(' ', item['summary']).strip()
     if 'Google News' in item['summary'] or item['summary'].rstrip('.') in ('Comments', item['title'].rstrip('.')):
         item['summary'] = ''
@@ -310,6 +312,9 @@ def central(items: list[dict]) -> list[dict]:
 
 
 BOILERPLATE = re.compile(r'arXiv:\S+ Announce Type: \S+ Abstract: |Get our breaking news email ?, free app or daily news podcast|This is a breaking news story\.', re.I)
+ALONE_H = 4
+RELEASED = re.compile(r'\b(releas|launch|introduc|unveil|open[- ]?(weight|source)|weights)', re.I)
+PROGRAMME = re.compile(r'^\d{1,2}/\d{1,2}: ')  # "12/26: CBS Saturday Morning": a broadcast, not news
 SAME_STORY = 0.82   # likeness of two headlines that say the same thing
 UNREAD = -0.4      # a headline the model has not seen yet may be a feature
 HEAD_FADE_H = 28.0  # hours a headline may be older before one doubling of outlets no longer saves it
@@ -398,7 +403,7 @@ def headline(items: list[dict], marks: dict, vectors: dict, w: dict, bad) -> dic
     return rows[max(range(len(rows)), key=worth)]
 
 
-def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
+def score_event(items: list[dict], w: dict, judge: dict | None = None, now_h: float | None = None) -> dict:
     kind_points = {**w['source'], 'factcheck': 0}
     # First-hand source, then Techmeme's edited headline, then the newest report,
     # so a developing story never shows an outdated headline.
@@ -513,7 +518,17 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
     if not backed and trust != '待证实':
         trust_why.append('等第二家证实')
     if ai and domain != 'factcheck' and (trust == '待证实' or not backed):
+        # In 3.5 days of December 2026 a second outlet followed 9 of 11 big stories within
+        # four hours, half of them within two. What nobody follows is rarely big.
+        waited = (now_h or 0) - min(i['hour'] for i in items) if now_h and 'hour' in items[0] else 0
         reasons.append(['还没证实', -8] if trust == '待证实' else ['只有一家在报', -3])
+        if len(strict) < 2 and waited >= ALONE_H and not any(i['source_kind'] in ('official', 'company') for i in items):
+            reasons.append([f'{ALONE_H} 小时没有第二家跟进', -7])
+        shipped = re.search(w['rules'][0]['match'], lead['title'], re.I) and (len(lead['title'].split()) <= 5 or RELEASED.search(lead['title']))
+        if not strict and not shipped and all(i['source_id'] == 'hn_front' for i in items):
+            over = sum(p for _, p in reasons) - (w['levels']['worth'] - 1)
+            if over > 0:
+                reasons.append(['只在 Hacker News 上，不进“值得看”', -over])
     possible = bool(POSSIBLE.search(lead['title'])) and domain != 'factcheck'
     if ai and possible:
         reasons.append(['还没发生，只是可能', -6])
@@ -559,6 +574,8 @@ def fresh_items(items: list[dict], w: dict, generated_at: str) -> list[dict]:
     live = []
     for raw in items:
         if raw.get('age_unknown'):
+            continue
+        if PROGRAMME.search(raw['title']):
             continue
         item = prepare(raw, w['domain_words'])
         item['current'] = raw.get('last_seen_at') == generated_at
@@ -682,7 +699,7 @@ def build(items: list[dict], w: dict, generated_at: str, judge: dict | None = No
             pass
     events = []
     for group in grouped(live, judge):
-        event = score_event(group, w, judge)
+        event = score_event(group, w, judge, now_h)
         event['turns'] = tolls(group)
         # Lets the page recognise an event it has shown, though its headline or id changed.
         event['m'] = [[i['id'][:8], int(hours(i['first_seen_at']) * 60)] for i in group]

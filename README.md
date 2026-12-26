@@ -17,10 +17,12 @@ Each event gets an importance level and a support level (which outlets report it
 - Headline of a large event: the wording that most outlets share, not simply the newest one
 - Strangers in a wide event: the model is asked about each part once; parts it calls another story (under 0.10) become their own event. On 169 hand-labelled parts this took out 82 of 107 strangers and wrongly cut 6 of 62 that belonged
 - A line that only Wikipedia's list has loses points; it needs a second outlet
+- A story that no second established outlet has picked up after four hours loses ten points in all (of eleven big stories in December 2026, nine had a second outlet within about three hours). A post that only Hacker News has stays below "worth reading", except a model release
+- The search box at the foot finds any of the listed events of the last three days, in English or Chinese
 - Run it without GitHub: `bash packages/radar/local.sh` (Linux tested; Mac needs `brew install llama.cpp` and is untested). It makes one update and sets up no timer
 - Two headlines count as one event only if the model says so in both orders on average; one order alone joined a farm bill to a coal tariff
 - "求讲解" copies a question with the links, to paste into Claude; the page itself sends nothing
-- Chinese lines under the English ones, made by the same local model with a list of names (`glossary.json`); dropped if a number is missing or the model doubts its own translation. A button hides them. About one in fifteen shown is still wrong or odd (71 headlines read by hand, 2026-12-25); a translation-only model (Hy-MT2-1.8B) was faster but wrong more often
+- Chinese lines under the English ones, made by the same local model with a list of names (`glossary.json`); dropped if a number is missing or the model doubts its own translation; an unsure one is made twice and the surer one kept. A button hides them. Some shown are still wrong or odd; a translation-only model (Hy-MT2-1.8B) was faster but wrong more often
 - Phone message through ntfy.sh, only if the repository secret `NTFY_TOPIC` is set: 90 points or more, five outlets, well supported, first seen within six hours, at most three a day, silent from 10 pm to 7 am. Remove the secret to stop it
 - Several events of one affair: the first keeps its place, the next ones move down by up to a fifth
 - `daily.json`: the ten weightiest events of each of the last thirty days

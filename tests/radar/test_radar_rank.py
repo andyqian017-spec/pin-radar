@@ -232,6 +232,28 @@ class ModelRatingTests(unittest.TestCase):
         self.assertEqual((alone['domain'], alone['points']), ('factcheck', 0))
 
 
+class SecondLookTests(unittest.TestCase):
+    def points(self, rows):
+        book = {'marks': {rk.title_key(r['title']): {'imp': 4.8, 'kind': {'A': 1}} for r in rows}, 'same': {}}
+        return {r[0]: r[1] for r in rk.build(rows, W, NOW, book)[0]['reasons']}
+
+    def test_a_story_nobody_follows_sinks_after_four_hours(self):
+        self.assertNotIn('4 小时没有第二家跟进', self.points([item(1, 'bbc_world', 'Officer tells class to shoot', 20)]))
+        self.assertIn('4 小时没有第二家跟进', self.points([item(1, 'bbc_world', 'Officer tells class to shoot', 12)]))
+        self.assertNotIn('4 小时没有第二家跟进', self.points([item(1, 'fed_press', 'Board raises rates by a point', 12, kind='official')]))
+
+    def test_broadcast_titles_and_labels_go(self):
+        rows = [item(1, 'cbs_top', '12/26: CBS Saturday Morning', domain='general'), item(2, 'abc_top', 'WATCH: Storm floods a town in Georgia', domain='general')]
+        self.assertEqual([e['title'] for e in rk.build(rows, W, NOW)], ['Storm floods a town in Georgia'])
+
+    def test_a_post_only_on_hacker_news_stays_below_worth(self):
+        rows = [item(1, 'hn_front', 'Show HN: GPT-9 beats every open model on all benchmarks', 21, kind='editor', position=1, publisher='github.com')]
+        self.assertIn('只在 Hacker News 上，不进“值得看”', self.points(rows))
+        self.assertLess(sum(self.points(rows).values()), W['levels']['worth'])
+        # A lab that opens its weights often shows up there first: no ceiling.
+        self.assertNotIn('只在 Hacker News 上，不进“值得看”', self.points([item(1, 'hn_front', 'GLM-5.4 Weights Released', 21, kind='editor', position=1, publisher='z.ai')]))
+
+
 class SameWordTests(unittest.TestCase):
     def test_same_story_in_different_words(self):
         titles = ['EU sends experts to Serbia to help investigate explosives factory blasts', 'Russia accused of involvement in deadly Serbia factory blasts',

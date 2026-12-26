@@ -279,6 +279,9 @@ def collect_one(feed: dict, seen_at: str, fetcher=fetch) -> tuple[dict, list[dic
             status, raw = fetcher(feed['url'])
             rows = parse_geojson(raw) if feed.get('format') == 'geojson' else parse_xml(raw)
         items = normalize(feed, rows, seen_at)
+        if not items and feed.get('may_be_empty') and status == 200:  # arXiv prints nothing at weekends
+            health.update(status='ok', http=status, items=0, newest=None, undated=0)
+            return health, []
         if not items:
             raise FeedError('NO_ITEMS')
         dates = sorted(i['source_published_at'] for i in items if i['source_published_at'])

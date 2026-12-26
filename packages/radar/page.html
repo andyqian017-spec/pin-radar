@@ -52,12 +52,13 @@ p.up{margin:6px 0 0;font-size:15px;color:#f0c674}
 <style>
 #rest{padding-bottom:40px}#rest h2{font-size:22px;margin-bottom:8px}
 details{border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer}summary span{color:var(--dim);font-size:14px}
+#find{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--deep);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;margin:4px 0 12px}#find::placeholder{color:var(--dim)}
 #rest li{padding:8px 0;font-size:15px}#rest small{color:var(--dim);font-size:13px;display:block}
 footer{color:var(--dim);font-size:14px;padding-bottom:40px}
 </style>
 <details id="readbox" hidden><summary id="readsum"></summary><ol id="readlist"></ol></details>
 <details id="past" hidden><summary>往日回顾<span>每天最重要的 10 件，保留 30 天</span></summary><div id="days"></div></details>
-<section id="rest"><h2>其余，按领域收起</h2><div id="folds"></div></section>
+<section id="rest"><h2>其余，按领域收起</h2><input id="find" type="search" autocomplete="off" aria-label="在最近三天里找" placeholder="在最近三天里找，中英文都行"><ol id="hits"></ol><div id="folds"></div></section>
 <footer>排序全部来自公开规则，没有推荐算法，重要度由一个免费的开源小模型读标题打分，再按规则加减，它会判错。英文标题和摘要是来源原文；中文由免费的开源小模型翻译，数字对不上的译文不显示，但仍会有译错的，以英文为准。“可信度”只看有哪些来源在报、标题是不是指控或传闻，不能判断真假；几家媒体标题相同，算一家。时间按你设备的时区显示；有的来源只给日期，会注明。已读记录只存在这个浏览器里，保留 6 天，手机和电脑不互通。<p id="check"></p><p id="health"></p></footer></main>
 <div id="toast" role="status" hidden><span id="toasttxt"></span><button id="undo">撤销</button></div>
 <script>
@@ -132,16 +133,20 @@ function draw(){
   $('end').hidden=!top.length;$('endtxt').textContent=`到底了，共 ${top.length} 件。不够分量的都收在下面。`;
   const left=pool.filter(e=>!top.includes(e)&&!e.keep),by={};left.forEach(e=>(by[e.domain]??=[]).push(e));
   $('folds').innerHTML=Object.keys(NAMES).filter(d=>by[d]).map(d=>`<details><summary>${NAMES[d]}<span>${by[d].length} 件</span></summary><ol>${by[d].slice(0,25).map(e=>`<li><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a>${cn(e.title)}<small>${esc(e.links[0][0])} · ${at(e.last,e.last_exact)}</small></li>`).join('')}</ol></details>`).join('');
-  $('rest').hidden=!left.length;
+  $('rest').hidden=!D.events.length;
   document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===win));
   $('w-since').hidden=!read;
-  const age=(Date.now()-made)/H;$('state').className=age>3?'old':'';
-  $('state').textContent=`采集于 ${clock(D.generated_at)}（${ago(D.generated_at)}），${D.feeds_total} 个来源中 ${D.feeds_ok} 个正常${age>3?'。这是旧快照，之后的新闻不在里面。':'。'}`;
+  const age=(Date.now()-made)/H;$('state').className=age>1.5?'old':'';
+  $('state').textContent=`采集于 ${clock(D.generated_at)}（${ago(D.generated_at)}），${D.feeds_total} 个来源中 ${D.feeds_ok} 个正常${age>1.5?'。更新停了，之后的新闻不在里面。':'。'}`;
 }
 $('grid').innerHTML=Object.entries(NAMES).map(([d,n])=>`<label for="p-${d}">${n}<select id="p-${d}" data-d="${d}"><option value="">正常</option><option value="up">重点关注</option><option value="down">少看</option></select></label>`).join('');
 document.querySelectorAll('[data-d]').forEach(s=>{s.value=pref[s.dataset.d]||'';s.addEventListener('change',()=>{pref[s.dataset.d]=s.value;save('pin.pref',pref);draw()})});
 document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{win=b.dataset.w;draw()}));
 $('tune').addEventListener('click',()=>{const p=$('prefs');p.hidden=!p.hidden;$('tune').setAttribute('aria-expanded',!p.hidden)});
+// Every word must appear in the headline, its Chinese, or a development of the event.
+$('find').addEventListener('input',()=>{const q=$('find').value.toLowerCase().split(/\s+/).filter(Boolean),text=e=>[e.title,...e.parts.map(p=>p[0])].flatMap(t=>[t,...(D.zh[t]||[])]).join(' ').toLowerCase();
+  const hits=q.length?D.events.filter(e=>{const t=text(e);return q.every(w=>t.includes(w))}).sort((a,b)=>score(b)-score(a)).slice(0,30):[];
+  $('hits').innerHTML=q.length?(hits.map(e=>`<li><a href="${safe(e.links[0][1])}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a>${cn(e.title)}<small>${lv(e)} · ${esc(e.links[0][0])} · ${at(e.last,e.last_exact)}</small></li>`).join('')||'<li>没找到。换个词试试，英文原名更准。</li>'):''});
 $('done').addEventListener('click',()=>{shown.forEach(e=>mark(e));done.forEach(r=>delete r.keep);read=D.generated_at;save('pin.read',read);win='since';draw();scrollTo(0,0)});
 const byId=el=>{const li=el.closest('[data-id]');return li&&D.events.find(e=>e.id===li.dataset.id)};
 let undo=null;

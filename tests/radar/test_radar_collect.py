@@ -159,6 +159,17 @@ class RunTests(unittest.TestCase):
     def test_double_escaped_markup_removed(self):
         self.assertEqual(rc.clean_text('a&amp;nbsp;b &amp;lt;b&amp;gt;c', 99), 'a b c')
 
+    def test_a_feed_that_rests_at_weekends_is_not_down(self):
+        empty = lambda url: (200, b'<rss version="2.0"><channel><title>T</title></channel></rss>')
+        self.assertEqual([rc.collect_one({**FEED, 'may_be_empty': m}, '2026-12-26T20:00:00Z', empty)[0]['status'] for m in (True, False)], ['ok', 'error'])
+
+    def test_agency_sport_is_skipped_but_news_is_not(self):
+        feed = next(f for f in json.loads((ROOT / 'packages/radar/feeds.json').read_text())['feeds'] if f['id'] == 'ap_news')
+        sport = ['Jets take on the Wild after shootout victory', 'Thompson, Pistons to visit Giddey, Bulls', 'Hurricanes play the Penguins, look to extend home win streak', 'Dallas faces Phoenix, looks for 4th straight win']
+        news = ['A Boko Haram raid kills 56 Chadian soldiers', 'Shares fall in Japan and China after US stocks finish a second straight winning week', 'Storms are still disrupting travel as the holidays provide no break from winter’s grasp']
+        rows = [{'url': f'https://x.test/{n}', 'title': t} for n, t in enumerate(sport + news)]
+        self.assertEqual([i['title'] for i in rc.normalize(feed, rows, '2026-12-26T20:00:00Z')], news)
+
     def test_catalog_valid(self):
         data = json.loads((ROOT / 'packages/radar/feeds.json').read_text())
         ids = [f['id'] for f in data['feeds']]
