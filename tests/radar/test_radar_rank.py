@@ -212,6 +212,12 @@ class ModelRatingTests(unittest.TestCase):
         self.assertLess(alone['points'], both['points'])
         self.assertTrue(alone['hold'])
 
+    def test_a_live_page_never_leads_while_a_report_exists(self):
+        live, report = 'War live: Air strike hits vessel at port of Ras Isa', 'Air strike hits vessel at port of Ras Isa, sources say'
+        rows = [item(1, 'aljazeera', live, publisher='Al Jazeera'), item(2, 'bbc_world', report, publisher='BBC')]
+        e = rk.build(rows, W, NOW, self.book(**{live: (4.6, {'A': 1}), report: (3.6, {'A': 1})}))
+        self.assertEqual([x['title'] for x in e], [report])
+
     def test_denial_is_shown(self):
         rows = [item(1, 'bbc_world', 'Serbia arms plant blast blamed on Russia', 10), item(2, 'npr_news', 'Serbia arms plant blast: Russia denies role in blast', 9)]
         self.assertIn('denies', rk.build(rows, W, NOW)[0]['denial'][0])
