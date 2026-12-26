@@ -13,8 +13,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 -m pip install -q --only-binary=:all: 'numpy>=2.3.2,<3'
-          BUDGET=1000 bash packages/radar/local.sh lab/live
-          BUDGET=300 bash packages/radar/local.sh lab/live
-          git config user.name radar-lab; git config user.email radar@users.noreply.github.com
-          git add -A lab/live && git commit -qm "lab full run" && git push -q
+          python3 lab/ap.py
