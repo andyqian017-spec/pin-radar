@@ -1,0 +1,293 @@
+{
+ "bleeping": [
+  15,
+  [
+   "Sat, 26 Dec 2026 11:49:38 -0500",
+   "Wed, 23 Dec 2026 08:54:39 -0500"
+  ],
+  [
+   "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+   "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+   "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+   "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+   "Singapore healthcare data breach impacts 1.1 million people",
+   "KFC Japan warns of data breach affecting up to 17.45 million customers",
+   "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+   "Microsoft shares mitigations for unpatched Windows SMB flaw",
+   "MongoDB warns of critical flaw enabling admin password resets",
+   "Casio says Yotpo breach exposed 1.35 million customer records",
+   "Australian agencies pause online services over holidays to thwart hackers",
+   "W3C resets all account passwords after hackers breach its systems"
+  ]
+ ],
+ "therecord": [
+  5,
+  [
+   "Thu, 24 Dec 2026 15:00:00 GMT",
+   "Wed, 23 Dec 2026 16:30:00 GMT"
+  ],
+  [
+   "Pentagon turns to private sector to bolster offensive cyber capabilities",
+   "SpaceX confirms it imposed speed limit that cut off Ukrainian drones, two months after Musk pointed to Washington",
+   "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
+   "City of Omaha confirms ransomware attack as states declare cyber emergencies",
+   "Fidelity becomes latest UK investment platform to report data breach"
+  ]
+ ],
+ "hackernews_sec": [
+  50,
+  [
+   "Sat, 26 Dec 2026 14:17:44 +0530",
+   "Mon, 21 Dec 2026 17:00:00 +0530"
+  ],
+  [
+   "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+   "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+   "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+   "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+   "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+   "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+   "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+   "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+   "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers"
+  ]
+ ],
+ "krebs": [
+  10,
+  [
+   "Mon, 21 Dec 2026 23:05:56 +0000",
+   "Thu, 05 Nov 2026 04:36:17 +0000"
+  ],
+  [
+   "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+   "AI Attack Tools are Making Margin Calls on Tech Debt",
+   "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+   "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+   "Lawmakers Probe Data Security at ID Verification Firms",
+   "CTO of &#8216;RansomwareHelp&#8217; Indicted for Wire Fraud",
+   "Attackers Used Optimizely to A/B Test Malware on Top Websites",
+   "Who Runs the Ransomware Group Qilin?",
+   "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
+   "Want to Rent an Internet Address at the White House?"
+  ]
+ ],
+ "scmp_tech": [
+  50,
+  [
+   "Sat, 26 Dec 2026 06:38:09 +0000",
+   "Thu, 17 Dec 2026 13:35:43 +0000"
+  ],
+  [
+   "At Huawei EV partner Seres, AI is both a selling point and a barrier to going global",
+   "From Xi-Trump-Putin trilateral to AI in maths: top 10 SCMP expert interviews in 2026",
+   "US-China AI rivalry spreads to training data as American suppliers exit market",
+   "ByteDance’s former AI chief Wu Yonghui has left the company, now in the US: source",
+   "Singapore files charges against Megaspeed, deepening firm’s woes amid Jensen Huang affair",
+   "China’s quest to close AI and tech gaps with US – and how far it has come in 2026",
+   "Tencent restructures Hunyuan AI team amid ‘life and death’ race: source",
+   "Unitree deploys humanoid robots in car parts factory amid pivot to industrial applications",
+   "Component shortages stall China’s top DUV toolmaker as it lags far behind ASML: report",
+   "Chinese podcast platform accuses Anthropic of aggressive data scraping",
+   "China’s robotics sector hunts for high-quality data to fuel emerging industry’s growth",
+   "5 trends defining China’s AI industry in 2026, and what to expect next year"
+  ]
+ ],
+ "scmp_china": [
+  50,
+  [
+   "Sat, 26 Dec 2026 14:00:08 +0000",
+   "Tue, 22 Dec 2026 12:30:08 +0000"
+  ],
+  [
+   "In the final 2 years of Xi-Trump, what can they do for each other?",
+   "China reportedly buys Russian Il-78MK-90A flying tankers as PLA Air Force expands range",
+   "Cousin of slain New York chef Jacky Liang to break news to his mother in China",
+   "Chinese robot lab raises hope of faster cancer drug tests using patients’ own tumour cells",
+   "Xi urges China’s Politburo to resist ‘corrosive influence’ at year-end meeting",
+   "Call of duty, cost of living: Taiwan’s reservist overhaul hits a nerve",
+   "Palace Museum’s new branch north of Beijing aims to create new cultural and tourist hub",
+   "From Xi-Trump-Putin trilateral to AI in maths: top 10 SCMP expert interviews in 2026",
+   "Revived Trump-Xi bromance caps a year of showman diplomacy",
+   "China ramps up studies of Goguryeo and Balhae kingdoms amid ‘cultural security’ push",
+   "Can China-Russia ties survive a shifting balance of power?",
+   "Beyond Beijing: why so many world leaders went to China’s industrial hubs in 2026"
+  ]
+ ],
+ "scmp_news": [
+  50,
+  [
+   "Sat, 26 Dec 2026 18:40:20 +0000",
+   "Fri, 25 Dec 2026 14:46:57 +0000"
+  ],
+  [
+   "Brazil’s Lula to return to Davos after 20 years in push for multilateralism",
+   "Judge formally charges man accused of throwing baby twins out of window in a Paris suburb",
+   "Hezbollah stages longest sit-in yet outside Beirut airport, disrupting traveller access",
+   "Days may be numbered for Britain’s contentious post-Christmas fox hunts",
+   "Houthi drone strike on Yemen school kills 7, wounds 60",
+   "Fire at Brazil retirement home kills at least 14 on Christmas Day",
+   "Thai prime minister Anutin visits Hong Kong’s Che Kung Temple on private trip",
+   "Japan boy, 3, found dead in ditch during kindergarten trip",
+   "In the final 2 years of Xi-Trump, what can they do for each other?",
+   "Hong Kong tourists face travel disruption as ‘once-in-a-decade’ snow batters Japan",
+   "Hong Kong food fair draws Boxing Day crowds, but not all stall holders are smiling",
+   "China reportedly buys Russian Il-78MK-90A flying tankers as PLA Air Force expands range"
+  ]
+ ],
+ "nikkei": [
+  50,
+  [
+   "",
+   ""
+  ],
+  [
+   "Foreign buyers snap up Japan companies at record pace in 2026",
+   "NATO sounds out Japan on joint procurement pact for defense equipment",
+   "Myanmar property boom at crossroads as construction delays sap confidence",
+   "Stronger cryptography is key to building US alliances in Asia and beyond",
+   "Kyoto maker of 'noren' curtains targets wealthy overseas customers",
+   "Beyond Ayurveda: Slowing down at an Indian wellness retreat",
+   "Ex-middleweight champ Ryota Murata to lead Japan's storied Teiken Boxing Gym",
+   "Taiwan's 'family friendly' tech industry holds back working moms",
+   "Japan eyes $3.7bn in investment to revive LNG carrier construction",
+   "Tokyo, Washington weigh moving U.S. Forces Japan headquarters",
+   "Japan greenlights draft budget with record spending hikes",
+   "Mazda seeks new sea routes to Southeast Asia as China crowds ports"
+  ]
+ ],
+ "caixin": "HTTP Error 406: Not Acceptable",
+ "technode": [
+  2000,
+  [
+   "Fri, 25 Dec 2026 16:07:37 +0000",
+   "Fri, 16 May 2025 09:40:41 +0000"
+  ],
+  [
+   "Dreame drops standalone CES 2027 booth amid financial troubles",
+   "DJI teases new wearable Osmo device for January 7 launch",
+   "Geely to showcase robotic EV charging and AI agents at CES 2027",
+   "BOE reportedly begins mass production of OLED displays for Apple’s next iPad Air",
+   "AI recorder maker Plaud denies China exit amid reports of sweeping layoffs",
+   "Tencent restructures pioneering AI research lab Youtu to bring research closer to products",
+   "Alibaba’s new AI music model can mimic singing styles and generate 10-minute tracks",
+   "DeepSeek opens image search API to developers at the same price as text search",
+   "Former ByteDance AI chief Wu Yonghui reportedly set to leave company",
+   "OBSBOT wants to turn you into a one-person film crew. Can it?",
+   "Baidu unveils proactive AI assistant as its enterprise agent platform reaches 7,000 companies",
+   "Chinese developers bring Apple’s iPadOS and macOS to Android tablets"
+  ]
+ ],
+ "nature_a": "HTTP Error 503: Backend is unhealthy",
+ "nature_b": "HTTP Error 503: Backend is unhealthy",
+ "science_x": [
+  30,
+  [
+   "Sat, 26 Dec 2026 12:00:01 EST",
+   "Wed, 23 Dec 2026 16:40:03 EST"
+  ],
+  [
+   "People give up money for a chance at feedback that challenges their self-image, study finds",
+   "Computer simulations challenge the idea that the womb is completely dark",
+   "Honeybees maintain cooling behavior even when some workers are impaired",
+   "Fossils reveal a tiny hoofed mammal that roamed India millions of years ago",
+   "Ancient bones suggest Neanderthals may not have been the cannibals we thought they were",
+   "New mouse brain map offers a clearer picture of how mammalian brains are wired",
+   "Two intensely star-forming galaxies confirmed in the universe&#039;s first billion years",
+   "Which molecular properties allow us to detect smells? It depends on the smell",
+   "JWST spots &#039;The Bazaar,&#039; a group of early galaxies taking shape as a galaxy cluster core",
+   "Custom protein scaffolds guide crystal growth with atomic precision",
+   "How a parasite rewrites the rules of protein production",
+   "Why do some mammals have vertical pupils? A study of over 700 species challenges old explanations"
+  ]
+ ],
+ "the_decoder": [
+  10,
+  [
+   "Sat, 26 Dec 2026 13:36:24 +0000",
+   "Fri, 25 Dec 2026 18:45:28 +0000"
+  ],
+  [
+   "Don&#039;t push ChatGPT and other chatbots too hard on medical advice, study warns",
+   "AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half",
+   "Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer&#039;s voice, accent and all",
+   "Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less",
+   "Claude Opus 5.6 takes rule-following too far and silently deletes research data",
+   "Mistral 5 Nano jumps 11 points in coding agent test after Vibe update",
+   "Researchers test AI agents on cloning popular open-source software without source code",
+   "Researchers strip 97% of neurons from Alibaba&#039;s Qwen model and find its reasoning core still intact",
+   "FlashCUA is a fast, open-source alternative to OpenAI&#039;s Skydive for computer use",
+   "Nvidia&#039;s open-source nano-code2video agent turns code into editable 3D scenes"
+  ]
+ ],
+ "cisa_adv": [
+  30,
+  [
+   "Wed, 23 Dec 26 12:00:00 +0000",
+   "Tue, 15 Dec 26 12:00:00 +0000"
+  ],
+  [
+   "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+   "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+   "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+   "Inductive Automation Ignition",
+   "Lantronix Inc. EDS5000",
+   "DPS Telecom NetGuardian832-G5",
+   "Crebri Technologies ERP",
+   "Tenda Technology Co. HG15",
+   "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+   "Tozed Kangwei ZLT X300 5G CPE Router",
+   "Tycon Systems TPDIN-SC48-20",
+   "OFFIS DCMTK"
+  ]
+ ],
+ "kr36": [
+  0,
+  [],
+  []
+ ],
+ "semafor": [
+  235,
+  [
+   "Fri, 25 Dec 2026 11:30:24 +0000",
+   "Tue, 15 Dec 2026 11:32:45 +0000"
+  ],
+  [
+   "Weight loss drugs reshape Christmas dining",
+   "Credit rating upgrades brighten prospects for several African countries",
+   "Trump says he is weighing military action against Cuba",
+   "Cyber attacks spread further, hitting major institutions",
+   "Singapore set to charge Megaspeed over chip diversion",
+   "Holiday parties are on the decline in the US",
+   "Mental health of young people is improving",
+   "OpenAI says its model helped solve another major math problem",
+   "Forecasters see oil glut in 2027",
+   "Europe to bolster energy supplies and grid resilience",
+   "Trump says he will sign bill curbing Chinese access to US chips",
+   "The 'beguiling and confounding' Elizabeth Holmes"
+  ]
+ ],
+ "axios": [
+  100,
+  [
+   "Sat, 26 Dec 2026 12:00:12 +0000",
+   "Tue, 15 Dec 2026 20:05:05 +0000"
+  ],
+  [
+   "Congress \"literally can't keep up\" with all the AI bills",
+   "Americans are arming up for an uncertain 2027",
+   "Kwanzaa turns 60 amid renewed battles over Black history and identity",
+   "Workers don't want to be AI's fall guy",
+   "America's Christmas table is changing as families grow smaller, older and estranged",
+   "How America's shrinking child population is reshaping Christmas traditions",
+   "Why sad Christmas songs make us feel good",
+   "Witkoff's secret Taliban talks uncovered missing American's fate",
+   "The Senate's new Instagram celebrities",
+   "Superintelligence is here, and we're not ready",
+   "Santa's new helpers: Robots, AI and autonomous trucks",
+   "SpaceX admits to throttling Ukraine's Starlink, hampering its defenses"
+  ]
+ ]
+}
