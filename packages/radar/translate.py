@@ -74,12 +74,12 @@ class Translator:
         return self.one('zh_text', names(text) + f'Text: {text}', text) if text else ''
 
 
-def fill(translator: Translator, events: list[dict], book: dict, key_of, today: str, left) -> dict:
+def fill(translator: Translator, events: list[dict], book: dict, key_of, today: str, left, archive: list[str] = ()) -> dict:
     """Translate what the page shows first and is not yet known. Events: best first."""
     zh, done = book.setdefault('zh', {}), {'zh': 0, 'zh_dropped': 0}
     wanted = [(e['title'], e['summary'], True) for e in events[:25]]
     wanted += [(p[0], '', False) for e in events[:15] for p in e['parts']]
-    wanted += [(e['title'], e['summary'], False) for e in events[25:70]]
+    wanted += [(e['title'], e['summary'], False) for e in events[25:70]] + [(t, '', False) for t in archive]
     for title, summary, full in wanted:
         if re.search(r'[\u4e00-\u9fff]{2}', title):  # already Chinese
             continue

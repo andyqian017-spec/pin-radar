@@ -50,6 +50,11 @@ class TranslateTests(unittest.TestCase):
         tr.fill(tr.Translator(Fake({}), ASK), [{'title': '【世界进行时】2026年12月25日', 'summary': '', 'parts': []}], book, str.lower, '2026-12-25', lambda: 100)
         self.assertEqual(book['zh'], {})
 
+    def test_day_pages_get_chinese_too(self):
+        book = {}
+        tr.fill(tr.Translator(Fake({'Court': '法院叫停眼镜销售'}), ASK), [], book, str.lower, '2026-12-25', lambda: 100, ['Court stops sale'])
+        self.assertEqual(book['zh']['court stops sale']['t'], '法院叫停眼镜销售')
+
     def test_stops_when_time_is_up(self):
         events = [{'title': f'Court stops sale {w}', 'summary': '', 'parts': []} for w in 'abcdef']
         clock = iter([50, 20, -1, -1, -1, -1, -1])

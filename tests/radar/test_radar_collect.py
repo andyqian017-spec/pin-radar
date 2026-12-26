@@ -62,6 +62,12 @@ class ParseTests(unittest.TestCase):
 
 
 class RetentionTests(unittest.TestCase):
+    def test_team_and_tag_pages_are_left_out(self):
+        feed = {'id': 'ap', 'domain': 'general', 'lang': 'en', 'kind': 'media', 'publisher': 'AP News', 'min_words': 5}
+        titles = ['Green Bay Packers - AP News', 'College football | Latest News & Updates today - AP News', 'Pakistan closes Al Jazeera bureau over rules - AP News']
+        rows = [{'url': f'https://x.test/{i}', 'title': t} for i, t in enumerate(titles)]
+        self.assertEqual([r['title'] for r in rc.normalize(feed, rows, '2026-12-26T00:00:00Z')], ['Pakistan closes Al Jazeera bureau over rules'])
+
     def test_old_item_still_listed_keeps_its_first_sighting(self):
         now = dt.datetime(2026, 12, 21, 22, tzinfo=dt.timezone.utc)
         old = {'url': 'https://a.test/1', 'source_id': 'a', 'first_seen_at': '2026-12-10T00:00:00Z', 'last_seen_at': '2026-12-21T21:45:00Z', 'source_published_at': '2026-12-10T00:00:00Z'}

@@ -79,6 +79,17 @@ class JudgeTests(unittest.TestCase):
             weights = json.loads((ROOT / 'packages/radar/weights.json').read_text())
             self.assertEqual(len(jd.rank.build(rows, weights, NOW, book)), 1)
 
+    def test_a_yes_is_asked_again_in_the_other_order(self):
+        class Moody:
+            asked = 0
+            def choose(self, system, user, allowed):
+                Moody.asked += 1
+                return {'Y': 0.87 if user.startswith('1: Farm') else 0.0}
+        a, b = {'title': 'Farm bill signed', 'summary': ''}, {'title': 'Coal tariff signed', 'summary': ''}
+        self.assertEqual(jd.both_ways(Moody(), 'x', a, b), (0.435, True))
+        self.assertEqual(jd.both_ways(Moody(), 'x', b, a), (0.0, False))
+        self.assertEqual(Moody.asked, 3)
+
     def test_most_promising_event_is_rated_first(self):
         with tempfile.TemporaryDirectory() as d:
             rows = [item(i, f'Small{i} item{i} note{i}') for i in range(20)]

@@ -568,6 +568,10 @@
    "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
    "max_items": 25
   },
+  {"id": "reuters_world", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://news.google.com/rss/search?q=site:reuters.com/world+when:1d&hl=en-US&gl=US&ceid=US:en", "publisher": "Reuters", "max_items": 60, "min_words": 5},
+  {"id": "ap_news", "domain": "general", "lang": "en", "kind": "media", "url": "https://news.google.com/rss/search?q=site:apnews.com/article+when:1d&hl=en-US&gl=US&ceid=US:en", "publisher": "AP News", "max_items": 100, "min_words": 6, "skip": "\\b(NBA|NFL|NHL|MLB|WNBA|TDs?|touchdowns?|playoffs?|quarterback|LB|RB|QB|toss|skid|Bowl|innings|wicket|rebounds|scores? \\d+|Sports on TV|Today in Sports|3rd|cricket|Atlantic Division|matchup|rout|coach|Lakers|Celtics|Knicks|Spurs|Packers|Bears|Chiefs|49ers|Broncos|Bills|Raiders|Giants|Lions|Eagles|Timberwolves|Red Wings|Bruins)\\b"},
+  {"id": "euronews", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://www.euronews.com/rss?level=theme&name=news", "publisher": "Euronews.com"},
+  {"id": "straits_world", "domain": "world_politics", "lang": "en", "kind": "media", "url": "https://www.straitstimes.com/news/world/rss.xml", "publisher": "The Straits Times"},
   {
    "id": "snopes",
    "domain": "general",
