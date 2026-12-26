@@ -17,7 +17,7 @@ Each event gets an importance level and a support level (which outlets report it
 - Headline of a large event: the wording that most outlets share, not simply the newest one
 - Strangers in a wide event: the model is asked about each part once; parts it calls another story (under 0.10) become their own event. On 169 hand-labelled parts this took out 82 of 107 strangers and wrongly cut 6 of 62 that belonged
 - A line that only Wikipedia's list has loses points; it needs a second outlet
-- A story that no second established outlet has picked up after four hours loses ten points in all (of eleven big stories in December 2026, nine had a second outlet within about three hours). A post that only Hacker News has stays below "worth reading", except a model release
+- A story that no second established outlet has picked up after four hours loses ten points in all (of nine big stories in 3.5 days of December 2026, eight had a second outlet within four hours). A post that only Hacker News has stays below "worth reading", except a model release
 - The search box at the foot finds any of the listed events of the last three days, in English or Chinese
 - Run it without GitHub: `bash packages/radar/local.sh` (Linux tested; Mac needs `brew install llama.cpp` and is untested). It makes one update and sets up no timer
 - Two headlines count as one event only if the model says so in both orders on average; one order alone joined a farm bill to a coal tariff
