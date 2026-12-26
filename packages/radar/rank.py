@@ -127,6 +127,8 @@ def prepare(item: dict, words: list | None = None) -> dict:
     item['summary'] = BOILERPLATE.sub(' ', item['summary']).strip()
     if 'Google News' in item['summary'] or item['summary'].rstrip('.') in ('Comments', item['title'].rstrip('.')):
         item['summary'] = ''
+    if item['summary'].startswith(item['title'][:80]) and len(item['summary']) <= len(item['title']) + 30:  # the headline once more, and the outlet
+        item['summary'] = ''
     if item['source_id'] in MIXED:  # mixed feeds: the headline decides the domain
         hit = next((d['domain'] for d in words or [] if re.search(d['match'], item['title'], re.I)), None)
         item['domain'] = hit or ('tech' if item['domain'] == 'ai_cs' else item['domain'])
@@ -407,7 +409,7 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None) -> dict:
         m = marks.get(i['key'])
         return bool(m) and (m['imp'] < top - 0.5 or (m['kind'] or {}).get('C', 0) >= 0.4)
 
-    lead = max(central(items), key=lambda i: (not weak(i), not EXPLAINER.search(i['title']), feature_of(i, marks) < 0.6, i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
+    lead = max(central(items), key=lambda i: (not EXPLAINER.search(i['title']), not weak(i), feature_of(i, marks) < 0.6, i['source_kind'] in ('official', 'company'), i['source_id'] == 'techmeme',
                                      i['source_kind'] != 'factcheck', i['source_id'] not in ('hn_front', 'wiki_current'), i['lang'] == 'en',
                                      i['source_id'] == 'techmeme' and bool(re.search(w['rules'][0]['match'], i['title'], re.I)) + bool(re.search(r'\b(releas|launch|introduc|unveil)', i['title'], re.I)),
                                      hours(i['time'])))
