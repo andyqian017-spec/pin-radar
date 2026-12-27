@@ -258,6 +258,7 @@ class SecondLookTests(unittest.TestCase):
         rows = [item(1, 'hn_front', 'Show HN: GPT-9 beats every open model on all benchmarks', 21, kind='editor', position=1, publisher='github.com')]
         self.assertIn('只在 Hacker News 上，不进“值得看”', self.points(rows))
         self.assertLess(sum(self.points(rows).values()), W['levels']['worth'])
+        self.assertIn('只在 Hacker News 上，不进“值得看”', self.points([item(1, 'hn_front', 'Logic Theorist', 21, kind='editor', position=9, publisher='example.org')]))
         # A lab that opens its weights often shows up there first: no ceiling.
         self.assertNotIn('只在 Hacker News 上，不进“值得看”', self.points([item(1, 'hn_front', 'GLM-5.4 Weights Released', 21, kind='editor', position=1, publisher='z.ai')]))
 

@@ -19,6 +19,7 @@ Each event gets an importance level and a support level (which outlets report it
 - A line that only Wikipedia's list has loses points; it needs a second outlet
 - A story that no second established outlet has picked up after four hours loses ten points in all (of nine big stories in 3.5 days of December 2026, eight had a second outlet within four hours). A post that only Hacker News has stays below "worth reading", except a model release
 - A single accident or crime with fewer than fifty dead loses up to 22 points: sad for those hit, but it ends there. Two more questions to the small model decide this; on 170 headlines labelled by hand (2026-12-26) they found 18 of 22 and were wrong on 1 of 148. The wording was chosen on the same headlines, so expect somewhat worse
+- "重点关注" adds 18 points to a field, 9 if a story still waits for a second outlet, none to a bare Hacker News post, and never makes a story 必看. A link can set it: `#up=ai_cs,business&down=tech`; the choice stays in that browser
 - The search box at the foot finds any of the listed events of the last three days, in English or Chinese
 - Run it without GitHub: `bash packages/radar/local.sh` (Linux tested; Mac needs `brew install llama.cpp` and is untested). It makes one update and sets up no timer
 - Two headlines count as one event only if the model says so in both orders on average; one order alone joined a farm bill to a coal tariff

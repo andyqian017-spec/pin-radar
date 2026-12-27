@@ -531,9 +531,8 @@ def score_event(items: list[dict], w: dict, judge: dict | None = None, now_h: fl
             reasons.append([f'{ALONE_H} 小时没有第二家跟进', -7])
         shipped = re.search(w['rules'][0]['match'], lead['title'], re.I) and (len(lead['title'].split()) <= 5 or RELEASED.search(lead['title']))
         if not strict and not shipped and all(i['source_id'] == 'hn_front' for i in items):
-            over = sum(p for _, p in reasons) - (w['levels']['worth'] - 1)
-            if over > 0:
-                reasons.append(['只在 Hacker News 上，不进“值得看”', -over])
+            over = sum(p for _, p in reasons) - (w['levels']['worth'] - 6)  # the page adds up to 4 for the field
+            reasons.append(['只在 Hacker News 上，不进“值得看”', -max(over, 0)])  # also keeps "重点关注" from lifting it
     possible = bool(POSSIBLE.search(lead['title'])) and domain != 'factcheck'
     if ai and possible:
         reasons.append(['还没发生，只是可能', -6])
