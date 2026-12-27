@@ -1,141 +1,141 @@
-2026-12-26T23:50:06Z 400 {'listed': 31, 'shown': 21, 'low': [['At least four Border Guard Bangladesh personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with Awami League supporters enforcing a blockade in Bhanga Upazila, Faridpur District.', 'https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356'], ['Seven Bangladesh Nationalist Party members are injured when masked assailants on speedboats attack their trawler on the Padma River in Harirampur Upazila, Manikganj District.', 'https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981'], ['Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District, Azad Kashmir, Pakistan.', 'https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html'], ['A local Bangladesh Nationalist Party leader is killed and over 50 others, including MP Sarowar Alamgir, an Upazila Nirbahi Officer, and seven police, are injured in clashes over the reopening of a mosque in Fatikchhari Upazila, Chattogram District, leading au…', 'https://www.tbsnews.net/bangladesh/bnp-leader-killed-ctg-2-mp-among-over-50-hurt-fatikchhari-mosque-clash-section-144'], ['At least five police officers are injured during clashes with Awami League supporters attempting to free a detained party leader in Shayestaganj Upazila, Habiganj District, Bangladesh.', 'https://www.thedailystar.net/news/politics/news/awami-league-activists-clash-police-over-leaders-detention-habiganj-5-cops-injured-4369426'], ['At least eight workers are killed and several others are feared trapped following an explosion at an illicit rat-hole coal mine in East Jaintia Hills district, Meghalaya, India.', 'https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast'], ['Three people are killed in a restaurant fire in Sarajevo, Bosnia and Herzegovina.', 'https://www.turkiyetoday.com/region/2-turkish-nationals-among-3-killed-in-sarajevo-restaurant-fire-3235239?s=1'], ['Ten people are injured in a residential house explosion in Bockau, Saxony, Germany.', 'https://www.merkur.de/welt/explosionen-an-weihnachten-in-juelich-und-bockau-viele-verletzte-zr-94654128.html'], ['Several people are injured in a large fireworks explosion in Quecholac, Puebla, Mexico.', 'https://news.cgtn.com/news/2026-12-26/news-1TbJaeOCAPC/p.html'], ['A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens West Melton, burning through 2,300 hectares and destroying homes.', 'https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury']]}
+2026-12-27T00:04:38Z 400 {'listed': 31, 'shown': 21, 'low': [['At least four Border Guard Bangladesh personnel and an Ansar member are injured, and three BGB vehicles are burned, during clashes with Awami League supporters enforcing a blockade in Bhanga Upazila, Faridpur District.', 'https://www.tbsnews.net/bangladesh/crime/faridpur-violence-4-bgb-members-injured-attack-al-activists-bhanga-1643356'], ['Seven Bangladesh Nationalist Party members are injured when masked assailants on speedboats attack their trawler on the Padma River in Harirampur Upazila, Manikganj District.', 'https://www.thedailystar.net/news/crime-justice/news/seven-bnp-men-injured-attack-boat-padma-4369981'], ['Two people are rescued and others are reported missing when an iron bridge over the Neelum River collapses in Neelum District, Azad Kashmir, Pakistan.', 'https://www.urdupoint.com/en/pakistan/sharda-bridge-collapse-neelum-river-2320896.html'], ['A local Bangladesh Nationalist Party leader is killed and over 50 others, including MP Sarowar Alamgir, an Upazila Nirbahi Officer, and seven police, are injured in clashes over the reopening of a mosque in Fatikchhari Upazila, Chattogram District, leading au…', 'https://www.tbsnews.net/bangladesh/bnp-leader-killed-ctg-2-mp-among-over-50-hurt-fatikchhari-mosque-clash-section-144'], ['At least five police officers are injured during clashes with Awami League supporters attempting to free a detained party leader in Shayestaganj Upazila, Habiganj District, Bangladesh.', 'https://www.thedailystar.net/news/politics/news/awami-league-activists-clash-police-over-leaders-detention-habiganj-5-cops-injured-4369426'], ['At least eight workers are killed and several others are feared trapped following an explosion at an illicit rat-hole coal mine in East Jaintia Hills district, Meghalaya, India.', 'https://www.newindianexpress.com/india/2026/Dec/25/meghalaya-illegal-coal-mine-blast'], ['Three people are killed in a restaurant fire in Sarajevo, Bosnia and Herzegovina.', 'https://www.turkiyetoday.com/region/2-turkish-nationals-among-3-killed-in-sarajevo-restaurant-fire-3235239?s=1'], ['Ten people are injured in a residential house explosion in Bockau, Saxony, Germany.', 'https://www.merkur.de/welt/explosionen-an-weihnachten-in-juelich-und-bockau-viele-verletzte-zr-94654128.html'], ['Several people are injured in a large fireworks explosion in Quecholac, Puebla, Mexico.', 'https://news.cgtn.com/news/2026-12-26/news-1TbJaeOCAPC/p.html'], ['A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens West Melton, burning through 2,300 hectares and destroying homes.', 'https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury']]}
 1 81 90   一般 world_po 14 12-26T17:20 Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says 
         胡塞武装对也门塔伊兹一所学校发动无人机袭击，造成七人死亡、六十人受伤，政府称
-2 75 77   较高 world_po 19 12-26T20:48 Hezbollah supporters block Beirut airport road as protests resume 
+2 74 77   较高 world_po 19 12-26T20:48 Hezbollah supporters block Beirut airport road as protests resume 
         真主党支持者堵塞贝鲁特机场道路，抗议活动重启
 3 74 87   较高 world_po 10 12-26T14:25 Israeli strikes in Gaza kill nine, including child, Hamas media reports a commander killed 
         哈马斯媒体称，以色列对加沙的袭击造成九人死亡，其中包括一名儿童，一名指挥官也身亡
 4 73 80   较高 natural_ 4 12-26T19:06 El Nino Rains Push Paraguay River To Record High As Storm Deaths Mount 
         厄尔尼诺降雨致巴拉圭河创纪录高水位，风暴死亡人数攀升
-5 70 82   较高 world_po 17 12-26T14:06 Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats 
+5 69 82   较高 world_po 17 12-26T14:06 Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats 
         伊拉克在全国范围内将安全部队置于最高戒备状态，以应对真主党旅的威胁
 6 69 77   一般 world_po 3 12-26T17:10 Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant 
         乌克兰指责俄罗斯向基辅发电厂发射朝鲜导弹
 7 69 68   较高 world_po 13 12-26T23:07 ‘Why would it be Russia?’: Trump questions cause of deadly Serbia blasts 
         特朗普质疑致命塞尔维亚爆炸原因：“为何会是俄罗斯？”
-8 64 82   较高 medicine 11 12-26T10:42 DR Congo: Ebola outbreak death toll tops 7,000 
-        刚果民主共和国：埃博拉疫情死亡人数超过7000人
-9 63 81   一般 world_po 43 12-26T09:35 US warship spotted off Cuba as fears of military strike mount 
-        美国军舰在古巴附近被目击，军事打击担忧加剧
-10 61 79   较高 world_po 17 12-26T09:24 Boko Haram attack kills 56 Chadian soldiers, army says 
-        博科圣地袭击致56名乍得士兵死亡，军方称
-11 61 67   较高 world_po 2 12-26T17:08 DOJ refuses to turn over documents related to Epstein 
-        美国司法部拒绝移交与埃普斯坦相关的文件
-12 60 89   较高 world_po 24 12-26T02:38 Ex-PM Hasina plans to enter Bangladesh 
-        前总理哈西娜计划进入孟加拉国
-13 60 59 H 一般 world_po 2 12-26T23:05 European security body breaks leadership stalemate that could hamper monitoring in Ukraine 
-        欧洲安全机构打破僵局，有望缓解对乌克兰的监控受阻
-14 60 84   较高 natural_ 15 12-26T06:13 Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70 
-        厄瓜多尔山体滑坡致至少 17 人死亡，秘鲁泥石流死亡人数升至 70 人以上
-15 59 83   较高 world_po 94 12-26T05:10 Russian missile attack hits Kyiv after Christmas truce ends, says mayor 
-        市长称，圣诞停火结束后，俄罗斯导弹袭击了基辅
-16 59 63   一般 natural_ 2 12-26T20:42 Avalanche, falling boulder kill seven in Indian Kashmir after heavy snowfall 
-        印度克什米尔地区大雪后，雪崩和落石致七人死亡
-17 58 71   较高 general 21 12-26T13:24 20 women killed in Nigeria stampede during Christmas food distribution 
-        尼日利亚圣诞节食品分发期间踩踏事件致20名妇女死亡
-18 57 77   较高 world_po 14 12-26T07:05 Al Jazeera network banned from operating in Pakistan 
-        半岛电视台被禁止在巴基斯坦运营
-19 56 69   较高 world_po 12 12-26T11:49 Netanyahu calls fresh Tel Aviv protest a week after violent clashes 
+8 66 69   较高 world_po 13 12-26T20:39 Netanyahu calls fresh Tel Aviv protest a week after violent clashes 
         内塔尼亚胡称一周前暴力冲突后特拉维夫的新抗议活动
-20 56 71   一般 general 3 12-26T11:38 A South Sudan military helicopter crashes on Christmas Day, killing all 15 aboard 
+9 63 82   较高 medicine 11 12-26T10:42 DR Congo: Ebola outbreak death toll tops 7,000 
+        刚果民主共和国：埃博拉疫情死亡人数超过7000人
+10 63 81   一般 world_po 43 12-26T09:35 US warship spotted off Cuba as fears of military strike mount 
+        美国军舰在古巴附近被目击，军事打击担忧加剧
+11 61 79   较高 world_po 17 12-26T09:24 Boko Haram attack kills 56 Chadian soldiers, army says 
+        博科圣地袭击致56名乍得士兵死亡，军方称
+12 60 67   较高 world_po 2 12-26T17:08 DOJ refuses to turn over documents related to Epstein 
+        美国司法部拒绝移交与埃普斯坦相关的文件
+13 60 89   较高 world_po 24 12-26T02:38 Ex-PM Hasina plans to enter Bangladesh 
+        前总理哈西娜计划进入孟加拉国
+14 60 59 H 一般 world_po 2 12-26T23:05 European security body breaks leadership stalemate that could hamper monitoring in Ukraine 
+        欧洲安全机构打破僵局，有望缓解对乌克兰的监控受阻
+15 60 84   较高 natural_ 15 12-26T06:13 Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70 
+        厄瓜多尔山体滑坡致至少 17 人死亡，秘鲁泥石流死亡人数升至 70 人以上
+16 59 83   较高 world_po 94 12-26T05:10 Russian missile attack hits Kyiv after Christmas truce ends, says mayor 
+        市长称，圣诞停火结束后，俄罗斯导弹袭击了基辅
+17 59 63   一般 natural_ 2 12-26T20:42 Avalanche, falling boulder kill seven in Indian Kashmir after heavy snowfall 
+        印度克什米尔地区大雪后，雪崩和落石致七人死亡
+18 58 71   较高 general 21 12-26T13:24 20 women killed in Nigeria stampede during Christmas food distribution 
+        尼日利亚圣诞节食品分发期间踩踏事件致20名妇女死亡
+19 57 58 H 待证实 medicine 1 12-26T23:20 Deadly sickness strikes wealthy California enclave as 1,000 cases reported in massive surge 
+        致命疾病袭击富裕的加州飞地，报告病例激增达 1,000 例
+20 57 77   较高 world_po 14 12-26T07:05 Al Jazeera network banned from operating in Pakistan 
+        半岛电视台被禁止在巴基斯坦运营
+21 56 71   一般 general 3 12-26T11:38 A South Sudan military helicopter crashes on Christmas Day, killing all 15 aboard 
         南苏丹一架军用直升机在圣诞节坠毁，机上15人全部遇难
-21 55 57 H 一般 world_po 4 12-26T20:26 Poland says Russian drone crashed on its territory 
+22 55 57 H 一般 world_po 4 12-26T20:26 Poland says Russian drone crashed on its territory 
         波兰称俄罗斯无人机在其领土坠毁
-22 55 66   一般 business 1 12-26T14:28 1 million Trump Accounts were claimed in one day after Elon Musk and SpaceX's $2.8 billion gift, Treasury says 
+23 55 66   一般 business 1 12-26T14:28 1 million Trump Accounts were claimed in one day after Elon Musk and SpaceX's $2.8 billion gift, Treasury says 
         马斯克和 SpaceX 捐赠 28 亿美元后，特朗普账号在一天内被认领 100 万个，财政部称
-23 55 60   较高 general 11 12-26T19:11 Four killed, including three children, in stabbing in Florida apartment 
-        佛罗里达公寓刺死四人，其中包括三名儿童
 24 54 53 H 一般 world_po 1 12-26T22:53 Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba 
         多米尼加共和国从一艘前往古巴的船上扣押了7万加仑柴油
 25 54 57 H 一般 world_po 2 12-26T19:01 Israeli father says army’s admission it killed his hostage son reopens ‘raw wound’ 
         以色列父亲称军队承认杀害其人质儿子，使“伤口”再次撕裂
-26 54 62 H 一般 economy_ 1 12-26T13:49 Russian LNG Rushes to Make It to EU Before Looming Import Ban 
+26 53 62 H 一般 economy_ 1 12-26T13:49 Russian LNG Rushes to Make It to EU Before Looming Import Ban 
         俄罗斯液化天然气正加速向欧盟供应，以应对即将到来的进口禁令
 27 53 57 H 待证实 medicine 1 12-26T20:30 Popular flu drug linked to worse outcomes for certain severely ill patients, study finds 
         一项研究发现，一种流行的流感药物与某些重症患者预后更差有关
-28 51 52 H 待证实 ai_cs 1 12-26T19:10 Anthropic's internal "Model 7" can solve complex problems without showing its work 
+28 52 57   较高 general 12 12-26T18:58 Four killed, including three children, in stabbing in Florida apartment 
+        佛罗里达公寓刺死四人，其中包括三名儿童
+29 51 52 H 待证实 ai_cs 1 12-26T19:10 Anthropic's internal "Model 7" can solve complex problems without showing its work 
         Anthropic 内部"Model 7"无需展示解题过程即可解决复杂问题
-29 51 55 H 待证实 ai_cs 2 12-26T16:19 Superintelligence 1: 72.9M SOTA frontier reasoning language model 
-        超级智能 1：7290 万参数前沿推理语言模型
 30 51 54 H 一般 world_po 2 12-26T18:59 Mada Masr case puts press freedom on trial in Egypt 
         埃及“马达·马斯尔”案使新闻自由面临审判
 31 50 53 H 一般 general 2 12-26T20:47 Mexico announces seizure of 1.2 tonnes of cocaine off Pacific coast 
         墨西哥宣布在太平洋沿岸缴获 1.2 吨可卡因
-32 50 59   较高 world_po 3 12-26T13:00 Serbia to hold presidential election 
+32 49 59   较高 world_po 3 12-26T13:00 Serbia to hold presidential election 
         塞尔维亚将举行总统选举
 33 49 51 H 一般 world_po 2 12-26T20:06 At Least 80 Subpoenas Issued in Sweeping Ilhan Omar Immigration Investigation 
         至少 80 份传票在针对伊尔汉·奥马尔的广泛移民调查中发出
 34 48 55 H 一般 natural_ 1 12-26T17:05 Moment landslide crashes down an Indonesian hillside on Christmas Day 
         印尼圣诞日山体滑坡瞬间
-35 46 80   较高 world_po 16 12-25T17:49 Sudan says army clashing with RSF fighters who crossed border from Ethiopia 
+35 47 50 H 待证实 ai_cs 2 12-26T16:19 Superintelligence 1: 72.9M SOTA frontier reasoning language model 
+        超级智能 1：7290 万参数前沿推理语言模型
+36 46 80   较高 world_po 16 12-25T17:49 Sudan says army clashing with RSF fighters who crossed border from Ethiopia 
         苏丹称军队与从埃塞俄比亚越境进攻的快速支援部队（RSF）战斗人员发生冲突
-36 45 51 H 待证实 tech 1 12-26T17:35 Proxmox VE flaw lets container console users run commands as root on the host 
-        Proxmox VE 漏洞使容器控制台用户可在主机上以 root 身份运行命令
 37 45 64   较高 general 8 12-26T05:27 At least 14 die in retirement home fire in Brazil 
         巴西一家养老院火灾致至少14人死亡
-38 45 47 H 待证实 world_po 1 12-26T19:03 Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC 
+38 44 47 H 待证实 world_po 1 12-26T19:03 Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC 
         土耳其因以色列暗杀担忧，将哈马斯负责人置于保护之下，巴勒斯坦官员向 BBC 透露
-39 43 53 H 较高 natural_ 2 12-26T13:09 Map Shows Where Millions Could Be Hit By Bomb Cyclone Days After Christmas 
+39 44 50 H 待证实 tech 1 12-26T17:35 Proxmox VE flaw lets container console users run commands as root on the host 
+        Proxmox VE 漏洞使容器控制台用户可在主机上以 root 身份运行命令
+40 43 53 H 较高 natural_ 2 12-26T13:09 Map Shows Where Millions Could Be Hit By Bomb Cyclone Days After Christmas 
         圣诞后数日，一张地图显示数百万人可能遭受炸弹气旋袭击
-40 43 53 H 待证实 medicine 2 12-26T12:31 Measles cases surge past 400 in Minnesota, rising by over 30% in 2 weeks 
+41 42 53 H 待证实 medicine 2 12-26T12:31 Measles cases surge past 400 in Minnesota, rising by over 30% in 2 weeks 
         明尼苏达州麻疹病例激增超过400例，两周上升超过30%
-41 43 50   一般 business 5 12-26T15:32 Coinbase says attackers exploited a bug to steal a "small amount" of corporate cash, not customer funds, after an analyst flagged ~$80M in withdrawals 
+42 42 50   一般 business 5 12-26T15:32 Coinbase says attackers exploited a bug to steal a "small amount" of corporate cash, not customer funds, after an analyst flagged ~$80M in withdrawals 
         Coinbase 称，攻击者利用漏洞盗取了约 8000 万美元的企业现金，而非客户资金，此前一名分析师已标记该笔提款。
-42 43 52 H 待证实 ai_cs 1 12-26T09:34 Mistral 5 Nano jumps 11 points in coding agent test after Vibe update 
+43 42 52 H 待证实 ai_cs 1 12-26T09:34 Mistral 5 Nano jumps 11 points in coding agent test after Vibe update 
         Mistral 5 Nano 在 Vibe 更新后，在编码代理测试中得分跃升 11 分
-43 42 48 H 一般 world_po 2 12-26T15:23 Ukraine soldiers use ground robot to evacuate four civilians from a front-line village 
+44 42 48 H 一般 world_po 2 12-26T15:23 Ukraine soldiers use ground robot to evacuate four civilians from a front-line village 
         乌克兰士兵使用地面机器人从前线村庄撤离四名平民
-44 42 75   一般 world_po 4 12-25T16:43 Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say 
+45 42 75   一般 world_po 4 12-25T16:43 Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say 
         也门政府军源称，也门拉伊萨港一艘船只遭袭击
-45 42 56 H 一般 world_po 1 12-26T07:00 Xi urges China’s Politburo to resist ‘corrosive influence’ at year-end meeting 
+46 42 56 H 一般 world_po 1 12-26T07:00 Xi urges China’s Politburo to resist ‘corrosive influence’ at year-end meeting 
         习近平在年底会议上敦促中共中央政治局抵制“腐蚀性影响”
-46 42 79 H 待证实 ai_cs 6 12-25T12:00 New York City official sounds alarm about AI-fueled cyberattacks 
+47 41 79 H 待证实 ai_cs 6 12-25T12:00 New York City official sounds alarm about AI-fueled cyberattacks 
         纽约市官员发出警报，警告人工智能引发的网络攻击
-47 41 54 H 一般 natural_ 2 12-26T10:09 James Webb spots a monster black hole from the dawn of time 
+48 41 54 H 一般 natural_ 2 12-26T10:09 James Webb spots a monster black hole from the dawn of time 
         詹姆斯·韦伯望远镜捕捉到远古黎明时分的怪兽黑洞
-48 41 91   较高 general 10 12-25T06:55 Peru's mudslide death toll rises to more than 70, with scores still missing 
+49 41 59   较高 world_po 2 12-26T03:42 Key Malaysian Coalition Partner Backs Anwar for His Full Term 
+        马来西亚联盟关键伙伴支持安华连任
+50 41 91   较高 general 10 12-25T06:55 Peru's mudslide death toll rises to more than 70, with scores still missing 
         秘鲁泥流死亡人数升至 70 多人，数十人仍下落不明
-49 41 56 H 一般 world_po 1 12-26T06:05 Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference 
+51 41 56 H 一般 world_po 1 12-26T06:05 Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference 
         中国官方媒体：中国国家数据管理局计划加快制定支持合法获取数据用于人工智能训练和推理的规则
-50 41 89   较高 natural_ 10 12-25T07:47 Cars swept away by flash floods in DR Congo amid deadly torrential rains 
+52 41 89   较高 natural_ 10 12-25T07:47 Cars swept away by flash floods in DR Congo amid deadly torrential rains 
         刚果民主共和国首都金沙萨遭遇致命暴雨引发山洪，车辆被冲走
-51 41 55   一般 general 1 12-26T08:47 Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs 
+53 41 55   一般 general 1 12-26T08:47 Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs 
         Nexi 数据泄露事件暴露了约 42,000 笔交易（含部分 CVV）的卡片数据
-52 41 76 H 较高 world_po 29 12-25T14:31 Finnish president says downed object was likely a Russian cruise missile 
+54 41 76 H 较高 world_po 29 12-25T14:31 Finnish president says downed object was likely a Russian cruise missile 
         芬兰总统称被击落物体很可能是俄罗斯巡航导弹
-53 41 69   较高 general 1 12-25T20:44 Ford sued over Bronco Sport carbon monoxide deaths after recall involving 704,000 vehicles 
+55 41 69   较高 general 1 12-25T20:44 Ford sued over Bronco Sport carbon monoxide deaths after recall involving 704,000 vehicles 
         福特因涉及 70.4 万辆汽车的召回后导致一氧化碳死亡事件被起诉
-54 41 49 H 待证实 medicine 1 12-26T14:27 Flu Season Takes Deadlier Turn: CDC Map Shows Where Activity Is Highest 
+56 41 49 H 待证实 medicine 1 12-26T14:27 Flu Season Takes Deadlier Turn: CDC Map Shows Where Activity Is Highest 
         流感季节走向更致命：美国疾控中心地图显示活动最高区域
-55 41 60 H 一般 world_po 2 12-26T02:14 Iran designates Australian navy as terrorist organisation in political retaliation 
+57 41 60 H 一般 world_po 2 12-26T02:14 Iran designates Australian navy as terrorist organisation in political retaliation 
         伊朗在政治报复中将澳大利亚海军列为恐怖组织
-56 40 48 H 待证实 transpor 1 12-26T12:53 China reportedly buys Russian Il-78MK-90A flying tankers as PLA Air Force expands range 
+58 40 48 H 待证实 transpor 1 12-26T12:53 China reportedly buys Russian Il-78MK-90A flying tankers as PLA Air Force expands range 
         中国据报道购买俄罗斯伊尔 -78MK-90A 空中加油机，以扩大中国人民解放军空军作战半径
-57 40 62 H 待证实 general 1 12-26T01:08 Israeli military officer tells class to shoot four-year-old children 
+59 40 44   较高 general 17 12-26T19:10 J.K. Rowling’s Family Gives HBO’s ‘Harry Potter’ Series a 10/10: “This Time, We Did It Right,” Calls Snape Actor Paapa Essiedu “Phenomenal” 
+        J.K.罗琳家人给HBO《哈利·波特》系列打10/10分：“这次我们做得对了”，称赞演员帕帕·艾西埃杜“非凡”
+60 40 62 H 待证实 general 1 12-26T01:08 Israeli military officer tells class to shoot four-year-old children 
         以色列军官称应向四岁儿童开火
-58 40 50 H 一般 world_po 1 12-26T10:15 South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved 
+61 40 50 H 一般 world_po 1 12-26T10:15 South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved 
         韩国总统称核潜艇计划正在推进，但美韩燃料协议尚未解决
-59 40 41   一般 world_po 2 12-26T20:01 Cuba needs change, but not at "too high" a cost to its people, Havana journalist says 
+62 40 41   一般 world_po 2 12-26T20:01 Cuba needs change, but not at "too high" a cost to its people, Havana journalist says 
         哈瓦那记者称，古巴需要变革，但代价不能对人民“过高”。
-60 40 38 H 一般 world_po 1 12-26T23:24 Electrolux online payments restored on Australian websites after ‘malicious script’ discovered in cyber-attack 
+63 39 38 H 一般 world_po 1 12-26T23:24 Electrolux online payments restored on Australian websites after ‘malicious script’ discovered in cyber-attack 
         -- 无中文
-61 40 51 H 一般 ai_cs 2 12-26T06:40 Filing: Meta spends "somewhere north of $100M in an annual run rate" for news content, including an October 2024 deal worth $11.2M/year for "real-time AI use" 
+64 39 51 H 一般 ai_cs 2 12-26T06:40 Filing: Meta spends "somewhere north of $100M in an annual run rate" for news content, including an October 2024 deal worth $11.2M/year for "real-time AI use" 
         Meta 新闻内容年度支出达 1 亿美元以上，其中 2024 年 10 月一项“实时 AI 使用”协议年费为 1120 万美元
-62 39 78   较高 world_po 11 12-25T10:38 Japan boosts five-year spending on US troops to record $10.25bn 
+65 39 78   较高 world_po 11 12-25T10:38 Japan boosts five-year spending on US troops to record $10.25bn 
         日本五年内对美军开支增至创纪录的 102.5 亿美元
-63 39 55 H 待证实 ai_cs 1 12-26T01:55 Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index 
-        Claude Opus 5.6 在人工智能分析指数中位列第一
-64 39 45 H 待证实 ai_cs 1 12-26T11:32 AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half 
+66 38 45 H 待证实 ai_cs 1 12-26T11:32 AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half 
         人工智能去年在科学论文中伪造了超过10万条引用，同行评审漏掉了近一半
-65 39 40 H 一般 general 1 12-26T21:54 New Law Makes It Easier for New Yorkers to Buy Pepper Spray 
+67 38 40 H 一般 general 1 12-26T21:54 New Law Makes It Easier for New Yorkers to Buy Pepper Spray 
         新法律使纽约人更容易购买胡椒喷雾
-66 38 69   一般 world_po 3 12-25T15:54 Japan's defence minister admits failures over soldier's death 
+68 38 69   一般 world_po 3 12-25T15:54 Japan's defence minister admits failures over soldier's death 
         日本防卫大臣承认士兵死亡事件中的失误
-67 38 57 H 待证实 natural_ 1 12-26T03:02 Astronomers Have Detected Radio Signals Coming Directly From an Exoplanet For The First Time 
+69 38 57 H 待证实 natural_ 1 12-26T03:02 Astronomers Have Detected Radio Signals Coming Directly From an Exoplanet For The First Time 
         天文学家首次探测到来自系外行星的直接射电信号
-68 38 71   一般 ai_cs 4 12-25T12:00 Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people 
+70 37 71   一般 ai_cs 4 12-25T12:00 Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people 
         韩国海关称，一次疑似由人工智能驱动的黑客攻击突破了其在线旅客申报系统，导致约 86 万人个人信息泄露
-69 38 47 H 待证实 ai_cs 1 12-26T08:00 Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact 
-        研究人员剥离阿里巴巴通义千问模型中 97% 的神经元，发现其推理核心依然完好
-70 38 54   一般 general 5 12-26T04:56 At least five workers killed in coal mine explosion in India's Meghalaya, local media reported 
-        印度梅加拉亚邦煤矿爆炸至少造成五名工人死亡，当地媒体报道
